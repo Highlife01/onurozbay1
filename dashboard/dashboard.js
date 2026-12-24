@@ -887,7 +887,7 @@ function renderEmails(el) {
     tenantId: "onurozbay",
     direction: "inbound",
     from: "ad.soyad@ornek.com",
-    to: brandSettings.email || "dronurozbay@gmail.com",
+    to: brandSettings.email || "info@onurozbay.com.tr",
     subject: "Hizmet hakkında soru",
     body: "Merhaba, bina performans analizi hakkında bilgi alabilir miyim?",
     status: "received",
@@ -920,9 +920,8 @@ function renderEmails(el) {
           ${emailTab === "inbound" ? `
             <select id="emBoxFilter" class="select" style="max-width:250px;">
               <option value="">Tüm Posta Kutuları</option>
-              <option value="dronurozbay@gmail.com" ${boxFilter === "dronurozbay@gmail.com" ? "selected" : ""}>dronurozbay@gmail.com</option>
-              <option value="info@onova.com.tr" ${boxFilter === "info@onova.com.tr" ? "selected" : ""}>info@onova.com.tr</option>
-              <option value="dronurozbay@gmail.com" ${boxFilter === "dronurozbay@gmail.com" ? "selected" : ""}>dronurozbay@gmail.com</option>
+              <option value="info@onurozbay.com.tr" ${boxFilter === "info@onurozbay.com.tr" ? "selected" : ""}>info@onurozbay.com.tr</option>
+              <option value="info@onovaakademi.com.tr" ${boxFilter === "info@onovaakademi.com.tr" ? "selected" : ""}>info@onovaakademi.com.tr</option>
             </select>` : ""}
         </div>
       </div>
@@ -1669,7 +1668,7 @@ async function saveOutgoingEmailLog(statusLabel) {
   await addDoc(collection(db, "email_logs"), {
     tenantId: TENANT_ID,
     direction: "outbound",
-    from: brandSettings.email || currentUser?.email || "dronurozbay@gmail.com",
+    from: brandSettings.email || currentUser?.email || "info@onurozbay.com.tr",
     to,
     recipient: to,
     subject,
