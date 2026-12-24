@@ -1513,7 +1513,7 @@ function renderSeoGeo(el) {
     const score = Math.max(0, 100 - warnings.length * 15);
     return `
       <tr>
-        <td style="font-weight:600;"><a href="/hizmetler/${esc(c.slug)}.html" target="_blank" rel="noopener" style="color:#2563EB;">${esc(c.title)}</a></td>
+        <td style="font-weight:600;"><a href="/hizmetler/${esc(c.slug)}" target="_blank" rel="noopener" style="color:#2563EB;">${esc(c.title)}</a></td>
         <td>${esc(c.category)}</td>
         <td>${c.hours ? `${c.hours} saat` : "Saha / teklif"}</td>
         <td>${c.isFree ? "Ücretsiz" : (c.price ? `${Number(c.price).toLocaleString("tr-TR")} TRY` : "Teklif")}</td>
@@ -1526,11 +1526,14 @@ function renderSeoGeo(el) {
   const sitemaps = [
     ["Ana Sitemap", "/sitemap.xml"],
     ["Anasayfa", "/"],
-    ["Biyografi", "/biyografi.html"],
-    ["Hizmetler", "/hizmetler.html"],
-    ["Yayınlar", "/yayinlar.html"],
-    ["Yazılar", "/yazilar.html"],
-    ["İletişim", "/iletisim.html"],
+    ["Biyografi", "/biyografi"],
+    ["Hizmetler (7 alt sayfa)", "/hizmetler"],
+    ["Eğitimler & Tatbikatlar", "/egitimler"],
+    ["Yayınlar (10 kitap sayfası)", "/yayinlar"],
+    ["Yazılar (6 makale)", "/yazilar"],
+    ["SSS", "/sss"],
+    ["KVKK & Gizlilik", "/kvkk"],
+    ["İletişim", "/iletisim"],
   ];
 
   const geoFiles = [
@@ -1549,7 +1552,7 @@ function renderSeoGeo(el) {
     </div>
 
     <div class="kpi-grid">
-      <div class="card kpi"><div class="kpi-label">Yayındaki Statik Sayfa</div><div class="kpi-val">${totalIndexedPages}</div><div class="kpi-sub">Ana sayfalar + ${featured.length} hizmet + 6 yazı</div></div>
+      <div class="card kpi"><div class="kpi-label">Yayındaki Statik Sayfa</div><div class="kpi-val">${32}</div><div class="kpi-sub">9 ana + 7 hizmet + 10 kitap + 6 yazı</div></div>
       <div class="card kpi"><div class="kpi-label">Hizmet Başlığı</div><div class="kpi-val">${totalCatalog.toLocaleString("tr-TR")}</div><div class="kpi-sub">Hizmet sayfalarında taranabilir HTML</div></div>
       <div class="card kpi"><div class="kpi-label">Sitemap Dosyası</div><div class="kpi-val">1</div><div class="kpi-sub">Tek sitemap.xml</div></div>
       <div class="card kpi"><div class="kpi-label">İç Kalite Uyarıları</div><div class="kpi-val" style="color:${(forbiddenHitCount + duplicateTitleCount + missingMetaCount) > 0 ? "#B45309" : "#166534"}">${forbiddenHitCount + duplicateTitleCount + shortSummaryCount + missingMetaCount}</div><div class="kpi-sub">${duplicateTitleCount} tekrar başlık · ${forbiddenHitCount} iddia uyarısı</div></div>

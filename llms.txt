@@ -1,6 +1,6 @@
 # Doç. Dr. Onur Özbay
 
-> Afet ve acil durum yönetimi, kriz liderliği, risk analizi, bina performans analizi (TBDY 2018) ve kurumsal dayanıklılık alanlarında akademik ve saha çalışmaları.
+> Afet ve acil durum yönetimi, kriz liderliği, risk analizi, bina performans analizi (TBDY 2018), kurumsal eğitimler ve kurumsal dayanıklılık alanlarında akademik ve saha çalışmaları.
 
 - Kanonik Web Sitesi: https://www.onurozbay.com.tr
 - İletişim E-posta: info@onurozbay.com.tr
@@ -11,25 +11,40 @@
 
 ## Ana Sayfalar
 - [Anasayfa](https://www.onurozbay.com.tr/)
-- [Biyografi](https://www.onurozbay.com.tr/biyografi.html)
-- [Hizmetler](https://www.onurozbay.com.tr/hizmetler.html)
-- [Yayınlar](https://www.onurozbay.com.tr/yayinlar.html)
-- [Yazılar](https://www.onurozbay.com.tr/yazilar.html)
-- [İletişim](https://www.onurozbay.com.tr/iletisim.html)
+- [Biyografi](https://www.onurozbay.com.tr/biyografi)
+- [Hizmetler](https://www.onurozbay.com.tr/hizmetler)
+- [Eğitimler ve Tatbikatlar](https://www.onurozbay.com.tr/egitimler)
+- [Yayınlar](https://www.onurozbay.com.tr/yayinlar)
+- [Yazılar](https://www.onurozbay.com.tr/yazilar)
+- [Sık Sorulan Sorular](https://www.onurozbay.com.tr/sss)
+- [İletişim](https://www.onurozbay.com.tr/iletisim)
+- [KVKK & Gizlilik](https://www.onurozbay.com.tr/kvkk)
 
 ## Hizmetler
-- [Bina Performans Analizi](https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi.html)
-- [İş Kazası Kök Neden Analizi](https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi.html)
-- [Afet Yönetim Sistemi](https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi.html)
-- [3. Göz Denetimleri](https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri.html)
-- [Kurumsal Dayanıklılık](https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik.html)
-- [Risk Analizi ve Kriz Yönetimi](https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi.html)
-- [Patlamadan Korunma Dokümanı](https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani.html)
+- [Bina Performans Analizi](https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi)
+- [İş Kazası Kök Neden Analizi](https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi)
+- [Afet Yönetim Sistemi](https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi)
+- [3. Göz Denetimleri](https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri)
+- [Kurumsal Dayanıklılık](https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik)
+- [Risk Analizi ve Kriz Yönetimi](https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi)
+- [Patlamadan Korunma Dokümanı](https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani)
+
+## Kitaplar & Yayınlar
+- [Afet Sonrası İlk 72 Saat](https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat)
+- [Acil Durum Yönetim Sistemi](https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi)
+- [60 Dakikalık Kriz Simülasyonu](https://www.onurozbay.com.tr/yayinlar/60-dakikalik-kriz-simulasyonu)
+- [Kurumsal Afet Risk Yönetimi Masterclass](https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi)
+- [Eğitim Kurumları İçin Risk Analizi](https://www.onurozbay.com.tr/yayinlar/egitim-kurumlari-icin-risk-analizi)
+- [War-Gaming](https://www.onurozbay.com.tr/yayinlar/war-gaming)
+- [Kriz Yönetimi ve Liderliği](https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi)
+- [Balans](https://www.onurozbay.com.tr/yayinlar/balans)
+- [İş Sağlığı ve Güvenliği Başarı Rehberi](https://www.onurozbay.com.tr/yayinlar/isg-basari-rehberi)
+- [Afet Yönetim Rehberi](https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi)
 
 ## Yazılar
-- [Kısa Kolon Etkisi Nedir?](https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir.html)
-- [Yumuşak Kat Düzensizliği Nedir?](https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir.html)
-- [Bina Performans Analizi Kaç Gün Sürer?](https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer.html)
-- [Performans Analizi Riskli Çıkarsa Ne Olur?](https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur.html)
-- [Fabrikamız Depreme Dayanıklı mı?](https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi.html)
-- [Dükkânlarda Kolon Kesilmesi](https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi.html)
+- [Kısa Kolon Etkisi Nedir?](https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir)
+- [Yumuşak Kat Düzensizliği Nedir?](https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir)
+- [Bina Performans Analizi Kaç Gün Sürer?](https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer)
+- [Performans Analizi Riskli Çıkarsa Ne Olur?](https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur)
+- [Fabrikamız Depreme Dayanıklı mı?](https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi)
+- [Dükkânlarda Kolon Kesilmesi](https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi)
