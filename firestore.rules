@@ -1,0 +1,125 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function emailLower() {
+      return isSignedIn() && request.auth.token.email is string
+        ? request.auth.token.email.lower()
+        : '';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && (
+        request.auth.token.onurozbayRole == 'super_admin'
+        || request.auth.token.onovaAkademiRole == 'super_admin'
+        || (isVerified() && emailLower() in [
+          'cebrailkara@gmail.com',
+          'dronurozbay@gmail.com'
+        ])
+      );
+    }
+
+    function isAdmin() {
+      return isSuperAdmin()
+        || (isSignedIn() && (
+          request.auth.token.onurozbayRole == 'admin'
+          || request.auth.token.onovaAkademiRole == 'admin'
+          || (isVerified() && emailLower() in [
+            'info@onurozbay.com.tr',
+            'info@onovaakademi.com.tr'
+          ])
+        ));
+    }
+
+    function validTenantWrite() {
+      return request.resource.data.tenantId in ['onurozbay', 'onovaakademi'];
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /courses/{courseId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /profiles/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create, update: if isAdmin() || isOwner(userId);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /email_logs/{mailId} {
+      allow read, update: if isAdmin();
+      allow create: if isAdmin() && validTenantWrite();
+      allow delete: if isSuperAdmin();
+    }
+
+    // SafirMail client & shared workspace collections (admin only)
+    match /mailTemplates/{id} { allow read, write: if isAdmin(); }
+    match /mailContacts/{id} { allow read, write: if isAdmin(); }
+    match /mailMeta/{id} { allow read, write: if isAdmin(); }
+    match /mailRules/{id} { allow read, write: if isAdmin(); }
+    match /mailDrafts/{id} { allow read, write: if isAdmin(); }
+    match /mailScheduled/{id} { allow read, write: if isAdmin(); }
+    match /mailSpamBlocklist/{id} { allow read, write: if isAdmin(); }
+    match /mailForwardingRules/{id} { allow read, write: if isAdmin(); }
+    match /mailLabels/{id} { allow read, write: if isAdmin(); }
+    match /mailUserSettings/{id} { allow read, write: if isAdmin(); }
+    match /mailArchive/{id} { allow read, write: if isAdmin(); }
+    match /mailAiProfiles/{id} { allow read, write: if isAdmin(); }
+    match /mailTracking/{id} { allow read, write: if isAdmin(); }
+    match /mailAccountMeta/{id} { allow read, write: if isAdmin(); }
+
+    match /mailAccountSettings/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Encrypted credential vaults are strictly server-only (Cloud Functions Admin SDK)
+    match /mailVault/{id} { allow read, write: if false; }
+    match /secrets/{secretId} { allow read, write: if false; }
+
+    match /admin_config/{docId} {
+      allow read, write: if isSuperAdmin();
+    }
+
+    match /form_submissions/{subId} {
+      allow create: if (
+        request.resource.data.tenantId == 'onurozbay'
+        && request.resource.data.kvkkConsent == true
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.fullName.size() <= 140
+        && request.resource.data.status == 'new'
+        && request.resource.data.isRead == false
+      ) || (
+        request.resource.data.tenantId == 'onovaakademi'
+        && request.resource.data.kvkkConsent == true
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+      );
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

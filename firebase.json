@@ -1,0 +1,86 @@
+{
+  "hosting": {
+    "site": "onurozbay1",
+    "public": ".",
+    "postdeploy": "node scripts/cleanup-hosting-versions.mjs",
+    "ignore": [
+      "firebase.json",
+      "firestore.rules",
+      "README.md",
+      "scripts/**",
+      "functions-mail/**",
+      "**/.*",
+      "**/node_modules/**",
+      "assets/img/hero-home.png",
+      "assets/img/bio-hero.png",
+      "assets/img/portrait-about.png",
+      "assets/img/portrait-contact.png",
+      "assets/img/service-*.png",
+      "assets/img/service-bina.jpg",
+      "assets/img/books.png",
+      "assets/img/books-alt.png",
+      "assets/img/yan-otobus.jpg",
+      "assets/img/ilk72.jpg",
+      ".preview/**"
+    ],
+    "cleanUrls": true,
+    "rewrites": [
+      { "source": "/dashboard", "destination": "/dashboard/index.html" },
+      { "source": "/dashboard/**", "destination": "/dashboard/index.html" }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+        ]
+      },
+      {
+        "source": "/dashboard",
+        "headers": [
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "/dashboard/**",
+        "headers": [
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "/assets/css/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
+        ]
+      },
+      {
+        "source": "/assets/js/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
+        ]
+      },
+      {
+        "source": "/robots.txt",
+        "headers": [
+          { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "/sitemap.xml",
+        "headers": [
+          { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
+        ]
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

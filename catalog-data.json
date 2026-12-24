@@ -1,0 +1,80 @@
+{
+  "categories": [
+    { "name": "Yapı Güvenliği", "slug": "yapi-guvenligi", "count": 2 },
+    { "name": "Afet ve Kriz", "slug": "afet-ve-kriz", "count": 3 },
+    { "name": "İş Güvenliği", "slug": "is-guvenligi", "count": 2 }
+  ],
+  "featuredPrograms": [
+    {
+      "title": "Bina Performans Analizi",
+      "slug": "bina-performans-analizi",
+      "category": "Yapı Güvenliği",
+      "hours": 0,
+      "price": 0,
+      "isFree": false,
+      "summary": "Mevcut yapının olası deprem altındaki davranışını TBDY 2018 esaslarına göre değerlendirir.",
+      "image": "/assets/img/onur-ozbay.jpg"
+    },
+    {
+      "title": "İş Kazası Kök Neden Analizi",
+      "slug": "is-kazasi-kok-neden-analizi",
+      "category": "İş Güvenliği",
+      "hours": 0,
+      "price": 0,
+      "isFree": false,
+      "summary": "Kazanın görünen nedeninin ötesindeki teknik, organizasyonel ve yönetimsel faktörleri inceler.",
+      "image": "/assets/img/onur-ozbay.jpg"
+    },
+    {
+      "title": "Afet Yönetim Sistemi",
+      "slug": "afet-yonetim-sistemi",
+      "category": "Afet ve Kriz",
+      "hours": 0,
+      "price": 0,
+      "isFree": false,
+      "summary": "Hazırlık, müdahale, iyileştirme ve normale dönüş süreçlerini kurumsal bir modele bağlar.",
+      "image": "/assets/img/onur-ozbay.jpg"
+    },
+    {
+      "title": "3. Göz Denetimleri",
+      "slug": "3-goz-denetimleri",
+      "category": "İş Güvenliği",
+      "hours": 0,
+      "price": 0,
+      "isFree": false,
+      "summary": "İşletmeyi bağımsız uzmanlarla değerlendirerek görünmeyen riskleri raporlar.",
+      "image": "/assets/img/onur-ozbay.jpg"
+    },
+    {
+      "title": "Kurumsal Dayanıklılık",
+      "slug": "kurumsal-dayaniklilik",
+      "category": "Afet ve Kriz",
+      "hours": 0,
+      "price": 0,
+      "isFree": false,
+      "summary": "Krizlerden en az etkilenerek faaliyetlerin sürmesini sağlayan bütüncül yönetim yaklaşımı.",
+      "image": "/assets/img/onur-ozbay.jpg"
+    },
+    {
+      "title": "Risk Analizi ve Kriz Yönetimi",
+      "slug": "risk-analizi-ve-kriz-yonetimi",
+      "category": "Afet ve Kriz",
+      "hours": 0,
+      "price": 0,
+      "isFree": false,
+      "summary": "Tehlikeleri önceden belirler, kriz anında koordineli karar alınmasını sağlar.",
+      "image": "/assets/img/onur-ozbay.jpg"
+    },
+    {
+      "title": "Patlamadan Korunma Dokümanı",
+      "slug": "patlamadan-korunma-dokumani",
+      "category": "Yapı Güvenliği",
+      "hours": 0,
+      "price": 0,
+      "isFree": false,
+      "summary": "Patlayıcı ortam risklerini işyerine özgü olarak değerlendirir ve önlemleri planlar.",
+      "image": "/assets/img/onur-ozbay.jpg"
+    }
+  ],
+  "programs": []
+}

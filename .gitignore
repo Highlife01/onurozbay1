@@ -1,0 +1,25 @@
+# Firebase cache & local artifacts
+.firebase/
+.preview/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Dependencies
+node_modules/
+functions-mail/node_modules/
+
+# Environment & secrets
+.env
+.env.*
+*.local
+serviceAccountKey.json
+*service-account*.json
+*.pem
+*.key
+
+# OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
