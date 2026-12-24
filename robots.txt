@@ -3,4 +3,32 @@ Allow: /
 Disallow: /dashboard
 Disallow: /dashboard/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard
+
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /dashboard
+
 Sitemap: https://www.onurozbay.com.tr/sitemap.xml

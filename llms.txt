@@ -8,6 +8,10 @@
 - Merkez: Güzelyalı Mah. Şehitler Bulvarı, Turgut Özal Blv. 102/3, 01170 Çukurova / Adana
 - Şube: İnkılap Mahallesi Seyit Onbaşı Cad. Global Plaza No:69/1-2-3 Ümraniye / İstanbul
 - Bağlı Kurum: ONOVA Afet ve Risk Akademisi (https://www.onova.com.tr)
+- Kapsamlı AI Kaynağı: https://www.onurozbay.com.tr/llms-full.txt
+- Yapılandırılmış Veri: https://www.onurozbay.com.tr/entity.jsonld
+- RSS Akışı: https://www.onurozbay.com.tr/feed.xml
+- Güvenlik: https://www.onurozbay.com.tr/.well-known/security.txt
 
 ## Ana Sayfalar
 - [Anasayfa](https://www.onurozbay.com.tr/)

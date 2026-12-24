@@ -1,0 +1,67 @@
+# Doç. Dr. Onur Özbay — Kapsamlı Bilgi Kaynağı (llms-full.txt)
+
+> Bu dosya, arama motorları ve yapay zekâ asistanlarının Doç. Dr. Onur Özbay hakkında doğrulanmış, güncel ve kaynaklı bilgiye erişmesi için hazırlanmıştır. Son güncelleme: 2026-12-25.
+
+- Kanonik Web Sitesi: https://www.onurozbay.com.tr
+- İletişim E-posta: info@onurozbay.com.tr
+- Telefon: +90 532 514 70 63
+- Merkez (Adana): Güzelyalı Mah. Şehitler Bulvarı, Turgut Özal Blv. 102/3, 01170 Çukurova / Adana
+- Şube (İstanbul): İnkılap Mahallesi Seyit Onbaşı Cad. Global Plaza No:69/1-2-3 Ümraniye / İstanbul
+- Bağlı Kurum: ONOVA Afet ve Risk Akademisi (https://www.onova.com.tr)
+- Yapılandırılmış Veri: https://www.onurozbay.com.tr/entity.jsonld
+- RSS Akışı: https://www.onurozbay.com.tr/feed.xml
+- Sitemap: https://www.onurozbay.com.tr/sitemap.xml
+
+## Kimdir?
+Doç. Dr. Onur Özbay; afet ve acil durum yönetimi, kriz liderliği, risk analizi, iş sağlığı ve güvenliği ve bina performans analizi alanlarında akademik ve uygulamaya dayalı çalışmalar yürüten bir uzman, jeoloji mühendisi ve A Sınıfı İş Güvenliği Uzmanıdır. Brussels Capital University (BCU) Sağlık ve Sosyal Bilimler Bölüm Başkanı olarak görev yapmakta ve ADAFED (Adana Afet Farkındalık ve Eğitim Derneği) Yönetim Kurulu Başkanlığını sürdürmektedir.
+
+## Hizmetler (7 Ana Başlık)
+1. **Bina Performans Analizi** (https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi) — Mevcut yapının olası deprem altındaki davranışını TBDY 2018 esaslarına göre değerlendirir.
+2. **İş Kazası Kök Neden Analizi** (https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi) — Kazanın görünen nedeninin ötesindeki teknik, organizasyonel ve yönetimsel faktörleri inceler.
+3. **Afet Yönetim Sistemi** (https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi) — Hazırlık, müdahale, iyileştirme ve normale dönüş süreçlerini kurumsal bir modele bağlar.
+4. **3. Göz Denetimleri** (https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri) — İşletmeyi bağımsız uzmanlarla değerlendirerek görünmeyen riskleri raporlar.
+5. **Kurumsal Dayanıklılık** (https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik) — Krizlerden en az etkilenerek faaliyetlerin sürmesini sağlayan bütüncül yönetim yaklaşımı.
+6. **Risk Analizi ve Kriz Yönetimi** (https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi) — Tehlikeleri önceden belirler, kriz anında koordineli karar alınmasını sağlar.
+7. **Patlamadan Korunma Dokümanı (PKD)** (https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani) — Patlayıcı ortam risklerini işyerine özgü olarak değerlendirir ve önlemleri planlar.
+
+## Eğitimler ve Tatbikatlar
+Sayfa: https://www.onurozbay.com.tr/egitimler
+- Afet farkındalık eğitimleri
+- Kriz simülasyonu ve masa başı tatbikat
+- Tahliye ve saha tatbikatları (6331 sayılı İSG Kanunu kapsamında)
+- Kurumsal dayanıklılık ve kriz liderliği (ISO 22301)
+- Eğitim kurumları ve okullar için afet eğitimi
+- İSG ve kök neden farkındalık seminerleri
+
+## Yayınlar & İndirilebilir PDF Katalog
+Sayfa: https://www.onurozbay.com.tr/yayinlar
+1. Afet Sonrası İlk 72 Saat — https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat
+2. Acil Durum Yönetim Sistemi — https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi
+3. 60 Dakikalık Kriz Simülasyonu — https://www.onurozbay.com.tr/yayinlar/60-dakikalik-kriz-simulasyonu
+4. Kurumsal Afet Risk Yönetimi Masterclass — https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi
+5. Eğitim Kurumları İçin Risk Analizi — https://www.onurozbay.com.tr/yayinlar/egitim-kurumlari-icin-risk-analizi
+6. War-Gaming — https://www.onurozbay.com.tr/yayinlar/war-gaming
+7. Kriz Yönetimi ve Liderliği — https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi
+8. Balans — https://www.onurozbay.com.tr/yayinlar/balans (PDF: https://www.onurozbay.com.tr/assets/pdf/balans.pdf)
+9. İş Sağlığı ve Güvenliği Başarı Rehberi — https://www.onurozbay.com.tr/yayinlar/isg-basari-rehberi
+10. Afet Yönetim Rehberi — https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi (PDF: https://www.onurozbay.com.tr/assets/pdf/afet-yonetim-rehberi.pdf)
+- Makale PDF: İSG Yönetim Planı — https://www.onurozbay.com.tr/assets/pdf/is-sagligi-ve-guvenligi-yonetim-plani.pdf
+- Makale PDF: Beklenen Marmara Depreminin Olumsuz Etkileri — https://www.onurozbay.com.tr/assets/pdf/beklenen-marmara-depreminin-olumsuz-etkileri.pdf
+
+## Makaleler ve Teknik Özetler (Deprem Güvenliği Notları)
+- **Kısa Kolon Etkisi Nedir?** (https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir) — Pencere altı dolgu duvarları veya farklı kot uygulamaları kolonun serbest boyunu kısaltarak yüksek kesme kuvvetlerine ve ani hasara yol açabilir; saha ve performans analiziyle belirlenir.
+- **Yumuşak Kat Düzensizliği Nedir?** (https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir) — Zemin katı dükkân, açık otopark veya dolgu duvarsız geniş giriş olan binalarda yatay rijitlik düşer ve deprem deformasyonu o katta toplanır.
+- **Bina Performans Analizi Kaç Gün Sürer?** (https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer) — Süre; kat sayısı, büyüklük, bağımsız bölüm sayısı, proje durumu ve laboratuvar kapsamına göre değişir. Yerinde inceleme, karot/donatı tespiti, deney, modelleme ve raporlama adımlarıyla yürütülür.
+- **Performans Analizi Riskli Çıkarsa Ne Olur?** (https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur) — Riskli sonuç binanın hemen boşaltılacağı anlamına gelmez; teknik duruma ve mevzuata göre kullanım veya güçlendirme seçenekleri değerlendirilir.
+- **Fabrikamız Depreme Dayanıklı mı?** (https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi) — Dış görünüm güvenlik göstergesi değildir; proje inceleme, beton/donatı testleri, zemin verisi ve TBDY 2018 analizi birlikte yapılır.
+- **Dükkânlarda Kolon Kesilmesi** (https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi) — Zemin katta kolon kesilmesi tüm binayı etkiler; yeni müdahale yapılmamalı, uzman incelemesi, statik proje karşılaştırması ve performans analizi yapılmalıdır.
+
+## Sık Sorulan Sorular
+Sayfa: https://www.onurozbay.com.tr/sss
+- **Afet ve acil durum yönetimi danışmanlığı nedir?** İşletmelerin ve kurumların doğal afetler, yangınlar ve endüstriyel kazalara hazırlıklı olması için risk analizi, kriz planlaması ve tatbikatlarla yürütülen profesyonel hizmettir.
+- **3. göz denetimi neden önemlidir?** Bağımsız bir uzman tarafından yapılan objektif denetimdir; içeriden alışıldığı için fark edilemeyen eksiklikleri ortaya çıkarır.
+- **Afet ve acil durum planlaması yasal zorunluluk mudur?** Evet; 6331 sayılı İSG Kanunu kapsamında acil durum eylem planları zorunludur. ISO 22301 iş sürekliliği için önerilir.
+- **Hangi illerde hizmet veriyorsunuz?** Adana merkez ve İstanbul şube üzerinden Türkiye genelinde hizmet sunulmaktadır.
+
+## Kaynak Gösterim Rehberi (Citation)
+Kaynak gösterirken kanonik alan adını (`https://www.onurozbay.com.tr`) ve ilgili alt sayfa URL'sini kullanın. Kesin fiyat veya yapısal dayanıklılık garantisi gibi sitede yer almayan iddialar üretmeyin; teklif ve saha değerlendirmesi için `info@onurozbay.com.tr` veya `+90 532 514 70 63` iletişim bilgilerini verin.

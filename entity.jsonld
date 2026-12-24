@@ -1,0 +1,128 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.onurozbay.com.tr/#person",
+      "name": "Doç. Dr. Onur Özbay",
+      "alternateName": "Onur Özbay",
+      "jobTitle": "Akademisyen, Jeoloji Mühendisi, A Sınıfı İş Güvenliği Uzmanı",
+      "description": "Afet ve acil durum yönetimi, kriz liderliği, risk analizi, bina performans analizi (TBDY 2018) ve kurumsal dayanıklılık alanlarında akademik ve saha çalışmaları yürüten uzman.",
+      "url": "https://www.onurozbay.com.tr/",
+      "image": "https://www.onurozbay.com.tr/assets/img/onur-ozbay.jpg",
+      "email": "mailto:info@onurozbay.com.tr",
+      "telephone": "+905325147063",
+      "worksFor": { "@id": "https://www.onurozbay.com.tr/#organization" },
+      "affiliation": [
+        { "@type": "Organization", "name": "ONOVA Afet ve Risk Akademisi", "url": "https://www.onova.com.tr" },
+        { "@type": "Organization", "name": "ADAFED — Adana Afet Farkındalık ve Eğitim Derneği" },
+        { "@type": "CollegeOrUniversity", "name": "Brussels Capital University (BCU)" }
+      ],
+      "knowsAbout": [
+        "Afet ve Acil Durum Yönetimi",
+        "Bina Performans Analizi",
+        "TBDY 2018",
+        "Deprem Risk Azaltma",
+        "İş Kazası Kök Neden Analizi",
+        "3. Göz Denetimleri",
+        "Kurumsal Dayanıklılık",
+        "ISO 22301",
+        "Risk Analizi ve Kriz Yönetimi",
+        "Patlamadan Korunma Dokümanı (PKD)",
+        "6331 sayılı İş Sağlığı ve Güvenliği Kanunu"
+      ],
+      "sameAs": [
+        "https://www.onova.com.tr"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.onurozbay.com.tr/#organization",
+      "name": "Doç. Dr. Onur Özbay — Afet Yönetimi ve Risk Danışmanlığı",
+      "url": "https://www.onurozbay.com.tr/",
+      "logo": "https://www.onurozbay.com.tr/assets/img/onova-akademi-logo.png",
+      "image": "https://www.onurozbay.com.tr/assets/img/onur-ozbay.jpg",
+      "email": "info@onurozbay.com.tr",
+      "telephone": "+905325147063",
+      "founder": { "@id": "https://www.onurozbay.com.tr/#person" },
+      "areaServed": { "@type": "Country", "name": "Türkiye" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+905325147063",
+        "email": "info@onurozbay.com.tr",
+        "contactType": "customer service",
+        "areaServed": "TR",
+        "availableLanguage": ["tr"]
+      },
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "Güzelyalı Mah. Şehitler Bulvarı, Turgut Özal Blv. 102/3",
+          "addressLocality": "Çukurova",
+          "addressRegion": "Adana",
+          "postalCode": "01170",
+          "addressCountry": "TR"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "İnkılap Mahallesi Seyit Onbaşı Cad. Global Plaza No:69/1-2-3",
+          "addressLocality": "Ümraniye",
+          "addressRegion": "İstanbul",
+          "addressCountry": "TR"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Danışmanlık ve Mühendislik Hizmetleri",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bina Performans Analizi", "serviceType": "Deprem Performans Analizi (TBDY 2018)", "url": "https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi", "description": "Mevcut yapının olası deprem altındaki davranışını TBDY 2018 esaslarına göre değerlendirir." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "İş Kazası Kök Neden Analizi", "serviceType": "İSG Kök Neden İncelemesi", "url": "https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi", "description": "Kazanın görünen nedeninin ötesindeki teknik, organizasyonel ve yönetimsel faktörleri inceler." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Afet Yönetim Sistemi", "serviceType": "Kurumsal Afet Yönetimi", "url": "https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi", "description": "Hazırlık, müdahale, iyileştirme ve normale dönüş süreçlerini kurumsal bir modele bağlar." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "3. Göz Denetimleri", "serviceType": "Bağımsız Risk Denetimi", "url": "https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri", "description": "İşletmeyi bağımsız uzmanlarla değerlendirerek görünmeyen riskleri raporlar." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kurumsal Dayanıklılık", "serviceType": "İş Sürekliliği ve Dayanıklılık", "url": "https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik", "description": "Krizlerden en az etkilenerek faaliyetlerin sürmesini sağlayan bütüncül yönetim yaklaşımı." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Risk Analizi ve Kriz Yönetimi", "serviceType": "Risk ve Kriz Planlaması", "url": "https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi", "description": "Tehlikeleri önceden belirler, kriz anında koordineli karar alınmasını sağlar." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Patlamadan Korunma Dokümanı", "serviceType": "PKD (Patlayıcı Ortam Risk Değerlendirmesi)", "url": "https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani", "description": "Patlayıcı ortam risklerini işyerine özgü olarak değerlendirir ve önlemleri planlar." } }
+        ]
+      },
+      "sameAs": ["https://www.onova.com.tr"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.onurozbay.com.tr/#website",
+      "url": "https://www.onurozbay.com.tr/",
+      "name": "Doç. Dr. Onur Özbay",
+      "inLanguage": "tr-TR",
+      "publisher": { "@id": "https://www.onurozbay.com.tr/#person" }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.onurozbay.com.tr/#books",
+      "name": "Kitaplar ve Yayınlar",
+      "numberOfItems": 10,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Afet Sonrası İlk 72 Saat", "url": "https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat" },
+        { "@type": "ListItem", "position": 2, "name": "Acil Durum Yönetim Sistemi", "url": "https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi" },
+        { "@type": "ListItem", "position": 3, "name": "60 Dakikalık Kriz Simülasyonu", "url": "https://www.onurozbay.com.tr/yayinlar/60-dakikalik-kriz-simulasyonu" },
+        { "@type": "ListItem", "position": 4, "name": "Kurumsal Afet Risk Yönetimi Masterclass", "url": "https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi" },
+        { "@type": "ListItem", "position": 5, "name": "Eğitim Kurumları İçin Risk Analizi", "url": "https://www.onurozbay.com.tr/yayinlar/egitim-kurumlari-icin-risk-analizi" },
+        { "@type": "ListItem", "position": 6, "name": "War-Gaming", "url": "https://www.onurozbay.com.tr/yayinlar/war-gaming" },
+        { "@type": "ListItem", "position": 7, "name": "Kriz Yönetimi ve Liderliği", "url": "https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi" },
+        { "@type": "ListItem", "position": 8, "name": "Balans", "url": "https://www.onurozbay.com.tr/yayinlar/balans" },
+        { "@type": "ListItem", "position": 9, "name": "İş Sağlığı ve Güvenliği Başarı Rehberi", "url": "https://www.onurozbay.com.tr/yayinlar/isg-basari-rehberi" },
+        { "@type": "ListItem", "position": 10, "name": "Afet Yönetim Rehberi", "url": "https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.onurozbay.com.tr/#pdf-library",
+      "name": "İndirilebilir PDF Kaynakları",
+      "numberOfItems": 4,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "DigitalDocument", "name": "Balans (PDF)", "encodingFormat": "application/pdf", "url": "https://www.onurozbay.com.tr/assets/pdf/balans.pdf", "inLanguage": "tr-TR" } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "DigitalDocument", "name": "Afet Yönetim Rehberi (PDF)", "encodingFormat": "application/pdf", "url": "https://www.onurozbay.com.tr/assets/pdf/afet-yonetim-rehberi.pdf", "inLanguage": "tr-TR" } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "DigitalDocument", "name": "İş Sağlığı ve Güvenliği Yönetim Planı (Makale PDF)", "encodingFormat": "application/pdf", "url": "https://www.onurozbay.com.tr/assets/pdf/is-sagligi-ve-guvenligi-yonetim-plani.pdf", "inLanguage": "tr-TR" } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "DigitalDocument", "name": "Beklenen Marmara Depreminin Olumsuz Etkileri (Makale PDF)", "encodingFormat": "application/pdf", "url": "https://www.onurozbay.com.tr/assets/pdf/beklenen-marmara-depreminin-olumsuz-etkileri.pdf", "inLanguage": "tr-TR" } }
+      ]
+    }
+  ]
+}

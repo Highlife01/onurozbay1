@@ -12,16 +12,20 @@ const form = document.querySelector("[data-contact-form]");
 if (form) {
   const statusEl = form.querySelector("[data-form-status]");
   const submitBtn = form.querySelector('button[type="submit"]');
+  const defaultBtnText = submitBtn ? submitBtn.textContent : "Gönder";
 
   const showStatus = (text, isError) => {
     if (!statusEl) return;
     statusEl.hidden = false;
     statusEl.textContent = text;
     statusEl.classList.toggle("is-error", Boolean(isError));
+    statusEl.setAttribute("role", isError ? "alert" : "status");
   };
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitBtn?.disabled) return;
+
     const data = new FormData(form);
     const payload = {
       fullName: String(data.get("ad") || "").trim(),
@@ -32,29 +36,46 @@ if (form) {
       kvkkConsent: data.get("kvkk") === "on",
     };
 
-    if (submitBtn) submitBtn.disabled = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor...";
+    }
     showStatus("Talebiniz gönderiliyor...", false);
 
     try {
-      if (typeof window.ozSubmitLead === "function") {
-        const result = await window.ozSubmitLead(payload);
-        if (!result?.ok) {
-          showStatus(result?.error || "Form gönderilemedi.", true);
-          return;
-        }
-        form.reset();
-        showStatus(`Talebiniz alındı. Başvuru no: ${result.referenceNumber}`, false);
+      // mailto: fallback applies ONLY if Firebase module never loaded at all.
+      if (typeof window.ozSubmitLead !== "function") {
+        showStatus("Kayıt servisi yüklenemedi; varsayılan e-posta uygulamanız açılıyor...", true);
+        const subject = encodeURIComponent(`Web sitesi talebi: ${payload.courseTitle || "İletişim"}`);
+        const body = encodeURIComponent(
+          `Ad: ${payload.fullName}\nTelefon: ${payload.phone}\nE-posta: ${payload.email}\n\n${payload.message}`
+        );
+        window.location.href = `mailto:info@onurozbay.com.tr?subject=${subject}&body=${body}`;
         return;
       }
-      throw new Error("auth-unavailable");
-    } catch {
-      const subject = encodeURIComponent(`Web sitesi talebi: ${payload.courseTitle || "İletişim"}`);
-      const body = encodeURIComponent(
-        `Ad: ${payload.fullName}\nTelefon: ${payload.phone}\nE-posta: ${payload.email}\n\n${payload.message}`
-      );
-      window.location.href = `mailto:info@onurozbay.com.tr?subject=${subject}&body=${body}`;
+
+      const result = await window.ozSubmitLead(payload);
+      if (!result?.ok) {
+        showStatus(result?.error || "Talebiniz gönderilemedi. Lütfen tekrar deneyin.", true);
+        return;
+      }
+
+      form.reset();
+      showStatus(`Talebiniz başarıyla alındı. Başvuru no: ${result.referenceNumber}`, false);
+    } catch (err) {
+      const code = String(err?.code || "");
+      if (code === "permission-denied") {
+        showStatus("Başvuru kayıt izni reddedildi. Lütfen info@onurozbay.com.tr adresinden bize ulaşın.", true);
+      } else if (code === "unavailable" || code === "deadline-exceeded" || !navigator.onLine) {
+        showStatus("Ağ bağlantısı hatası. İnternet bağlantınızı kontrol edip tekrar deneyin.", true);
+      } else {
+        showStatus("Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin veya 0532 514 70 63 numarasından ulaşın.", true);
+      }
     } finally {
-      if (submitBtn) submitBtn.disabled = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
     }
   });
 }
