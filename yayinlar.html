@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css?v=3">
+  <link rel="stylesheet" href="/assets/css/site.css?v=6">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","url":"https://www.onurozbay.com.tr/yayinlar","name":"Yayınlar | Doç. Dr. Onur Özbay","inLanguage":"tr-TR"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Anasayfa","item":"https://www.onurozbay.com.tr/"},{"@type":"ListItem","position":2,"name":"Yayınlar","item":"https://www.onurozbay.com.tr/yayinlar"}]}]}</script>
   <script src="/assets/js/canonical-redirect.js?v=1"></script>
 </head>
@@ -53,36 +53,220 @@
     <section class="page-hero">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Sayfa yolu">
-    <a href="/">Anasayfa</a><span class="sep">/</span> <span aria-current="page">Yayınlar</span>
-  </nav>
-        <p class="kicker">Yayınlar</p>
+          <a href="/">Anasayfa</a><span class="sep">/</span> <span aria-current="page">Yayınlar</span>
+        </nav>
+        <p class="kicker">Yayınlar &amp; Kütüphane</p>
         <h1>10 kitaplık yönetim kütüphanesi.</h1>
-        <p>Her kitabın detay sayfasını açarak içerik başlıklarını inceleyebilir veya erişime açık PDF yayınları indirebilirsiniz.</p>
+        <p>Her kitabın detay sayfasını açarak içerik başlıklarını inceleyebilir veya erişime açık PDF kitap ve makaleleri doğrudan indirebilirsiniz.</p>
+        <div class="pub-stats" aria-label="Yayın özeti">
+          <span class="pub-stat"><strong>10</strong> Kitap</span>
+          <span class="pub-stat"><strong>4</strong> Açık Erişim PDF</span>
+          <span class="pub-stat"><strong>3</strong> Uzmanlık Alanı</span>
+        </div>
       </div>
     </section>
-    <section class="section" style="padding-top:12px">
-      <div class="wrap books">
-        <a class="book book-link" href="/yayinlar/afet-sonrasi-ilk-72-saat"><img src="/assets/img/kitap-ilk-72-saat.jpg" alt="Afet Sonrası İlk 72 Saat"><p>Afet Sonrası İlk 72 Saat</p></a>
-        <a class="book book-link" href="/yayinlar/acil-durum-yonetim-sistemi"><img src="/assets/img/kitap-acil-durum.jpg" alt="Acil Durum Yönetim Sistemi"><p>Acil Durum Yönetim Sistemi</p></a>
-        <a class="book book-link" href="/yayinlar/60-dakikalik-kriz-simulasyonu"><img src="/assets/img/kitap-kriz-simulasyon.jpg" alt="60 Dakikalık Kriz Simülasyonu"><p>60 Dakikalık Kriz Simülasyonu</p></a>
-        <a class="book book-link" href="/yayinlar/kurumsal-afet-risk-yonetimi"><img src="/assets/img/kitap-masterclass.jpg" alt="Kurumsal Afet Risk Yönetimi Masterclass"><p>Kurumsal Afet Risk Yönetimi</p></a>
-        <a class="book book-link" href="/yayinlar/egitim-kurumlari-icin-risk-analizi"><img src="/assets/img/kitap-okullar.jpg" alt="Eğitim Kurumları İçin Risk Analizi"><p>Eğitim Kurumları İçin Risk Analizi</p></a>
-        <a class="book book-link" href="/yayinlar/war-gaming"><img src="/assets/img/kitap-wargaming.jpg" alt="War-Gaming"><p>War-Gaming</p></a>
-        <a class="book book-link" href="/yayinlar/kriz-yonetimi-ve-liderligi"><img src="/assets/img/kitap-kriz-liderlik.jpg" alt="Kriz Yönetimi ve Liderliği"><p>Kriz Yönetimi ve Liderliği</p></a>
-        <a class="book book-link" href="/yayinlar/balans"><img src="/assets/img/kitap-balans.jpg" alt="Balans"><p>Balans</p></a>
-        <a class="book book-link" href="/yayinlar/isg-basari-rehberi"><img src="/assets/img/kitap-isg.jpg" alt="İş Sağlığı ve Güvenliği Başarı Rehberi"><p>İSG Başarı Rehberi</p></a>
-        <a class="book book-link" href="/yayinlar/afet-yonetim-rehberi"><img src="/assets/img/kitap-afet-yonetim-rehberi.jpg" alt="Afet Yönetim Rehberi"><p>Afet Yönetim Rehberi</p></a>
+
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="pub-toolbar">
+          <div class="pub-filters" role="group" aria-label="Yayınları filtrele">
+            <button class="pub-filter" type="button" data-pub-filter="all" aria-pressed="true">Tümü <span class="pub-filter-count">10</span></button>
+            <button class="pub-filter" type="button" data-pub-filter="afet" aria-pressed="false">Afet &amp; Acil Durum <span class="pub-filter-count">4</span></button>
+            <button class="pub-filter" type="button" data-pub-filter="kriz" aria-pressed="false">Kriz &amp; Liderlik <span class="pub-filter-count">3</span></button>
+            <button class="pub-filter" type="button" data-pub-filter="isg" aria-pressed="false">İSG, Okul &amp; Hukuk <span class="pub-filter-count">3</span></button>
+            <button class="pub-filter" type="button" data-pub-filter="pdf" aria-pressed="false">Ücretsiz PDF <span class="pub-filter-count">2</span></button>
+          </div>
+          <p class="pub-count" data-pub-count aria-live="polite">10 yayın gösteriliyor</p>
+        </div>
+
+        <div class="pub-grid">
+          <article class="pub-card" data-pub-card data-category="afet" data-has-pdf="false">
+            <a class="pub-cover" href="/yayinlar/afet-sonrasi-ilk-72-saat" aria-label="Afet Sonrası İlk 72 Saat detay sayfası">
+              <img src="/assets/img/kitap-ilk-72-saat.jpg" alt="Afet Sonrası İlk 72 Saat kitap kapağı" width="900" height="1600" decoding="async" fetchpriority="high">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">01</span>
+                <span class="pub-cat">Afet &amp; Acil Durum</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/afet-sonrasi-ilk-72-saat">Afet Sonrası İlk 72 Saat</a></h3>
+              <p class="pub-desc">Bireyler, aileler ve kurumlar için afet anı ve sonrasındaki kritik ilk 72 saatte hayat kurtaran hazırlık, koordinasyon ve hayatta kalma ilkelerini ele alır.</p>
+              <div class="pub-actions">
+                <a class="btn btn-line pub-btn" href="/yayinlar/afet-sonrasi-ilk-72-saat">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="afet" data-has-pdf="false">
+            <a class="pub-cover" href="/yayinlar/acil-durum-yonetim-sistemi" aria-label="Acil Durum Yönetim Sistemi detay sayfası">
+              <img src="/assets/img/kitap-acil-durum.jpg" alt="Acil Durum Yönetim Sistemi kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">02</span>
+                <span class="pub-cat">Afet &amp; Acil Durum</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/acil-durum-yonetim-sistemi">Acil Durum Yönetim Sistemi</a></h3>
+              <p class="pub-desc">İşletmelerde ve kamu kurumlarında acil durum ekiplerinin kurulması, eylem planlarının hazırlanması ve tatbikat süreçlerinin yönetilmesini sistemli bir yaklaşımla anlatır.</p>
+              <div class="pub-actions">
+                <a class="btn btn-line pub-btn" href="/yayinlar/acil-durum-yonetim-sistemi">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="kriz" data-has-pdf="false">
+            <a class="pub-cover" href="/yayinlar/60-dakikalik-kriz-simulasyonu" aria-label="60 Dakikalık Kriz Simülasyonu detay sayfası">
+              <img src="/assets/img/kitap-kriz-simulasyon.jpg" alt="60 Dakikalık Kriz Simülasyonu kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">03</span>
+                <span class="pub-cat">Kriz &amp; Liderlik</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/60-dakikalik-kriz-simulasyonu">60 Dakikalık Kriz Simülasyonu</a></h3>
+              <p class="pub-desc">Yönetim ekiplerinin gerçekçi kriz senaryoları üzerinde zaman baskısı altında karar alma, koordinasyon ve kriz iletişimi reflekslerini geliştirmeye odaklanır.</p>
+              <div class="pub-actions">
+                <a class="btn btn-line pub-btn" href="/yayinlar/60-dakikalik-kriz-simulasyonu">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="afet" data-has-pdf="false">
+            <a class="pub-cover" href="/yayinlar/kurumsal-afet-risk-yonetimi" aria-label="Kurumsal Afet Risk Yönetimi Masterclass detay sayfası">
+              <img src="/assets/img/kitap-masterclass.jpg" alt="Kurumsal Afet Risk Yönetimi Masterclass kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">04</span>
+                <span class="pub-cat">Afet &amp; Acil Durum</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/kurumsal-afet-risk-yonetimi">Kurumsal Afet Risk Yönetimi Masterclass</a></h3>
+              <p class="pub-desc">Sanayi kuruluşları, holdingler ve büyük ölçekli kurumlarda afet risklerinin belirlenmesi, iş sürekliliği ve kurumsal dayanıklılık stratejilerinin kurulmasını kapsar.</p>
+              <div class="pub-actions">
+                <a class="btn btn-line pub-btn" href="/yayinlar/kurumsal-afet-risk-yonetimi">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="isg" data-has-pdf="false">
+            <a class="pub-cover" href="/yayinlar/egitim-kurumlari-icin-risk-analizi" aria-label="Eğitim Kurumları İçin Risk Analizi detay sayfası">
+              <img src="/assets/img/kitap-okullar.jpg" alt="Eğitim Kurumları İçin Risk Analizi kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">05</span>
+                <span class="pub-cat">İSG, Okul &amp; Hukuk</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/egitim-kurumlari-icin-risk-analizi">Eğitim Kurumları İçin Risk Analizi</a></h3>
+              <p class="pub-desc">Okullar, üniversiteler ve eğitim yerleşkeleri için öğrenci/personel güvenliği, tahliye planlaması ve yapısal olmayan tehlikelerin yönetimine yönelik rehber niteliğindedir.</p>
+              <div class="pub-actions">
+                <a class="btn btn-line pub-btn" href="/yayinlar/egitim-kurumlari-icin-risk-analizi">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="kriz" data-has-pdf="false">
+            <a class="pub-cover" href="/yayinlar/war-gaming" aria-label="War-Gaming detay sayfası">
+              <img src="/assets/img/kitap-wargaming.jpg" alt="War-Gaming kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">06</span>
+                <span class="pub-cat">Kriz &amp; Liderlik</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/war-gaming">War-Gaming</a></h3>
+              <p class="pub-desc">Belirsiz ve yüksek riskli ortamlarda stratejik düşünme, alternatif senaryo testleri ve kriz liderliği kararlarını masa başı simülasyonlarla sınama yöntemlerini sunar.</p>
+              <div class="pub-actions">
+                <a class="btn btn-line pub-btn" href="/yayinlar/war-gaming">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="kriz" data-has-pdf="false">
+            <a class="pub-cover" href="/yayinlar/kriz-yonetimi-ve-liderligi" aria-label="Kriz Yönetimi ve Liderliği detay sayfası">
+              <img src="/assets/img/kitap-kriz-liderlik.jpg" alt="Kriz Yönetimi ve Liderliği kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">07</span>
+                <span class="pub-cat">Kriz &amp; Liderlik</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/kriz-yonetimi-ve-liderligi">Kriz Yönetimi ve Liderliği</a></h3>
+              <p class="pub-desc">Kriz dönemlerinde liderlik duruşu, hızlı ve doğru karar alma, ekip koordinasyonu ve güven temelli iletişim ilkelerini akademik ve saha örnekleriyle ele alır.</p>
+              <div class="pub-actions">
+                <a class="btn btn-line pub-btn" href="/yayinlar/kriz-yonetimi-ve-liderligi">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="isg" data-has-pdf="true">
+            <a class="pub-cover" href="/yayinlar/balans" aria-label="Balans detay sayfası">
+              <img src="/assets/img/kitap-balans.jpg" alt="Balans kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">08</span>
+                <span class="pub-cat">İSG, Okul &amp; Hukuk</span>
+                <span class="pub-pdf-badge">Ücretsiz PDF</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/balans">Balans</a></h3>
+              <p class="pub-desc">Yapısal kusurlar, iş sözleşmeleri ve sorumluluk dengelerini hukuki ve teknik perspektiften inceleyen başvuru kaynağıdır.</p>
+              <div class="pub-actions">
+                <a class="btn btn-copper pub-btn" href="https://onurozbay.com/wp-content/uploads/2025/02/Kitap-2-Balans.pdf" target="_blank" rel="noopener">PDF İndir ↗</a>
+                <a class="btn btn-line pub-btn" href="/yayinlar/balans">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="isg" data-has-pdf="false">
+            <a class="pub-cover" href="/yayinlar/isg-basari-rehberi" aria-label="İş Sağlığı ve Güvenliği Başarı Rehberi detay sayfası">
+              <img src="/assets/img/kitap-isg.jpg" alt="İş Sağlığı ve Güvenliği Başarı Rehberi kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">09</span>
+                <span class="pub-cat">İSG, Okul &amp; Hukuk</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/isg-basari-rehberi">İş Sağlığı ve Güvenliği Başarı Rehberi</a></h3>
+              <p class="pub-desc">İşletmelerde yalnızca mevzuata uyum değil, sürdürülebilir güvenlik kültürü oluşturmayı hedefleyen uygulamalı iş sağlığı ve güvenliği rehberidir.</p>
+              <div class="pub-actions">
+                <a class="btn btn-line pub-btn" href="/yayinlar/isg-basari-rehberi">İncele →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card" data-pub-card data-category="afet" data-has-pdf="true">
+            <a class="pub-cover" href="/yayinlar/afet-yonetim-rehberi" aria-label="Afet Yönetim Rehberi detay sayfası">
+              <img src="/assets/img/kitap-afet-yonetim-rehberi.jpg" alt="Afet Yönetim Rehberi kitap kapağı" width="900" height="1600" decoding="async">
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-num">10</span>
+                <span class="pub-cat">Afet &amp; Acil Durum</span>
+                <span class="pub-pdf-badge">Ücretsiz PDF</span>
+              </div>
+              <h3 class="pub-title"><a href="/yayinlar/afet-yonetim-rehberi">Afet Yönetim Rehberi</a></h3>
+              <p class="pub-desc">Afet yönetimi süreçlerini kapsamlı biçimde ele alan, uygulanabilir politikalar ve saha uygulamaları sunan temel başvuru kitabıdır.</p>
+              <div class="pub-actions">
+                <a class="btn btn-copper pub-btn" href="https://onurozbay.com/wp-content/uploads/2025/02/Kitap-3-AFET-YONETIM-REHBERI_compressed.pdf" target="_blank" rel="noopener">PDF İndir ↗</a>
+                <a class="btn btn-line pub-btn" href="/yayinlar/afet-yonetim-rehberi">İncele →</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
-    <section class="section" style="padding-top:0">
+
+    <section class="section section-no-top">
       <div class="wrap">
         <p class="kicker">E-katalog</p>
-        <h2 style="font-family:var(--display);font-size:36px;font-weight:800;margin:0 0 22px;">İndirilebilir yayınlar.</h2>
+        <h2 class="section-heading">İndirilebilir yayınlar.</h2>
+        <p class="section-sub">Açık erişime sunulmuş kitap ve akademik makaleleri yeni sekmede PDF olarak açabilir veya cihazınıza indirebilirsiniz.</p>
         <div class="service-list">
-          <a class="service-row" href="https://onurozbay.com/wp-content/uploads/2025/02/Kitap-2-Balans.pdf" target="_blank" rel="noopener"><span class="num">PDF</span><div><h3>Balans</h3><p>Yapısal kusurlar, iş sözleşmeleri.</p></div><span class="arrow">→</span></a>
-          <a class="service-row" href="https://onurozbay.com/wp-content/uploads/2025/02/Kitap-3-AFET-YONETIM-REHBERI_compressed.pdf" target="_blank" rel="noopener"><span class="num">PDF</span><div><h3>Afet Yönetim Rehberi</h3><p>Afet yönetimi süreçlerini kapsamlı biçimde ele alan başvuru kitabı.</p></div><span class="arrow">→</span></a>
-          <a class="service-row" href="https://onurozbay.com/wp-content/uploads/2025/02/Makale-1-is-sagligi-ve-guvenligi-yonetim-plani.pdf" target="_blank" rel="noopener"><span class="num">PDF</span><div><h3>İş Sağlığı ve Güvenliği Yönetim Planı</h3><p>İSG yönetim planına dair makale.</p></div><span class="arrow">→</span></a>
-          <a class="service-row" href="https://onurozbay.com/wp-content/uploads/2025/02/Makale-3-BEKLENEN-MARMARA-DEPREMININ-OLUMSUZ-ETKILERI.pdf" target="_blank" rel="noopener"><span class="num">PDF</span><div><h3>Beklenen Marmara Depreminin Olumsuz Etkileri</h3><p>Riskler, hazırlıklar ve olası etkiler üzerine çalışma.</p></div><span class="arrow">→</span></a>
+          <a class="service-row download-row" href="https://onurozbay.com/wp-content/uploads/2025/02/Kitap-2-Balans.pdf" target="_blank" rel="noopener" aria-label="Balans PDF kitabını yeni sekmede indir"><span class="num">KİTAP</span><div><h3>Balans</h3><p>Yapısal kusurlar, iş sözleşmeleri ve sorumluluk dengeleri.</p></div><span class="download-pill">PDF İndir ↗</span></a>
+          <a class="service-row download-row" href="https://onurozbay.com/wp-content/uploads/2025/02/Kitap-3-AFET-YONETIM-REHBERI_compressed.pdf" target="_blank" rel="noopener" aria-label="Afet Yönetim Rehberi PDF kitabını yeni sekmede indir"><span class="num">KİTAP</span><div><h3>Afet Yönetim Rehberi</h3><p>Afet yönetimi süreçlerini kapsamlı biçimde ele alan başvuru kitabı.</p></div><span class="download-pill">PDF İndir ↗</span></a>
+          <a class="service-row download-row" href="https://onurozbay.com/wp-content/uploads/2025/02/Makale-1-is-sagligi-ve-guvenligi-yonetim-plani.pdf" target="_blank" rel="noopener" aria-label="İş Sağlığı ve Güvenliği Yönetim Planı PDF makalesini yeni sekmede indir"><span class="num num-article">MAKALE</span><div><h3>İş Sağlığı ve Güvenliği Yönetim Planı</h3><p>İSG yönetim planına dair akademik makale.</p></div><span class="download-pill">PDF İndir ↗</span></a>
+          <a class="service-row download-row" href="https://onurozbay.com/wp-content/uploads/2025/02/Makale-3-BEKLENEN-MARMARA-DEPREMININ-OLUMSUZ-ETKILERI.pdf" target="_blank" rel="noopener" aria-label="Beklenen Marmara Depreminin Olumsuz Etkileri PDF makalesini yeni sekmede indir"><span class="num num-article">MAKALE</span><div><h3>Beklenen Marmara Depreminin Olumsuz Etkileri</h3><p>Riskler, hazırlıklar ve olası etkiler üzerine çalışma.</p></div><span class="download-pill">PDF İndir ↗</span></a>
         </div>
       </div>
     </section>
@@ -127,6 +311,6 @@
     </div>
   </footer>
   <a class="mobile-call" href="tel:+905325147063">Hemen ara</a>
-  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/site.js?v=4"></script>
 </body>
 </html>
