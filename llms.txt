@@ -1,50 +1,68 @@
 # Doç. Dr. Onur Özbay
 
-> Afet ve acil durum yönetimi, kriz liderliği, risk analizi, bina performans analizi (TBDY 2018), kurumsal eğitimler ve kurumsal dayanıklılık alanlarında akademik ve saha çalışmaları.
+> Afet ve acil durum yönetimi, kriz liderliği, risk analizi, bina performans analizi (TBDY 2018), iş sağlığı ve güvenliği (6331 sayılı Kanun), kurumsal eğitimler ve kurumsal dayanıklılık alanlarında akademik ve saha çalışmaları yürüten uzman.
 
+## Kimlik ve Öne Çıkan Görevler
+- Ad / Unvan: Doç. Dr. Onur Özbay (Akademisyen, Jeoloji Mühendisi, A Sınıfı İş Güvenliği Uzmanı)
+- Akademik Görev: Brussels Capital University (BCU) Sağlık ve Sosyal Bilimler Bölüm Başkanı
+- Sivil Toplum: ADAFED Yönetim Kurulu Başkanı
+- Kurum: ONOVA Afet ve Risk Akademisi Kurucusu (https://www.onova.com.tr)
+- Uluslararası Eğitim: Birleşmiş Milletler afet yönetimi eğitimleri
+- Yayınlar: 10 kitaplık yönetim kütüphanesi (2 açık erişim PDF kitap + 2 açık erişim PDF makale)
+- Hizmet Bölgesi: Türkiye geneli (Adana merkez ve İstanbul şube)
+
+## İletişim ve Adresler
 - Kanonik Web Sitesi: https://www.onurozbay.com.tr
-- İletişim E-posta: info@onurozbay.com.tr
+- E-posta: info@onurozbay.com.tr
 - Telefon: +90 532 514 70 63
-- Merkez: Güzelyalı Mah. Şehitler Bulvarı, Turgut Özal Blv. 102/3, 01170 Çukurova / Adana
-- Şube: İnkılap Mahallesi Seyit Onbaşı Cad. Global Plaza No:69/1-2-3 Ümraniye / İstanbul
-- Bağlı Kurum: ONOVA Afet ve Risk Akademisi (https://www.onova.com.tr)
+- Adana Merkez: Güzelyalı Mah. Şehitler Bulvarı, Turgut Özal Blv. 102/3, 01170 Çukurova / Adana
+- İstanbul Şube: İnkılap Mah. Seyit Onbaşı Cad. Global Plaza No:69/1-2-3, Ümraniye / İstanbul
+
+## Ayrıntılı Yapay Zeka Referansı
+- [Tam İçerik Özeti (llms-full.txt)](https://www.onurozbay.com.tr/llms-full.txt): Tüm hizmet, eğitim, kitap, makale ve SSS içeriklerinin eksiksiz metin özeti.
 
 ## Ana Sayfalar
-- [Anasayfa](https://www.onurozbay.com.tr/)
-- [Biyografi](https://www.onurozbay.com.tr/biyografi)
-- [Hizmetler](https://www.onurozbay.com.tr/hizmetler)
-- [Eğitimler ve Tatbikatlar](https://www.onurozbay.com.tr/egitimler)
-- [Yayınlar](https://www.onurozbay.com.tr/yayinlar)
-- [Yazılar](https://www.onurozbay.com.tr/yazilar)
-- [Sık Sorulan Sorular](https://www.onurozbay.com.tr/sss)
-- [İletişim](https://www.onurozbay.com.tr/iletisim)
-- [KVKK & Gizlilik](https://www.onurozbay.com.tr/kvkk)
+- [Anasayfa](https://www.onurozbay.com.tr/): Genel tanıtım, öne çıkan hizmetler, 5 kitap, son yazılar ve sık sorulan sorular.
+- [Biyografi](https://www.onurozbay.com.tr/biyografi): Akademik geçmiş, görevler, uzmanlık alanları, misyon ve vizyon.
+- [Hizmetler](https://www.onurozbay.com.tr/hizmetler): Kurumsal ve teknik 7 danışmanlık hizmetinin tamamı.
+- [Eğitimler ve Tatbikatlar](https://www.onurozbay.com.tr/egitimler): ONOVA Akademi kurumsal eğitim ve tatbikat programları.
+- [Yayınlar](https://www.onurozbay.com.tr/yayinlar): 10 kitaplık yönetim kütüphanesi ve 4 açık erişimli PDF yayın.
+- [Yazılar](https://www.onurozbay.com.tr/yazilar): Deprem güvenliği ve yapı performansı üzerine 6 teknik yazı.
+- [Sık Sorulan Sorular](https://www.onurozbay.com.tr/sss): Danışmanlık, mevzuat, bina analizi ve eğitim süreçleri.
+- [İletişim](https://www.onurozbay.com.tr/iletisim): Telefon, e-posta, Adana/İstanbul adresleri ve talep formu.
+- [KVKK & Gizlilik](https://www.onurozbay.com.tr/kvkk): Kişisel verilerin korunması ve gizlilik bilgilendirmesi.
 
-## Hizmetler
-- [Bina Performans Analizi](https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi)
-- [İş Kazası Kök Neden Analizi](https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi)
-- [Afet Yönetim Sistemi](https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi)
-- [3. Göz Denetimleri](https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri)
-- [Kurumsal Dayanıklılık](https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik)
-- [Risk Analizi ve Kriz Yönetimi](https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi)
-- [Patlamadan Korunma Dokümanı](https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani)
+## Hizmetler (7)
+- [Bina Performans Analizi](https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi): Mevcut binaların deprem altındaki davranışını TBDY 2018 esaslarına göre beton dayanımı, donatı ve zemin verileriyle analiz edip güçlendirme ihtiyacını raporlar.
+- [İş Kazası Kök Neden Analizi](https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi): İş kazalarında yalnızca görünen nedenin ötesindeki teknik, organizasyonel ve yönetimsel faktörleri inceleyerek tekrar etmesini önleyecek aksiyonları belirler.
+- [Afet Yönetim Sistemi](https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi): Deprem, yangın, sel ve endüstriyel krizlere karşı hazırlık, müdahale, iyileştirme ve normale dönüş süreçlerini kurumsal ve uygulanabilir bir modele bağlar.
+- [3. Göz Denetimleri](https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri): İşletmeyi kurum dışı bağımsız uzman bakış açısıyla inceleyerek alışkanlık nedeniyle gözden kaçan saha risklerini tespit eder ve proaktif raporlama sunar.
+- [Kurumsal Dayanıklılık](https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik): Doğal afet, yangın, tedarik zinciri kesintisi ve operasyonel krizlerden en az etkilenerek faaliyetlerin sürmesini sağlayan bütüncül dayanıklılık yaklaşımı.
+- [Risk Analizi ve Kriz Yönetimi](https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi): İşletmeye özgü tehlikeleri kriz ortaya çıkmadan analiz eder; kriz anında hızlı, koordineli ve doğru karar alınmasını sağlayan yönetim yapısını kurar.
+- [Patlamadan Korunma Dokümanı](https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani): Yanıcı gaz, buhar, sis veya toz bulunan proseslerde patlayıcı ortam risklerini işyerine özgü değerlendirir, tehlikeli bölge sınıflandırması ve önlemleri planlar.
 
-## Kitaplar & Yayınlar
-- [Afet Sonrası İlk 72 Saat](https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat)
-- [Acil Durum Yönetim Sistemi](https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi)
-- [60 Dakikalık Kriz Simülasyonu](https://www.onurozbay.com.tr/yayinlar/60-dakikalik-kriz-simulasyonu)
-- [Kurumsal Afet Risk Yönetimi Masterclass](https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi)
-- [Eğitim Kurumları İçin Risk Analizi](https://www.onurozbay.com.tr/yayinlar/egitim-kurumlari-icin-risk-analizi)
-- [War-Gaming](https://www.onurozbay.com.tr/yayinlar/war-gaming)
-- [Kriz Yönetimi ve Liderliği](https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi)
-- [Balans](https://www.onurozbay.com.tr/yayinlar/balans)
-- [İş Sağlığı ve Güvenliği Başarı Rehberi](https://www.onurozbay.com.tr/yayinlar/isg-basari-rehberi)
-- [Afet Yönetim Rehberi](https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi)
+## Kitaplar & Yayınlar (10)
+- [Afet Sonrası İlk 72 Saat](https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat) (Afet & Acil Durum): Bireyler, aileler ve kurumlar için afet anı ve sonrasındaki kritik ilk 72 saatte hayat kurtaran hazırlık, koordinasyon ve hayatta kalma ilkelerini ele alır.
+- [Acil Durum Yönetim Sistemi](https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi) (Afet & Acil Durum): İşletmelerde ve kamu kurumlarında acil durum ekiplerinin kurulması, eylem planlarının hazırlanması ve tatbikat süreçlerinin yönetilmesini sistemli bir yaklaşımla anlatır.
+- [60 Dakikalık Kriz Simülasyonu](https://www.onurozbay.com.tr/yayinlar/60-dakikalik-kriz-simulasyonu) (Kriz & Liderlik): Yönetim ekiplerinin gerçekçi kriz senaryoları üzerinde zaman baskısı altında karar alma, koordinasyon ve kriz iletişimi reflekslerini geliştirmeye odaklanır.
+- [Kurumsal Afet Risk Yönetimi Masterclass](https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi) (Afet & Acil Durum): Sanayi kuruluşları, holdingler ve büyük ölçekli kurumlarda afet risklerinin belirlenmesi, iş sürekliliği ve kurumsal dayanıklılık stratejilerinin kurulmasını kapsar.
+- [Eğitim Kurumları İçin Risk Analizi](https://www.onurozbay.com.tr/yayinlar/egitim-kurumlari-icin-risk-analizi) (İSG, Okul & Hukuk): Okullar, üniversiteler ve eğitim yerleşkeleri için öğrenci/personel güvenliği, tahliye planlaması ve yapısal olmayan tehlikelerin yönetimine yönelik rehber niteliğindedir.
+- [War-Gaming](https://www.onurozbay.com.tr/yayinlar/war-gaming) (Kriz & Liderlik): Belirsiz ve yüksek riskli ortamlarda stratejik düşünme, alternatif senaryo testleri ve kriz liderliği kararlarını masa başı simülasyonlarla sınama yöntemlerini sunar.
+- [Kriz Yönetimi ve Liderliği](https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi) (Kriz & Liderlik): Kriz dönemlerinde liderlik duruşu, hızlı ve doğru karar alma, ekip koordinasyonu ve güven temelli iletişim ilkelerini akademik ve saha örnekleriyle ele alır.
+- [Balans](https://www.onurozbay.com.tr/yayinlar/balans) (İSG, Okul & Hukuk, Ücretsiz PDF): Yapısal kusurlar, iş sözleşmeleri ve sorumluluk dengelerini hukuki ve teknik perspektiften inceleyen başvuru kaynağıdır.
+- [İş Sağlığı ve Güvenliği Başarı Rehberi](https://www.onurozbay.com.tr/yayinlar/isg-basari-rehberi) (İSG, Okul & Hukuk): İşletmelerde yalnızca mevzuata uyum değil, sürdürülebilir güvenlik kültürü oluşturmayı hedefleyen uygulamalı iş sağlığı ve güvenliği rehberidir.
+- [Afet Yönetim Rehberi](https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi) (Afet & Acil Durum, Ücretsiz PDF): Afet yönetimi süreçlerini kapsamlı biçimde ele alan, uygulanabilir politikalar ve saha uygulamaları sunan temel başvuru kitabıdır.
 
-## Yazılar
-- [Kısa Kolon Etkisi Nedir?](https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir)
-- [Yumuşak Kat Düzensizliği Nedir?](https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir)
-- [Bina Performans Analizi Kaç Gün Sürer?](https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer)
-- [Performans Analizi Riskli Çıkarsa Ne Olur?](https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur)
-- [Fabrikamız Depreme Dayanıklı mı?](https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi)
-- [Dükkânlarda Kolon Kesilmesi](https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi)
+## Açık Erişim PDF Yayınları (4)
+- [Balans (Kitap PDF)](https://onurozbay.com/wp-content/uploads/2025/02/Kitap-2-Balans.pdf)
+- [Afet Yönetim Rehberi (Kitap PDF)](https://onurozbay.com/wp-content/uploads/2025/02/Kitap-3-AFET-YONETIM-REHBERI_compressed.pdf)
+- [İş Sağlığı ve Güvenliği Yönetim Planı (Makale PDF)](https://onurozbay.com/wp-content/uploads/2025/02/Makale-1-is-sagligi-ve-guvenligi-yonetim-plani.pdf)
+- [Beklenen Marmara Depreminin Olumsuz Etkileri (Makale PDF)](https://onurozbay.com/wp-content/uploads/2025/02/Makale-3-BEKLENEN-MARMARA-DEPREMININ-OLUMSUZ-ETKILERI.pdf)
+
+## Deprem Güvenliği Yazıları (6)
+- [Kısa Kolon Etkisi Nedir?](https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir): Kısa kolon etkisi nasıl oluşur, neden yüksek kesme kuvvetiyle ağır hasara yol açar ve bina performans analizi kapsamında nasıl tespit edilir?
+- [Yumuşak Kat Düzensizliği Nedir?](https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir): Zemin katı dükkân veya otopark olan binalarda yumuşak kat düzensizliği nedir, depremde neden kritik hasar üretir ve nasıl belirlenir?
+- [Bina Performans Analizi Kaç Gün Sürer?](https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer): Bina performans analizi süresini belirleyen kat sayısı, proje bulunurluğu, saha incelemesi ve TBDY 2018 modelleme aşamalarını sade şekilde açıklar.
+- [Performans Analizi Riskli Çıkarsa Ne Olur?](https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur): Bina performans analizi riskli çıkarsa izlenecek güçlendirme, yenileme ve karar süreçlerini; riski bilmeden kullanmanın doğurduğu tehlikeleri ele alır.
+- [Fabrikamız Depreme Dayanıklı mı?](https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi): Sanayi yapıları ve fabrikaların dış görünüşle değerlendirilemeyeceğini; üretim, can güvenliği ve iş sürekliliği için deprem analizinin önemini açıklar.
+- [Dükkânlarda Kolon Kesilmesi](https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi): Zemin kat dükkânlarda kolon kesilmesi tespit edildiğinde binanın tamamını etkileyen riskler ve izlenmesi gereken acil teknik yol haritası.

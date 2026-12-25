@@ -3,4 +3,52 @@ Allow: /
 Disallow: /dashboard
 Disallow: /dashboard/
 
+# Explicit AI & Generative Search Crawlers (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
 Sitemap: https://www.onurozbay.com.tr/sitemap.xml
+# LLMs / AI summary: https://www.onurozbay.com.tr/llms.txt
+# LLMs / Full knowledge base: https://www.onurozbay.com.tr/llms-full.txt

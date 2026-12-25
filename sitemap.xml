@@ -1,35 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.onurozbay.com.tr/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/biyografi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/hizmetler</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/egitimler</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/60-dakikalik-kriz-simulasyonu</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/egitim-kurumlari-icin-risk-analizi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/war-gaming</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/balans</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/isg-basari-rehberi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yazilar</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/sss</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/kvkk</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.onurozbay.com.tr/iletisim</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.onurozbay.com.tr/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/onur-ozbay.jpg</image:loc><image:title>Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/biyografi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/onur-ozbay.jpg</image:loc><image:title>Doç. Dr. Onur Özbay Portre</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/hizmetler</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/egitimler</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-ilk-72-saat.jpg</image:loc><image:title>Afet Sonrası İlk 72 Saat — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-acil-durum.jpg</image:loc><image:title>Acil Durum Yönetim Sistemi — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/60-dakikalik-kriz-simulasyonu</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-kriz-simulasyon.jpg</image:loc><image:title>60 Dakikalık Kriz Simülasyonu — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-masterclass.jpg</image:loc><image:title>Kurumsal Afet Risk Yönetimi Masterclass — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/egitim-kurumlari-icin-risk-analizi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-okullar.jpg</image:loc><image:title>Eğitim Kurumları İçin Risk Analizi — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/war-gaming</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-wargaming.jpg</image:loc><image:title>War-Gaming — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-kriz-liderlik.jpg</image:loc><image:title>Kriz Yönetimi ve Liderliği — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/balans</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-balans.jpg</image:loc><image:title>Balans — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/isg-basari-rehberi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-isg.jpg</image:loc><image:title>İş Sağlığı ve Güvenliği Başarı Rehberi — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority><image:image><image:loc>https://www.onurozbay.com.tr/assets/img/kitap-afet-yonetim-rehberi.jpg</image:loc><image:title>Afet Yönetim Rehberi — Doç. Dr. Onur Özbay</image:title></image:image></url>
+  <url><loc>https://www.onurozbay.com.tr/yazilar</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/sss</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/kvkk</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.onurozbay.com.tr/iletisim</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
 </urlset>
