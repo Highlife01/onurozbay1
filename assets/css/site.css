@@ -941,6 +941,43 @@ select {
   font-weight: 500;
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.footer-credit {
+  color: var(--subtle);
+}
+
+.footer-credit::before {
+  content: "·";
+  margin-right: 14px;
+  color: var(--border-strong);
+}
+
+.footer-credit a {
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 78, 216, 0.28);
+  text-underline-offset: 3px;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.footer-credit a:hover {
+  color: var(--primary);
+  text-decoration-color: var(--primary);
+}
+
+@media (max-width: 720px) {
+  .footer-credit::before {
+    display: none;
+  }
+}
+
 /* Subpages */
 .page-hero {
   background:
