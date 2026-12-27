@@ -479,6 +479,7 @@ export function createMailCenter({
   app,
   db,
   toast,
+  initialAccounts = [],
   getSubmissions,
   getCurrentUser,
   getIsAdmin,
@@ -493,6 +494,17 @@ export function createMailCenter({
     if (typeof getIsAdmin === "function" && getIsAdmin()) return true;
     return true;
   };
+  const mergeAccounts = (rows = []) => {
+    const accMap = new Map();
+    DEFAULT_ACCOUNTS.forEach((a) => accMap.set(a.id, { ...a }));
+    rows.forEach((row) => {
+      if (!row?.id) return;
+      const prev = accMap.get(row.id) || { summary: { ok: false, inboxTotal: 0, inboxUnseen: 0, usedMb: 0 }, allowedRoles: ["super_admin", "admin"], hasCredentials: false };
+      accMap.set(row.id, { ...prev, ...row, id: row.id });
+    });
+    return [...accMap.values()];
+  };
+  let preseededAccounts = Array.isArray(initialAccounts) && initialAccounts.length > 0;
 
   const state = {
     initialized: false,
@@ -504,7 +516,7 @@ export function createMailCenter({
     accountErrors: [],
     masterKeyConfigured: false,
     wsTab: "mailbox", // mailbox | forms | drafts | contacts | templates | rules | forwarding | archive | tracking | ai | automation | settings
-    accounts: DEFAULT_ACCOUNTS.map((a) => ({ ...a })),
+    accounts: mergeAccounts(initialAccounts),
     activeAccountId: "all",
     activeFolder: "INBOX",
     folders: [],
@@ -706,15 +718,10 @@ export function createMailCenter({
           const loaded = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           state.aiProfiles = loaded.length ? loaded : DEFAULT_AI_PROFILES.map((p) => ({ ...p }));
         });
-        add("accounts", getDocs(collection(db, "mailAccountMeta")), (snap) => {
-          const accMap = new Map();
-          DEFAULT_ACCOUNTS.forEach((a) => accMap.set(a.id, { ...a }));
-          snap.docs.forEach((d) => {
-            const row = { id: d.id, ...d.data() };
-            const prev = accMap.get(d.id) || { summary: { ok: false, inboxTotal: 0, inboxUnseen: 0, usedMb: 0 }, allowedRoles: ["super_admin", "admin"], hasCredentials: false };
-            accMap.set(d.id, { ...prev, ...row, id: d.id });
-          });
-          state.accounts = [...accMap.values()];
+        add("accounts", (preseededAccounts && !force) ? Promise.resolve(null) : getDocs(collection(db, "mailAccountMeta")), (snap) => {
+          if (!snap) return;
+          preseededAccounts = false;
+          state.accounts = mergeAccounts(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
           if (!state.accounts.some((a) => a.id === state.editingAccountId) && state.accounts.length) {
             state.editingAccountId = state.accounts[0].id;
           }
@@ -1420,7 +1427,8 @@ export function createMailCenter({
     if (keydownBound) return;
     keydownBound = true;
     document.addEventListener("keydown", (e) => {
-      if (!containerEl || !containerEl.isConnected) return;
+      if (!containerEl || !containerEl.isConnected || !containerEl.offsetParent) return;
+      if (!containerEl.querySelector(".mc-shell")) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         openCommandPalette();
@@ -1577,7 +1585,7 @@ export function createMailCenter({
                       <strong class="ii-name" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${pinned ? "📌 " : ""}${esc(fmtSender(it.from))}</strong>
                       <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
                         <span style="font-size:11px;color:#334155;white-space:nowrap;">${fmtMailDate(it.date)}</span>
-                        <button type="button" data-mc-rowstar="${esc(k)}" title="${it.flagged ? "Yıldızı kaldır" : "Yıldızla"}" style="border:0;background:transparent;cursor:pointer;font-size:13px;line-height:1;padding:1px 3px;color:${it.flagged ? "#D97706" : "#94A3B8"};">${it.flagged ? "★" : "☆"}</button>
+                        <button type="button" data-mc-rowstar="${esc(k)}" title="${it.flagged ? "Yıldızı kaldır" : "Yıldızla"}" style="border:0;background:transparent;cursor:pointer;font-size:13px;line-height:1;padding:1px 3px;color:${it.flagged ? "#D97706" : "#64748B"};">${it.flagged ? "★" : "☆"}</button>
                         <button type="button" data-mc-rowdel="${esc(k)}" title="Sil" style="border:0;background:transparent;cursor:pointer;font-size:12px;line-height:1;padding:1px 4px;color:#DC2626;font-weight:700;">×</button>
                       </div>
                     </div>
@@ -1775,7 +1783,7 @@ export function createMailCenter({
         </div>
         <div class="table-wrap"><table>
           <thead><tr><th>Ad</th><th>E-posta</th><th>Telefon</th><th>Kurum</th><th>Grup</th><th>İşlem</th></tr></thead>
-          <tbody>${list.map((c) => `<tr>
+          <tbody id="mcConTbody">${list.map((c) => `<tr>
             <td><strong>${esc(c.name || "-")}</strong></td>
             <td>${esc(c.email)}</td>
             <td>${esc(c.phone || "-")}</td>
@@ -2123,8 +2131,28 @@ export function createMailCenter({
     `;
   }
 
+  function ensureMailStyles() {
+    if (document.getElementById("mc-styles")) return;
+    const styleEl = document.createElement("style");
+    styleEl.id = "mc-styles";
+    styleEl.textContent = `
+      .mc-shell.mc-dark { --mc-ink:#F8FAFC; --mc-muted:#CBD5E1; background:#020617; color:#F1F5F9; padding:16px; border-radius:16px; }
+      .mc-shell.mc-dark .card { background:#0F172A; border-color:#475569; color:#F1F5F9; }
+      .mc-shell.mc-dark .input, .mc-shell.mc-dark .select, .mc-shell.mc-dark .textarea { background:#020617; border-color:#334155; color:#F8FAFC; }
+      .mc-shell.mc-dark .inbox-item { background:#0F172A; border-color:#334155; color:#F1F5F9; }
+      .mc-shell.mc-dark .inbox-item.active { background:#1E3A8A; border-left:4px solid #60A5FA; }
+      .mc-shell.mc-dark .inbox-item.unread { background:#172554; }
+      .mc-shell.mc-dark .btn-outline { background:#1E293B; color:#F8FAFC; border-color:#334155; }
+      .mc-shell.mc-dark th { background:#1E293B; color:#F8FAFC; border-color:#475569; }
+      .mc-shell.mc-dark td { color:#F1F5F9; border-color:#334155; }
+      @media (max-width: 1220px) { .mc-grid { grid-template-columns: 1fr !important; } }
+    `;
+    document.head.appendChild(styleEl);
+  }
+
   function render() {
     if (!containerEl) return;
+    ensureMailStyles();
     bindGlobalShortcuts();
     const dark = state.prefs.theme === "dark";
     const tabs = [
@@ -2143,18 +2171,6 @@ export function createMailCenter({
     ];
 
     containerEl.innerHTML = `
-      <style>
-        .mc-shell.mc-dark { --mc-ink:#F8FAFC; --mc-muted:#CBD5E1; background:#020617; color:#F1F5F9; padding:16px; border-radius:16px; }
-        .mc-shell.mc-dark .card { background:#0F172A; border-color:#475569; color:#F1F5F9; }
-        .mc-shell.mc-dark .input, .mc-shell.mc-dark .select, .mc-shell.mc-dark .textarea { background:#020617; border-color:#334155; color:#F8FAFC; }
-        .mc-shell.mc-dark .inbox-item { background:#0F172A; border-color:#334155; color:#F1F5F9; }
-        .mc-shell.mc-dark .inbox-item.active { background:#1E3A8A; border-left:4px solid #60A5FA; }
-        .mc-shell.mc-dark .inbox-item.unread { background:#172554; }
-        .mc-shell.mc-dark .btn-outline { background:#1E293B; color:#F8FAFC; border-color:#334155; }
-        .mc-shell.mc-dark th { background:#1E293B; color:#F8FAFC; border-color:#475569; }
-        .mc-shell.mc-dark td { color:#F1F5F9; border-color:#334155; }
-        @media (max-width: 1220px) { .mc-grid { grid-template-columns: 1fr !important; } }
-      </style>
       <div class="mc-shell ${dark ? "mc-dark" : ""}">
         <div class="page-head">
           <div>
@@ -2663,8 +2679,45 @@ export function createMailCenter({
       } catch (err) { toast(err?.message || "Taslak silinemedi.", true); }
     });
 
-    // Contacts
-    containerEl.querySelector("#mcConSearch")?.addEventListener("input", (e) => { state.contactSearch = e.target.value; render(); });
+    // Contacts (targeted tbody update preserves input focus!)
+    let conSearchTimer = 0;
+    const bindContactActions = () => {
+      containerEl.querySelectorAll("[data-mc-mailto]").forEach((b) => b.onclick = () => openCompose({ toOverride: b.dataset.mcMailto }));
+      containerEl.querySelectorAll("[data-mc-delcon]").forEach((b) => b.onclick = async () => {
+        try {
+          await deleteDoc(doc(db, "mailContacts", b.dataset.mcDelcon));
+          await loadExtras(["contacts"]);
+          render();
+          toast("Kişi silindi.");
+        } catch (err) { toast(err?.message || "Kişi silinemedi.", true); }
+      });
+    };
+    containerEl.querySelector("#mcConSearch")?.addEventListener("input", (e) => {
+      state.contactSearch = e.target.value;
+      clearTimeout(conSearchTimer);
+      conSearchTimer = setTimeout(() => {
+        const tbody = containerEl?.querySelector("#mcConTbody");
+        if (!tbody) return;
+        const q = state.contactSearch.toLocaleLowerCase("tr-TR");
+        const nextList = state.contacts.filter((c) => {
+          if (state.contactGroupFilter !== "all" && (c.group || "Genel") !== state.contactGroupFilter) return false;
+          if (!q) return true;
+          return `${c.name || ""} ${c.email || ""} ${c.company || ""} ${c.phone || ""}`.toLocaleLowerCase("tr-TR").includes(q);
+        });
+        tbody.innerHTML = nextList.map((c) => `<tr>
+          <td><strong>${esc(c.name || "-")}</strong></td>
+          <td>${esc(c.email)}</td>
+          <td>${esc(c.phone || "-")}</td>
+          <td>${esc(c.company || "-")}</td>
+          <td><span class="pill pill-muted">${esc(c.group || "Genel")}</span></td>
+          <td style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" data-mc-mailto="${esc(c.email)}">Yaz</button>
+            <button type="button" class="btn btn-danger btn-sm" data-mc-delcon="${esc(c.id)}">Sil</button>
+          </td>
+        </tr>`).join("") || `<tr><td colspan="6" class="empty-state">Kişi bulunamadı.</td></tr>`;
+        bindContactActions();
+      }, 90);
+    });
     containerEl.querySelectorAll("[data-mc-cgrp]").forEach((b) => b.onclick = () => { state.contactGroupFilter = b.dataset.mcCgrp; render(); });
     containerEl.querySelector("#mcConForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -2699,78 +2752,82 @@ export function createMailCenter({
       const lines = ["name,email,phone,company,group", ...state.contacts.map((c) => [c.name, c.email, c.phone, c.company, c.group].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))];
       downloadText("safirmail-kisiler.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
     });
-    containerEl.querySelectorAll("[data-mc-mailto]").forEach((b) => b.onclick = () => openCompose({ toOverride: b.dataset.mcMailto }));
-    containerEl.querySelectorAll("[data-mc-delcon]").forEach((b) => b.onclick = async () => {
-      try {
-        await deleteDoc(doc(db, "mailContacts", b.dataset.mcDelcon));
-        await loadExtras(["contacts"]);
-        render();
-        toast("Kişi silindi.");
-      } catch (err) { toast(err?.message || "Kişi silinemedi.", true); }
-    });
+    bindContactActions();
 
     // Templates
     containerEl.querySelector("#mcTplForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      await addDoc(collection(db, "mailTemplates"), {
-        tenantId: TENANT_ID,
-        name: containerEl.querySelector("#mcTplName").value.trim(),
-        subject: containerEl.querySelector("#mcTplSubj").value.trim(),
-        body: containerEl.querySelector("#mcTplBody").value,
-        createdAt: serverTimestamp(),
-      });
-      await loadExtras(["templates"]);
-      render();
-      toast("Şablon kaydedildi.");
+      try {
+        await addDoc(collection(db, "mailTemplates"), {
+          tenantId: TENANT_ID,
+          name: containerEl.querySelector("#mcTplName").value.trim(),
+          subject: containerEl.querySelector("#mcTplSubj").value.trim(),
+          body: containerEl.querySelector("#mcTplBody").value,
+          createdAt: serverTimestamp(),
+        });
+        await loadExtras(["templates"]);
+        render();
+        toast("Şablon kaydedildi.");
+      } catch (err) { toast(err?.message || "Şablon kaydedilemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-usetpl]").forEach((b) => b.onclick = () => {
       const tpl = [...BUILTIN_TEMPLATES, ...state.templates].find((x) => x.id === b.dataset.mcUsetpl);
       if (tpl) openCompose({ subjectOverride: applyTemplateVars(tpl.subject), bodyOverride: applyTemplateVars(tpl.body) });
     });
     containerEl.querySelectorAll("[data-mc-deltpl]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailTemplates", b.dataset.mcDeltpl));
-      await loadExtras(["templates"]);
-      render();
-      toast("Şablon silindi.");
+      try {
+        await deleteDoc(doc(db, "mailTemplates", b.dataset.mcDeltpl));
+        await loadExtras(["templates"]);
+        render();
+        toast("Şablon silindi.");
+      } catch (err) { toast(err?.message || "Şablon silinemedi.", true); }
     });
 
     // Rules & Blocklist
     containerEl.querySelector("#mcRuleForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      await addDoc(collection(db, "mailRules"), {
-        tenantId: TENANT_ID,
-        name: containerEl.querySelector("#mcRuleName").value.trim(),
-        field: containerEl.querySelector("#mcRuleField").value,
-        condition: containerEl.querySelector("#mcRuleCond").value,
-        value: containerEl.querySelector("#mcRuleVal").value.trim(),
-        action: containerEl.querySelector("#mcRuleAct").value,
-        target: containerEl.querySelector("#mcRuleTarget").value.trim(),
-        enabled: true,
-        createdAt: serverTimestamp(),
-      });
-      await loadExtras(["rules"]);
-      render();
-      toast("Kural eklendi.");
+      try {
+        await addDoc(collection(db, "mailRules"), {
+          tenantId: TENANT_ID,
+          name: containerEl.querySelector("#mcRuleName").value.trim(),
+          field: containerEl.querySelector("#mcRuleField").value,
+          condition: containerEl.querySelector("#mcRuleCond").value,
+          value: containerEl.querySelector("#mcRuleVal").value.trim(),
+          action: containerEl.querySelector("#mcRuleAct").value,
+          target: containerEl.querySelector("#mcRuleTarget").value.trim(),
+          enabled: true,
+          createdAt: serverTimestamp(),
+        });
+        await loadExtras(["rules"]);
+        render();
+        toast("Kural eklendi.");
+      } catch (err) { toast(err?.message || "Kural eklenemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-delrule]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailRules", b.dataset.mcDelrule));
-      await loadExtras(["rules"]);
-      render();
-      toast("Kural silindi.");
+      try {
+        await deleteDoc(doc(db, "mailRules", b.dataset.mcDelrule));
+        await loadExtras(["rules"]);
+        render();
+        toast("Kural silindi.");
+      } catch (err) { toast(err?.message || "Kural silinemedi.", true); }
     });
     containerEl.querySelector("#mcBlockForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const pat = containerEl.querySelector("#mcBlockPattern").value.trim().toLowerCase();
-      await setDoc(doc(db, "mailSpamBlocklist", pat.replace(/[^a-z0-9@._-]/g, "_").slice(0, 100)), { tenantId: TENANT_ID, pattern: pat, createdAt: serverTimestamp() });
-      await loadExtras(["blocklist"]);
-      render();
-      toast(`${pat} engellendi.`);
+      try {
+        await setDoc(doc(db, "mailSpamBlocklist", pat.replace(/[^a-z0-9@._-]/g, "_").slice(0, 100)), { tenantId: TENANT_ID, pattern: pat, createdAt: serverTimestamp() });
+        await loadExtras(["blocklist"]);
+        render();
+        toast(`${pat} engellendi.`);
+      } catch (err) { toast(err?.message || "Engelleme başarısız.", true); }
     });
     containerEl.querySelectorAll("[data-mc-unblock]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailSpamBlocklist", b.dataset.mcUnblock));
-      await loadExtras(["blocklist"]);
-      render();
-      toast("Engel kaldırıldı.");
+      try {
+        await deleteDoc(doc(db, "mailSpamBlocklist", b.dataset.mcUnblock));
+        await loadExtras(["blocklist"]);
+        render();
+        toast("Engel kaldırıldı.");
+      } catch (err) { toast(err?.message || "Engel kaldırılamadı.", true); }
     });
 
     // Forwarding
@@ -2778,31 +2835,37 @@ export function createMailCenter({
       e.preventDefault();
       const accId = containerEl.querySelector("#mcFwdAcc").value;
       const src = state.accounts.find((a) => a.id === accId);
-      await addDoc(collection(db, "mailForwardingRules"), {
-        tenantId: TENANT_ID,
-        accountId: accId,
-        sourceEmail: src?.email || accId,
-        forwardTo: containerEl.querySelector("#mcFwdTo").value.trim().toLowerCase(),
-        includeAttachments: containerEl.querySelector("#mcFwdAtt").checked,
-        enabled: true,
-        createdAt: serverTimestamp(),
-      });
-      await loadExtras(["forwarding"]);
-      render();
-      toast("Yönlendirme kuralı eklendi.");
+      try {
+        await addDoc(collection(db, "mailForwardingRules"), {
+          tenantId: TENANT_ID,
+          accountId: accId,
+          sourceEmail: src?.email || accId,
+          forwardTo: containerEl.querySelector("#mcFwdTo").value.trim().toLowerCase(),
+          includeAttachments: containerEl.querySelector("#mcFwdAtt").checked,
+          enabled: true,
+          createdAt: serverTimestamp(),
+        });
+        await loadExtras(["forwarding"]);
+        render();
+        toast("Yönlendirme kuralı eklendi.");
+      } catch (err) { toast(err?.message || "Kural eklenemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-togfwd]").forEach((b) => b.onclick = async () => {
       const r = state.forwardingRules.find((x) => x.id === b.dataset.mcTogfwd);
       if (!r) return;
-      await setDoc(doc(db, "mailForwardingRules", r.id), { enabled: r.enabled === false }, { merge: true });
-      await loadExtras(["forwarding"]);
-      render();
+      try {
+        await setDoc(doc(db, "mailForwardingRules", r.id), { enabled: r.enabled === false }, { merge: true });
+        await loadExtras(["forwarding"]);
+        render();
+      } catch (err) { toast(err?.message || "Güncellenemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-delfwd]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailForwardingRules", b.dataset.mcDelfwd));
-      await loadExtras(["forwarding"]);
-      render();
-      toast("Yönlendirme kuralı silindi.");
+      try {
+        await deleteDoc(doc(db, "mailForwardingRules", b.dataset.mcDelfwd));
+        await loadExtras(["forwarding"]);
+        render();
+        toast("Yönlendirme kuralı silindi.");
+      } catch (err) { toast(err?.message || "Silinemedi.", true); }
     });
 
     // Archive
@@ -2863,26 +2926,28 @@ export function createMailCenter({
       e.preventDefault();
       const email = containerEl.querySelector("#mcNaEmail").value.trim().toLowerCase();
       const id = uidGen("acc");
-      await setDoc(doc(db, "mailAccountMeta", id), {
-        tenantId: TENANT_ID,
-        email,
-        displayName: containerEl.querySelector("#mcNaName").value.trim() || email,
-        department: containerEl.querySelector("#mcNaDept").value.trim(),
-        color: containerEl.querySelector("#mcNaColor").value || "#1D4ED8",
-        imapHost: containerEl.querySelector("#mcNaImapHost").value.trim(),
-        imapPort: Number(containerEl.querySelector("#mcNaImapPort").value || 993),
-        smtpHost: containerEl.querySelector("#mcNaSmtpHost").value.trim(),
-        smtpPort: Number(containerEl.querySelector("#mcNaSmtpPort").value || 465),
-        quotaLimitMb: Number(containerEl.querySelector("#mcNaQuota").value || 1024),
-        allowedRoles: ["super_admin", "admin"],
-        signatureEnabled: true,
-        updatedAt: serverTimestamp(),
-      });
-      state.showAddAccount = false;
-      state.editingAccountId = id;
-      await loadExtras(["accounts"]);
-      render();
-      toast(`${email} eklendi.`);
+      try {
+        await setDoc(doc(db, "mailAccountMeta", id), {
+          tenantId: TENANT_ID,
+          email,
+          displayName: containerEl.querySelector("#mcNaName").value.trim() || email,
+          department: containerEl.querySelector("#mcNaDept").value.trim(),
+          color: containerEl.querySelector("#mcNaColor").value || "#1D4ED8",
+          imapHost: containerEl.querySelector("#mcNaImapHost").value.trim(),
+          imapPort: Number(containerEl.querySelector("#mcNaImapPort").value || 993),
+          smtpHost: containerEl.querySelector("#mcNaSmtpHost").value.trim(),
+          smtpPort: Number(containerEl.querySelector("#mcNaSmtpPort").value || 465),
+          quotaLimitMb: Number(containerEl.querySelector("#mcNaQuota").value || 1024),
+          allowedRoles: ["super_admin", "admin"],
+          signatureEnabled: true,
+          updatedAt: serverTimestamp(),
+        });
+        state.showAddAccount = false;
+        state.editingAccountId = id;
+        await loadExtras(["accounts"]);
+        render();
+        toast(`${email} eklendi.`);
+      } catch (err) { toast(err?.message || "Hesap eklenemedi.", true); }
     });
     containerEl.querySelector("#mcTestCredsBtn")?.addEventListener("click", async () => {
       try {
@@ -3024,10 +3089,10 @@ export function createMailCenter({
       startAutoPoll();
       if (!state.initialized) {
         state.initialized = true;
-        await loadExtras();
         render();
-        await loadAccounts({ withCounts: true, silent: true });
+        await Promise.all([loadExtras(), loadAccounts({ withCounts: true, silent: true })]);
         if (state.backendStatus === "online") await loadMessages({ includeFolders: true });
+        else render();
       } else {
         render();
       }

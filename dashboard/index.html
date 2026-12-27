@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0B2239" />
   <script src="/assets/js/canonical-redirect.js?v=1"></script>
+  <link rel="modulepreload" href="/dashboard/dashboard.js?v=19" />
   <title>Yönetim Paneli | Doç. Dr. Onur Özbay</title>
   <link rel="icon" type="image/jpeg" href="/assets/img/onur-ozbay.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -163,8 +164,8 @@
     :focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; }
 
     /* Charts Grid */
-    .charts-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 18px; }
-    .charts-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+    .charts-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 18px; content-visibility: auto; contain-intrinsic-size: 0 260px; }
+    .charts-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; content-visibility: auto; contain-intrinsic-size: 0 260px; }
     .chart-body { padding: 16px 18px; }
     .bar-row { display: grid; grid-template-columns: 130px 1fr 44px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 12.5px; }
     .bar-row:last-child { margin-bottom: 0; }
@@ -254,12 +255,14 @@
       .menu-toggle { display: inline-grid; place-items: center; }
       .content { padding: 14px; }
       .form-grid, .meta-grid { grid-template-columns: 1fr; }
-      .tb-live { display: none; }
+      .tb-live, #quickNewPostBtn, #quickNewEmailBtn, #tbRoleBadge { display: none !important; }
+      .topbar { padding: 0 12px; gap: 8px; }
+      .tb-user { gap: 6px; }
     }
     @media (max-width: 560px) {
       .kpi-grid { grid-template-columns: 1fr; }
       .bar-row { grid-template-columns: 100px 1fr 36px; }
-      #tbName { display: none; }
+      #tbName, #globalSearchBtn .gs-lbl { display: none; }
     }
   </style>
 </head>
@@ -267,7 +270,7 @@
   <!-- Auth Gate -->
   <div id="gate" class="gate">
     <div class="gate-card">
-      <img src="/assets/img/onur-ozbay.jpg" alt="Doç. Dr. Onur Özbay" style="width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:72% 18%;margin-inline:auto;" />
+      <img src="/assets/img/onur-ozbay.jpg" alt="Doç. Dr. Onur Özbay" width="72" height="72" loading="eager" style="width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:72% 18%;margin-inline:auto;" />
       <h1 id="gateTitle">Yönetim Paneli</h1>
       <p id="gateDesc">Doç. Dr. Onur Özbay &amp; ONOVA yönetim paneline e-posta/şifre veya yetkili Google hesabınızla giriş yapın.</p>
       <div id="gateError" class="gate-alert" role="alert"></div>
@@ -379,7 +382,7 @@
           <span class="tb-live" title="Yeni form başvuruları anlık düşer"><span class="tb-live-dot"></span>Anlık Senkron</span>
         </div>
         <div class="tb-user">
-          <button id="globalSearchBtn" class="btn btn-outline btn-sm" type="button" title="Hızlı Arama (Ctrl+K)">Ara ⌘K</button>
+          <button id="globalSearchBtn" class="btn btn-outline btn-sm" type="button" title="Hızlı Arama (Ctrl+K)" aria-label="Hızlı Arama"><span class="gs-lbl">Ara </span>⌘K</button>
           <button id="quickNewPostBtn" class="btn btn-outline btn-sm" type="button">+ Yazı</button>
           <button id="quickNewEmailBtn" class="btn btn-teal btn-sm" type="button">+ E-posta</button>
           <button id="quickNewLeadBtn" class="btn btn-primary btn-sm" type="button">+ Başvuru</button>
@@ -466,7 +469,7 @@
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
-  <script type="module" src="/dashboard/dashboard.js?v=18"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/dashboard/dashboard.js?v=19"></script>
 </body>
 </html>

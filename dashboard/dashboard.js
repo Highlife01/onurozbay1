@@ -5,12 +5,14 @@ import {
   collection, doc, query, where, orderBy, limit,
   onSnapshot, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import { createMailCenter } from "./mail-center.js?v=11";
 
 const SUPER_ADMIN_EMAILS = new Set(["cebrailkara@gmail.com", "dronurozbay@gmail.com"]);
 const ADMIN_EMAILS = new Set(["info@onurozbay.com.tr", "info@onovaakademi.com.tr"]);
-const LINKED_GMAIL_MAILBOX = "info@onurozbay.com.tr";
 const TENANT_ID = "onurozbay";
+const MAIL_CENTER_URL = "./mail-center.js?v=12";
+const DASH_CACHE_KEY = "oz_dash_cms_v1";
+const DASH_CACHE_TTL_MS = 5 * 60 * 1000;
+const BUNDLE_SEEDED_KEY = "oz_cms_bundle_seeded";
 
 const CRM_STATUSES = [
   { value: "new", label: "Yeni Başvuru", badge: "pill-new" },
@@ -105,6 +107,10 @@ let hasInitialSubsSnapshot = false;
 let emailLogs = [];
 let hasInitialEmailSnapshot = false;
 let mailCenter = null;
+let mailCenterPromise = null;
+let cachedMailAccounts = [];
+let lastCmsCacheTs = 0;
+let pendingRenderRaf = 0;
 let emailComposeLead = null;
 let profiles = [];
 let customCourses = [];
@@ -143,10 +149,123 @@ async function syncPublicCmsBundle() {
       updatedAt: serverTimestamp(),
     };
     await setDoc(doc(db, "settings", "onurozbay_public_bundle"), bundle);
-    try { localStorage.removeItem(PUBLIC_BUNDLE_CACHE_KEY); } catch {}
+    try {
+      localStorage.removeItem(PUBLIC_BUNDLE_CACHE_KEY);
+      localStorage.setItem(BUNDLE_SEEDED_KEY, "1");
+    } catch {}
+    saveDashCache();
   } catch {
     // Non-blocking: individual docs stay saved
   }
+}
+
+function clearDashCache() {
+  lastCmsCacheTs = 0;
+  try { sessionStorage.removeItem(DASH_CACHE_KEY); } catch {}
+}
+
+function saveDashCache() {
+  try {
+    lastCmsCacheTs = Date.now();
+    sessionStorage.setItem(DASH_CACHE_KEY, JSON.stringify({
+      ts: lastCmsCacheTs,
+      profiles,
+      customCourses,
+      cmsPosts,
+      cmsBooks,
+      cmsFaqs,
+      brandSettings,
+      siteContent,
+      cachedMailAccounts,
+    }));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function loadDashCache() {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(DASH_CACHE_KEY) || "null");
+    if (!raw || !raw.ts || Date.now() - raw.ts > DASH_CACHE_TTL_MS) return false;
+    lastCmsCacheTs = raw.ts;
+    if (Array.isArray(raw.profiles)) profiles = raw.profiles;
+    if (Array.isArray(raw.customCourses)) customCourses = raw.customCourses;
+    if (Array.isArray(raw.cmsPosts)) cmsPosts = raw.cmsPosts;
+    if (Array.isArray(raw.cmsBooks)) cmsBooks = raw.cmsBooks;
+    if (Array.isArray(raw.cmsFaqs)) cmsFaqs = raw.cmsFaqs;
+    if (raw.brandSettings) brandSettings = { ...brandSettings, ...raw.brandSettings };
+    if (raw.siteContent) siteContent = { ...siteContent, ...raw.siteContent };
+    if (Array.isArray(raw.cachedMailAccounts)) cachedMailAccounts = raw.cachedMailAccounts;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function scheduleRender() {
+  if (pendingRenderRaf) return;
+  pendingRenderRaf = requestAnimationFrame(() => {
+    pendingRenderRaf = 0;
+    render();
+  });
+}
+
+function debounce(fn, ms = 90) {
+  let t = 0;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), ms);
+  };
+}
+
+function getMailUnreadCount() {
+  if (mailCenter) return Number(mailCenter.getUnreadCount() || 0);
+  return cachedMailAccounts.reduce((sum, a) => sum + Number(a.summary?.inboxUnseen || 0), 0);
+}
+
+function getMailAccountSummariesLite() {
+  if (mailCenter) return mailCenter.getAccountSummaries();
+  return cachedMailAccounts.map((a) => ({
+    id: a.id,
+    email: a.email,
+    hasCredentials: Boolean(a.hasCredentials),
+    unseen: Number(a.summary?.inboxUnseen || 0),
+    ok: Boolean(a.summary?.ok),
+  }));
+}
+
+async function ensureMailCenter() {
+  if (mailCenter) return mailCenter;
+  if (mailCenterPromise) return mailCenterPromise;
+  mailCenterPromise = import(MAIL_CENTER_URL)
+    .then(({ createMailCenter }) => {
+      mailCenter = createMailCenter({
+        app,
+        db,
+        toast,
+        initialAccounts: cachedMailAccounts,
+        getSubmissions: () => submissions,
+        getCurrentUser: () => currentUser,
+        getIsAdmin: () => currentIsSuperAdmin || ADMIN_EMAILS.has((currentUser?.email || "").toLowerCase()),
+        getIsSuperAdmin: () => currentIsSuperAdmin,
+        openSubmission: (id) => setView("inbox", { selectedSubId: id }),
+        onUnreadChange: () => {
+          updateBadges();
+          if (activeView === "overview") scheduleRender();
+        },
+        onNewMail: ({ count }) => {
+          playAlertChime();
+          sendDesktopAlert({ fullName: "Kurumsal E-posta", courseTitle: `${count} yeni ileti alındı` });
+        },
+      });
+      return mailCenter;
+    })
+    .catch((err) => {
+      mailCenterPromise = null;
+      toast("SafirMail modülü yüklenemedi: " + (err?.message || "Ağ hatası"), true);
+      throw err;
+    });
+  return mailCenterPromise;
 }
 
 async function reloadCmsCollection(colName) {
@@ -158,7 +277,7 @@ async function reloadCmsCollection(colName) {
     else if (colName === "books") cmsBooks = rows.sort((a, b) => toMs(b.updatedAt || b.createdAt) - toMs(a.updatedAt || a.createdAt));
     else if (colName === "faqs") cmsFaqs = rows.sort((a, b) => Number(a.order || 99) - Number(b.order || 99));
     await syncPublicCmsBundle();
-    render();
+    scheduleRender();
   } catch {
     // Keep existing local state
   }
@@ -328,7 +447,7 @@ function exportSubmissionsCsv(list) {
   a.href = URL.createObjectURL(blob);
   a.download = `onurozbay-basvurular-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   toast(`${rows.length} kayıt CSV olarak indirildi.`);
 }
 
@@ -347,7 +466,7 @@ function updateBadges() {
     cbBadge.textContent = String(callbacks);
     cbBadge.style.display = callbacks > 0 ? "inline-flex" : "none";
   }
-  const imapUnread = mailCenter ? Number(mailCenter.getUnreadCount() || 0) : 0;
+  const imapUnread = getMailUnreadCount();
   const unreadEmails = imapUnread + emailLogs.filter((m) => m.direction === "inbound" && !m.isRead && !m.isArchived).length;
   const emBadge = document.getElementById("sbEmailsUnread");
   if (emBadge) {
@@ -379,32 +498,48 @@ function generateRefCode() {
   return "OZB-" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
 }
 
+async function loadStaticDashboardData({ force = false } = {}) {
+  if (!force && loadDashCache()) {
+    updateBadges();
+    if (["overview", "users", "courses", "posts", "books", "faqs", "seo", "settings"].includes(activeView)) scheduleRender();
+    return;
+  }
+  const bundleSeeded = (() => { try { return localStorage.getItem(BUNDLE_SEEDED_KEY) === "1"; } catch { return false; } })();
+  const tasks = [
+    getDocs(query(collection(db, "profiles"), where("tenantId", "==", TENANT_ID), limit(100))),
+    getDocs(query(collection(db, "courses"), where("tenantId", "==", TENANT_ID))),
+    getDocs(query(collection(db, "posts"), where("tenantId", "==", TENANT_ID))),
+    getDocs(query(collection(db, "books"), where("tenantId", "==", TENANT_ID))),
+    getDocs(query(collection(db, "faqs"), where("tenantId", "==", TENANT_ID))),
+    getDoc(doc(db, "settings", "brand")),
+    getDoc(doc(db, "settings", "onurozbay_site")),
+    getDocs(collection(db, "mailAccountMeta")),
+    !bundleSeeded ? getDoc(doc(db, "settings", "onurozbay_public_bundle")) : Promise.resolve(null),
+  ];
+  const res = await Promise.allSettled(tasks);
+  const [rProf, rCrs, rPost, rBook, rFaq, rBrand, rSite, rMailMeta, rBundle] = res;
+  if (rProf.status === "fulfilled") profiles = rProf.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.updatedAt) - toMs(a.updatedAt));
+  if (rCrs.status === "fulfilled") customCourses = rCrs.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+  if (rPost.status === "fulfilled") cmsPosts = rPost.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.updatedAt || b.createdAt) - toMs(a.updatedAt || a.createdAt));
+  if (rBook.status === "fulfilled") cmsBooks = rBook.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.updatedAt || b.createdAt) - toMs(a.updatedAt || a.createdAt));
+  if (rFaq.status === "fulfilled") cmsFaqs = rFaq.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => Number(a.order || 99) - Number(b.order || 99));
+  if (rBrand.status === "fulfilled" && rBrand.value.exists()) brandSettings = { ...brandSettings, ...rBrand.value.data() };
+  if (rSite.status === "fulfilled" && rSite.value.exists()) siteContent = { ...siteContent, ...rSite.value.data() };
+  if (rMailMeta.status === "fulfilled") cachedMailAccounts = rMailMeta.value.docs.map((d) => ({ id: d.id, ...d.data() }));
+  if (!bundleSeeded && rBundle.status === "fulfilled" && rBundle.value) {
+    if (!rBundle.value.exists()) syncPublicCmsBundle();
+    else { try { localStorage.setItem(BUNDLE_SEEDED_KEY, "1"); } catch {} }
+  }
+  saveDashCache();
+  updateBadges();
+  if (["overview", "users", "courses", "posts", "books", "faqs", "seo", "settings"].includes(activeView)) scheduleRender();
+}
+
 function startListeners() {
   unsubs.forEach((fn) => fn());
   unsubs = [];
   hasInitialSubsSnapshot = false;
   hasInitialEmailSnapshot = false;
-  if (!mailCenter) {
-    mailCenter = createMailCenter({
-      app,
-      db,
-      toast,
-      getSubmissions: () => submissions,
-      getCurrentUser: () => currentUser,
-      getIsAdmin: () => currentIsSuperAdmin || ADMIN_EMAILS.has((currentUser?.email || "").toLowerCase()),
-      getIsSuperAdmin: () => currentIsSuperAdmin,
-      openSubmission: (id) => setView("inbox", { selectedSubId: id }),
-      onUnreadChange: () => {
-        updateBadges();
-        if (activeView === "overview") render();
-      },
-      onNewMail: ({ count }) => {
-        playAlertChime();
-        sendDesktopAlert({ fullName: "Kurumsal E-posta", courseTitle: `${count} yeni ileti alındı` });
-      },
-    });
-  }
-  mailCenter.preloadCounts();
 
   const attachSubsListener = (withOrder = true) => {
     const qSubs = withOrder
@@ -429,7 +564,7 @@ function startListeners() {
         .sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
       updateBadges();
       if (activeView === "emails") mailCenter?.refreshFormsBadge();
-      else if (["overview", "inbox", "crm", "callbacks", "archive"].includes(activeView)) render();
+      else if (["overview", "inbox", "crm", "callbacks", "archive"].includes(activeView)) scheduleRender();
     }, (err) => {
       if (withOrder && err?.code === "failed-precondition") {
         attachSubsListener(false);
@@ -463,7 +598,7 @@ function startListeners() {
         .map((d) => ({ id: d.id, ...d.data() }))
         .sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
       updateBadges();
-      if (activeView === "overview") render();
+      if (activeView === "overview") scheduleRender();
     }, (err) => {
       if (withOrder && err?.code === "failed-precondition") {
         attachEmailListener(false);
@@ -473,36 +608,14 @@ function startListeners() {
   };
   attachEmailListener(true);
 
-  // One-shot cached reads (zero continuous onSnapshot listeners for static/CMS collections!)
-  Promise.allSettled([
-    getDocs(query(collection(db, "profiles"), where("tenantId", "==", TENANT_ID), limit(100))),
-    getDocs(query(collection(db, "courses"), where("tenantId", "==", TENANT_ID))),
-    getDocs(query(collection(db, "posts"), where("tenantId", "==", TENANT_ID))),
-    getDocs(query(collection(db, "books"), where("tenantId", "==", TENANT_ID))),
-    getDocs(query(collection(db, "faqs"), where("tenantId", "==", TENANT_ID))),
-    getDoc(doc(db, "settings", "brand")),
-    getDoc(doc(db, "settings", "onurozbay_site")),
-    getDoc(doc(db, "settings", "onurozbay_public_bundle")),
-  ]).then((res) => {
-    const [rProf, rCrs, rPost, rBook, rFaq, rBrand, rSite, rBundle] = res;
-    if (rProf.status === "fulfilled") profiles = rProf.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.updatedAt) - toMs(a.updatedAt));
-    if (rCrs.status === "fulfilled") customCourses = rCrs.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-    if (rPost.status === "fulfilled") cmsPosts = rPost.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.updatedAt || b.createdAt) - toMs(a.updatedAt || a.createdAt));
-    if (rBook.status === "fulfilled") cmsBooks = rBook.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.updatedAt || b.createdAt) - toMs(a.updatedAt || a.createdAt));
-    if (rFaq.status === "fulfilled") cmsFaqs = rFaq.value.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => Number(a.order || 99) - Number(b.order || 99));
-    if (rBrand.status === "fulfilled" && rBrand.value.exists()) brandSettings = { ...brandSettings, ...rBrand.value.data() };
-    if (rSite.status === "fulfilled" && rSite.value.exists()) siteContent = { ...siteContent, ...rSite.value.data() };
-    // Auto-create single public bundle doc on first login so visitors only do 1 read per 10 min!
-    if (rBundle.status === "fulfilled" && !rBundle.value.exists()) {
-      syncPublicCmsBundle();
-    }
-    if (["overview", "users", "courses", "posts", "books", "faqs", "seo", "settings"].includes(activeView)) render();
-  });
+  loadStaticDashboardData();
 
-  fetch("/catalog-data.json?v=1").then((r) => r.json()).then((d) => {
-    catalogData = d;
-    if (["overview", "courses", "categories", "seo"].includes(activeView)) render();
-  }).catch(() => {});
+  if (!catalogData.categories?.length) {
+    fetch("/catalog-data.json?v=1").then((r) => r.json()).then((d) => {
+      catalogData = d;
+      if (["overview", "courses", "categories", "seo"].includes(activeView)) scheduleRender();
+    }).catch(() => {});
+  }
 }
 
 function setView(v, opts = {}) {
@@ -539,7 +652,12 @@ function render() {
   if (!el) return;
   if (activeView === "overview") return renderOverview(el);
   if (activeView === "inbox") return renderInbox(el);
-  if (activeView === "emails") return mailCenter?.mount(el);
+  if (activeView === "emails") {
+    if (mailCenter) return mailCenter.mount(el);
+    el.innerHTML = `<div class="card card-pad"><div class="empty-state"><strong>SafirMail E-posta Merkezi yükleniyor...</strong><br><span style="font-size:12px;">İlk açılışta talep üzerine indirilir (ana paneli hızlandırmak için ayrıldı).</span></div></div>`;
+    ensureMailCenter().then((mc) => { if (activeView === "emails") mc.mount(el); }).catch(() => {});
+    return;
+  }
   if (activeView === "crm") return renderCrm(el);
   if (activeView === "callbacks") return renderCallbacks(el);
   if (activeView === "archive") return renderArchive(el);
@@ -632,17 +750,18 @@ function renderOverview(el) {
       <div class="card kpi kpi-green clickable" id="kpiWon"><div class="kpi-top"><div class="kpi-label">Satışa Dönüşen</div><span class="kpi-icon">✓</span></div><div class="kpi-val" style="color:#15803D">${won}</div><div class="kpi-sub">Dönüşüm oranı: %${conv}</div></div>
       <div class="card kpi kpi-navy clickable" id="kpiUsers"><div class="kpi-top"><div class="kpi-label">Kayıtlı Kullanıcı</div><span class="kpi-icon">ID</span></div><div class="kpi-val">${profiles.length}</div><div class="kpi-sub">Yetkili &amp; Google profiller</div></div>
       <div class="card kpi kpi-teal clickable" id="kpiCourses"><div class="kpi-top"><div class="kpi-label">Hizmet Başlığı</div><span class="kpi-icon">H</span></div><div class="kpi-val">${totalCatalog.toLocaleString("tr-TR")}</div><div class="kpi-sub">${customCourses.length} panelden eklenen</div></div>
-      <div class="card kpi kpi-teal clickable" id="kpiEmails"><div class="kpi-top"><div class="kpi-label">Kurumsal E-posta</div><span class="kpi-icon">@</span></div><div class="kpi-val" style="color:${(mailCenter?.getUnreadCount() || 0) > 0 ? "#1D4ED8" : "#071726"}">${mailCenter ? mailCenter.getUnreadCount() : emailLogs.filter((m) => m.direction === "inbound" && !m.isRead && !m.isArchived).length}</div><div class="kpi-sub">${(() => { const accs = mailCenter?.getAccountSummaries() || []; const ready = accs.filter((a) => a.hasCredentials && a.ok).length; return accs.length ? `${ready}/${accs.length} hesap bağlı • saatlik tarama` : `${emailLogs.filter((m) => !m.isArchived).length} kayıtlı ileti`; })()}</div></div>
+      <div class="card kpi kpi-teal clickable" id="kpiEmails"><div class="kpi-top"><div class="kpi-label">Kurumsal E-posta</div><span class="kpi-icon">@</span></div><div class="kpi-val" style="color:${getMailUnreadCount() > 0 ? "#1D4ED8" : "#071726"}">${getMailUnreadCount() || emailLogs.filter((m) => m.direction === "inbound" && !m.isRead && !m.isArchived).length}</div><div class="kpi-sub">${(() => { const accs = getMailAccountSummariesLite(); const ready = accs.filter((a) => a.hasCredentials && a.ok).length; return accs.length ? `${ready}/${accs.length} hesap bağlı • saatlik tarama` : `${emailLogs.filter((m) => !m.isArchived).length} kayıtlı ileti`; })()}</div></div>
     </div>
 
     <div class="sys-strip">
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <span class="pill pill-won">Tek Paket Cache: Aktif (10 dk)</span>
-        <span class="pill pill-teal">İndeksler: 3/3 READY</span>
+        <span class="pill pill-teal">Panel Cache: ${lastCmsCacheTs ? `${Math.max(0, Math.round((Date.now() - lastCmsCacheTs) / 60000))} dk önce` : "canlı"} (5 dk TTL)</span>
         <span class="pill pill-new">Canlı Dinleyici: 2 (Limitli)</span>
-        <span class="pill pill-muted">CSP: Katı Mod</span>
+        <span class="pill pill-muted">SafirMail: Talep Üzerine (${mailCenter ? "Hazır" : "Hafif Mod"})</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="ovRefreshAllBtn">↻ Verileri Yenile</button>
         <button type="button" class="btn btn-outline btn-sm" id="ovSyncBundleBtn">↻ Paket Önbelleği Yenile</button>
         <button type="button" class="btn btn-outline btn-sm" id="ovGoSeoBtn">SEO &amp; GEO Denetimi</button>
       </div>
@@ -771,6 +890,20 @@ function renderOverview(el) {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     toast("Tam CMS & CRM JSON yedeği indirildi.");
   });
+  document.getElementById("ovRefreshAllBtn")?.addEventListener("click", async () => {
+    const btn = document.getElementById("ovRefreshAllBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "Yenileniyor..."; }
+    try {
+      clearDashCache();
+      await loadStaticDashboardData({ force: true });
+      toast("CMS ve panel verileri sunucudan yenilendi.");
+    } catch (err) {
+      toast(err?.message || "Veriler yenilenemedi.", true);
+    } finally {
+      const b2 = document.getElementById("ovRefreshAllBtn");
+      if (b2) { b2.disabled = false; b2.textContent = "↻ Verileri Yenile"; }
+    }
+  });
   document.getElementById("ovSyncBundleBtn")?.addEventListener("click", async () => {
     const btn = document.getElementById("ovSyncBundleBtn");
     if (btn) { btn.disabled = true; btn.textContent = "Yenileniyor..."; }
@@ -794,10 +927,12 @@ function renderOverview(el) {
       const id = btn.dataset.ovDel;
       const item = submissions.find((x) => x.id === id);
       if (!confirm(`${item?.fullName || "Bu"} form mesajını kalıcı olarak silmek istiyor musunuz?`)) return;
-      await deleteDoc(doc(db, "form_submissions", id));
-      selectedSubIds.delete(id);
-      if (selectedSubId === id) selectedSubId = null;
-      toast("Form mesajı silindi.");
+      try {
+        await deleteDoc(doc(db, "form_submissions", id));
+        selectedSubIds.delete(id);
+        if (selectedSubId === id) selectedSubId = null;
+        toast("Form mesajı silindi.");
+      } catch (err) { toast(err?.message || "Silme başarısız.", true); }
     });
   });
   el.querySelectorAll("[data-open-sub]").forEach((tr) => {
@@ -819,20 +954,25 @@ function getNotes(sel) {
 }
 
 function renderInbox(el) {
-  const qVal = (window.__inboxQ || "").toLocaleLowerCase("tr-TR");
+  const getFilteredSubs = () => {
+    const qLow = (window.__inboxQ || "").toLocaleLowerCase("tr-TR");
+    const stV = window.__inboxSt || "";
+    const ftV = window.__inboxFt || "";
+    const prV = window.__inboxPr || "";
+    return submissions.filter((s) => {
+      if (s.isArchived || s.status === "spam") return false;
+      if (inboxFilterMode === "unread" && s.isRead) return false;
+      if (stV && s.status !== stV) return false;
+      if (ftV && s.formType !== ftV) return false;
+      if (prV && (s.priority || "normal") !== prV) return false;
+      if (qLow && !`${s.fullName} ${s.phone} ${s.email} ${s.city} ${s.referenceNumber} ${s.courseTitle} ${s.message}`.toLocaleLowerCase("tr-TR").includes(qLow)) return false;
+      return true;
+    });
+  };
   const stVal = window.__inboxSt || "";
   const ftVal = window.__inboxFt || "";
   const prVal = window.__inboxPr || "";
-
-  const filtered = submissions.filter((s) => {
-    if (s.isArchived || s.status === "spam") return false;
-    if (inboxFilterMode === "unread" && s.isRead) return false;
-    if (stVal && s.status !== stVal) return false;
-    if (ftVal && s.formType !== ftVal) return false;
-    if (prVal && (s.priority || "normal") !== prVal) return false;
-    if (qVal && !`${s.fullName} ${s.phone} ${s.email} ${s.city} ${s.referenceNumber} ${s.courseTitle} ${s.message}`.toLocaleLowerCase("tr-TR").includes(qVal)) return false;
-    return true;
-  });
+  const filtered = getFilteredSubs();
 
   const sel = filtered.find((x) => x.id === selectedSubId) || filtered[0] || null;
   if (sel) selectedSubId = sel.id;
@@ -842,7 +982,7 @@ function renderInbox(el) {
 
   el.innerHTML = `
     <div class="page-head">
-      <div><h1>Gelen Kutusu</h1><p>Canlı senkronize form başvuruları (${filtered.length} kayıt gösteriliyor).</p></div>
+      <div><h1>Gelen Kutusu</h1><p id="inbCountText">Canlı senkronize form başvuruları (${filtered.length} kayıt gösteriliyor).</p></div>
       <div class="head-actions">
         <button class="r-pill ${inboxFilterMode === "active" ? "active" : ""}" id="inbTabAll">Tümü</button>
         <button class="r-pill ${inboxFilterMode === "unread" ? "active" : ""}" id="inbTabUnread">Okunmamış (${unreadTotal})</button>
@@ -882,7 +1022,7 @@ function renderInbox(el) {
             <button type="button" class="btn btn-danger btn-sm" style="min-height:28px;padding:0 8px;font-size:11px;" id="inbBulkDel">Sil</button>
           </div>
         </div>
-        ${filtered.map((s) => `
+        <div id="inbListRows">${filtered.map((s) => `
           <div class="inbox-item ${sel?.id === s.id ? "active" : ""} ${!s.isRead ? "unread" : ""}" data-sid="${esc(s.id)}" style="display:flex;gap:8px;align-items:flex-start;">
             <input type="checkbox" data-sub-sel="${esc(s.id)}" ${selectedSubIds.has(s.id) ? "checked" : ""} style="margin-top:4px;flex-shrink:0;" />
             <div style="min-width:0;flex:1;">
@@ -899,7 +1039,7 @@ function renderInbox(el) {
                 <span>${fmtDate(s.createdAt).slice(0, 10)}</span>
               </div>
             </div>
-          </div>`).join("") || `<div class="empty-state">Bu filtreye uygun başvuru yok.</div>`}
+          </div>`).join("") || `<div class="empty-state">Bu filtreye uygun başvuru yok.</div>`}</div>
       </div>
 
       <div class="card inbox-detail">
@@ -998,119 +1138,169 @@ function renderInbox(el) {
   document.getElementById("inbTabUnread")?.addEventListener("click", () => { inboxFilterMode = "unread"; renderInbox(el); });
   document.getElementById("csvExportBtn")?.addEventListener("click", () => exportSubmissionsCsv(filtered));
 
+  const bindInboxRows = () => {
+    el.querySelectorAll("[data-sub-sel]").forEach((cb) => {
+      cb.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = cb.dataset.subSel;
+        if (cb.checked) selectedSubIds.add(id);
+        else selectedSubIds.delete(id);
+        renderInbox(el);
+      });
+    });
+    el.querySelectorAll("[data-sub-quickdel]").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.subQuickdel;
+        const item = submissions.find((x) => x.id === id);
+        if (!confirm(`${item?.fullName || "Bu"} form mesajını kalıcı olarak silmek istiyor musunuz?`)) return;
+        try {
+          await deleteDoc(doc(db, "form_submissions", id));
+          selectedSubIds.delete(id);
+          if (selectedSubId === id) selectedSubId = null;
+          toast("Form mesajı silindi.");
+        } catch (err) { toast(err?.message || "Silme başarısız.", true); }
+      });
+    });
+    el.querySelectorAll("[data-sid]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        selectedSubId = btn.dataset.sid;
+        const item = submissions.find((x) => x.id === selectedSubId);
+        if (item && !item.isRead) {
+          updateDoc(doc(db, "form_submissions", item.id), { isRead: true, updatedAt: serverTimestamp() }).catch(() => {});
+        }
+        renderInbox(el);
+      });
+    });
+  };
+  const updateInboxListOnly = debounce(() => {
+    const box = document.getElementById("inbListRows");
+    const cnt = document.getElementById("inbCountText");
+    if (!box) return;
+    const nextList = getFilteredSubs();
+    if (cnt) cnt.textContent = `Canlı senkronize form başvuruları (${nextList.length} kayıt gösteriliyor).`;
+    box.innerHTML = nextList.map((s) => `
+      <div class="inbox-item ${selectedSubId === s.id ? "active" : ""} ${!s.isRead ? "unread" : ""}" data-sid="${esc(s.id)}" style="display:flex;gap:8px;align-items:flex-start;">
+        <input type="checkbox" data-sub-sel="${esc(s.id)}" ${selectedSubIds.has(s.id) ? "checked" : ""} style="margin-top:4px;flex-shrink:0;" />
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
+            <strong class="ii-name" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.fullName)}</strong>
+            <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+              <span class="pill ${statusMeta(s.status).badge}">${statusMeta(s.status).label}</span>
+              <button type="button" class="btn btn-danger btn-sm" style="min-height:22px;padding:0 6px;font-size:11px;" title="Form mesajını sil" data-sub-quickdel="${esc(s.id)}">×</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:#475569;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.courseTitle || formTypeLabel(s.formType))}</div>
+          <div style="display:flex;justify-content:space-between;gap:6px;font-size:11px;color:#475569;margin-top:4px;">
+            <span>${esc(s.referenceNumber || "-")} • ${esc(formTypeLabel(s.formType))}</span>
+            <span>${fmtDate(s.createdAt).slice(0, 10)}</span>
+          </div>
+        </div>
+      </div>`).join("") || `<div class="empty-state">Bu filtreye uygun başvuru yok.</div>`;
+    bindInboxRows();
+  }, 90);
+
   document.getElementById("inbSearch")?.addEventListener("input", (e) => {
     window.__inboxQ = e.target.value;
-    const pos = e.target.selectionStart ?? window.__inboxQ.length;
-    renderInbox(el);
-    const next = document.getElementById("inbSearch");
-    if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+    updateInboxListOnly();
   });
   document.getElementById("inbFormType")?.addEventListener("change", (e) => { window.__inboxFt = e.target.value; renderInbox(el); });
   document.getElementById("inbStatus")?.addEventListener("change", (e) => { window.__inboxSt = e.target.value; renderInbox(el); });
   document.getElementById("inbPriority")?.addEventListener("change", (e) => { window.__inboxPr = e.target.value; renderInbox(el); });
 
   document.getElementById("inbSelectAll")?.addEventListener("change", (e) => {
-    if (e.target.checked) filtered.forEach((s) => selectedSubIds.add(s.id));
-    else filtered.forEach((s) => selectedSubIds.delete(s.id));
+    const visible = getFilteredSubs();
+    if (e.target.checked) visible.forEach((s) => selectedSubIds.add(s.id));
+    else visible.forEach((s) => selectedSubIds.delete(s.id));
     renderInbox(el);
   });
-  el.querySelectorAll("[data-sub-sel]").forEach((cb) => {
-    cb.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const id = cb.dataset.subSel;
-      if (cb.checked) selectedSubIds.add(id);
-      else selectedSubIds.delete(id);
-      renderInbox(el);
-    });
-  });
-  el.querySelectorAll("[data-sub-quickdel]").forEach((btn) => {
-    btn.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      const id = btn.dataset.subQuickdel;
-      const item = submissions.find((x) => x.id === id);
-      if (!confirm(`${item?.fullName || "Bu"} form mesajını kalıcı olarak silmek istiyor musunuz?`)) return;
-      await deleteDoc(doc(db, "form_submissions", id));
-      selectedSubIds.delete(id);
-      if (selectedSubId === id) selectedSubId = null;
-      toast("Form mesajı silindi.");
-    });
-  });
-  const getPickedSubs = () => [...selectedSubIds].filter((id) => filtered.some((s) => s.id === id));
+  bindInboxRows();
+  const getPickedSubs = () => {
+    const visibleIds = new Set(getFilteredSubs().map((s) => s.id));
+    return [...selectedSubIds].filter((id) => visibleIds.has(id));
+  };
   document.getElementById("inbBulkRead")?.addEventListener("click", async () => {
     const ids = getPickedSubs();
     if (!ids.length) return toast("Önce form mesajı seçin.", true);
-    await Promise.all(ids.map((id) => updateDoc(doc(db, "form_submissions", id), { isRead: true, updatedAt: serverTimestamp() })));
-    selectedSubIds.clear();
-    toast(`${ids.length} mesaj okundu işaretlendi.`);
+    try {
+      await Promise.all(ids.map((id) => updateDoc(doc(db, "form_submissions", id), { isRead: true, updatedAt: serverTimestamp() })));
+      selectedSubIds.clear();
+      toast(`${ids.length} mesaj okundu işaretlendi.`);
+    } catch (err) { toast(err?.message || "Toplu işlem başarısız.", true); }
   });
   document.getElementById("inbBulkArch")?.addEventListener("click", async () => {
     const ids = getPickedSubs();
     if (!ids.length) return toast("Önce form mesajı seçin.", true);
-    await Promise.all(ids.map((id) => updateDoc(doc(db, "form_submissions", id), { isArchived: true, updatedAt: serverTimestamp() })));
-    selectedSubIds.clear();
-    selectedSubId = null;
-    toast(`${ids.length} mesaj arşivlendi.`);
+    try {
+      await Promise.all(ids.map((id) => updateDoc(doc(db, "form_submissions", id), { isArchived: true, updatedAt: serverTimestamp() })));
+      selectedSubIds.clear();
+      selectedSubId = null;
+      toast(`${ids.length} mesaj arşivlendi.`);
+    } catch (err) { toast(err?.message || "Toplu arşivleme başarısız.", true); }
   });
   document.getElementById("inbBulkSpam")?.addEventListener("click", async () => {
     const ids = getPickedSubs();
     if (!ids.length) return toast("Önce form mesajı seçin.", true);
-    await Promise.all(ids.map((id) => updateDoc(doc(db, "form_submissions", id), { status: "spam", updatedAt: serverTimestamp() })));
-    selectedSubIds.clear();
-    selectedSubId = null;
-    toast(`${ids.length} mesaj spam olarak işaretlendi.`);
+    try {
+      await Promise.all(ids.map((id) => updateDoc(doc(db, "form_submissions", id), { status: "spam", updatedAt: serverTimestamp() })));
+      selectedSubIds.clear();
+      selectedSubId = null;
+      toast(`${ids.length} mesaj spam olarak işaretlendi.`);
+    } catch (err) { toast(err?.message || "İşlem başarısız.", true); }
   });
   document.getElementById("inbBulkDel")?.addEventListener("click", async () => {
     const ids = getPickedSubs();
     if (!ids.length) return toast("Önce form mesajı seçin.", true);
     if (!confirm(`Seçilen ${ids.length} form mesajını kalıcı olarak silmek istiyor musunuz?`)) return;
-    await Promise.all(ids.map((id) => deleteDoc(doc(db, "form_submissions", id))));
-    selectedSubIds.clear();
-    selectedSubId = null;
-    toast(`${ids.length} form mesajı silindi.`);
-  });
-  el.querySelectorAll("[data-sid]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      selectedSubId = btn.dataset.sid;
-      const item = submissions.find((x) => x.id === selectedSubId);
-      if (item && !item.isRead) {
-        await updateDoc(doc(db, "form_submissions", item.id), { isRead: true, updatedAt: serverTimestamp() });
-      }
-      renderInbox(el);
-    });
+    try {
+      await Promise.all(ids.map((id) => deleteDoc(doc(db, "form_submissions", id))));
+      selectedSubIds.clear();
+      selectedSubId = null;
+      toast(`${ids.length} form mesajı silindi.`);
+    } catch (err) { toast(err?.message || "Toplu silme başarısız.", true); }
   });
 
   if (sel) {
     document.getElementById("detStatus")?.addEventListener("change", async (e) => {
-      await updateDoc(doc(db, "form_submissions", sel.id), { status: e.target.value, isRead: true, updatedAt: serverTimestamp() });
-      toast("Durum güncellendi.");
+      try {
+        await updateDoc(doc(db, "form_submissions", sel.id), { status: e.target.value, isRead: true, updatedAt: serverTimestamp() });
+        toast("Durum güncellendi.");
+      } catch (err) { toast(err?.message || "Durum güncellenemedi.", true); }
     });
     document.getElementById("detPriority")?.addEventListener("change", async (e) => {
-      await updateDoc(doc(db, "form_submissions", sel.id), { priority: e.target.value, updatedAt: serverTimestamp() });
-      toast("Öncelik güncellendi.");
+      try {
+        await updateDoc(doc(db, "form_submissions", sel.id), { priority: e.target.value, updatedAt: serverTimestamp() });
+        toast("Öncelik güncellendi.");
+      } catch (err) { toast(err?.message || "Öncelik güncellenemedi.", true); }
     });
     document.getElementById("btnToggleRead")?.addEventListener("click", async () => {
-      await updateDoc(doc(db, "form_submissions", sel.id), { isRead: !sel.isRead, updatedAt: serverTimestamp() });
-      toast(!sel.isRead ? "Okundu olarak işaretlendi." : "Okunmadı olarak işaretlendi.");
+      try {
+        await updateDoc(doc(db, "form_submissions", sel.id), { isRead: !sel.isRead, updatedAt: serverTimestamp() });
+        toast(!sel.isRead ? "Okundu olarak işaretlendi." : "Okunmadı olarak işaretlendi.");
+      } catch (err) { toast(err?.message || "İşlem başarısız.", true); }
     });
     document.getElementById("btnSaveCallback")?.addEventListener("click", async () => {
       const val = document.getElementById("detCallback").value;
-      await updateDoc(doc(db, "form_submissions", sel.id), {
-        callbackAt: val ? new Date(val).toISOString() : "",
-        status: val && sel.status === "new" ? "callback_later" : sel.status,
-        updatedAt: serverTimestamp(),
-      });
-      toast(val ? "Geri arama planlandı." : "Geri arama temizlendi.");
+      try {
+        await updateDoc(doc(db, "form_submissions", sel.id), {
+          callbackAt: val ? new Date(val).toISOString() : "",
+          status: val && sel.status === "new" ? "callback_later" : sel.status,
+          updatedAt: serverTimestamp(),
+        });
+        toast(val ? "Geri arama planlandı." : "Geri arama temizlendi.");
+      } catch (err) { toast(err?.message || "Geri arama kaydedilemedi.", true); }
     });
-    document.getElementById("btnMailReply")?.addEventListener("click", () => {
+    document.getElementById("btnMailReply")?.addEventListener("click", async () => {
       const tplVal = document.getElementById("detTemplate")?.value;
       const bodyTxt = tplVal !== "" && tplVal !== undefined ? REPLY_TEMPLATES[Number(tplVal)].text(sel) : REPLY_TEMPLATES[0].text(sel);
-      if (mailCenter) {
-        mailCenter.openCompose({
+      try {
+        const mc = await ensureMailCenter();
+        mc.openCompose({
           to: sel.email,
           subject: `${sel.courseTitle || "Doç. Dr. Onur Özbay"} — ${sel.referenceNumber || "Bilgi Talebiniz"}`,
           body: bodyTxt,
         });
-      } else {
+      } catch {
         openEmailComposer({
           to: sel.email,
           ref: sel.referenceNumber || "",
@@ -1144,8 +1334,10 @@ function renderInbox(el) {
         ...getNotes(sel),
         { text: noteText, author: currentUser?.displayName || currentUser?.email || "Süper Admin", at: fmtDate(new Date()) },
       ];
-      await updateDoc(doc(db, "form_submissions", sel.id), { notes: nextNotes, staffNote: noteText, updatedAt: serverTimestamp() });
-      toast("Not görüşme geçmişine eklendi.");
+      try {
+        await updateDoc(doc(db, "form_submissions", sel.id), { notes: nextNotes, staffNote: noteText, updatedAt: serverTimestamp() });
+        toast("Not görüşme geçmişine eklendi.");
+      } catch (err) { toast(err?.message || "Not eklenemedi.", true); }
     });
     document.getElementById("btnArchive")?.addEventListener("click", async () => {
       try {
@@ -1251,16 +1443,20 @@ function renderCrm(el) {
       const id = btn.dataset.crmDel;
       const item = submissions.find((x) => x.id === id);
       if (!confirm(`${item?.fullName || "Bu"} kaydını kalıcı olarak silmek istiyor musunuz?`)) return;
-      await deleteDoc(doc(db, "form_submissions", id));
-      selectedSubIds.delete(id);
-      if (selectedSubId === id) selectedSubId = null;
-      toast("Kayıt silindi.");
+      try {
+        await deleteDoc(doc(db, "form_submissions", id));
+        selectedSubIds.delete(id);
+        if (selectedSubId === id) selectedSubId = null;
+        toast("Kayıt silindi.");
+      } catch (err) { toast(err?.message || "Silme başarısız.", true); }
     });
   });
   el.querySelectorAll("[data-leadid]").forEach((sel) => {
     sel.addEventListener("change", async (e) => {
-      await updateDoc(doc(db, "form_submissions", sel.dataset.leadid), { status: e.target.value, updatedAt: serverTimestamp() });
-      toast("CRM aşaması güncellendi.");
+      try {
+        await updateDoc(doc(db, "form_submissions", sel.dataset.leadid), { status: e.target.value, updatedAt: serverTimestamp() });
+        toast("CRM aşaması güncellendi.");
+      } catch (err) { toast(err?.message || "CRM aşaması güncellenemedi.", true); }
     });
   });
 }
@@ -1301,10 +1497,12 @@ function renderCallbacks(el) {
     const id = b.dataset.cbDel;
     const item = submissions.find((x) => x.id === id);
     if (!confirm(`${item?.fullName || "Bu"} geri arama kaydını kalıcı olarak silmek istiyor musunuz?`)) return;
-    await deleteDoc(doc(db, "form_submissions", id));
-    selectedSubIds.delete(id);
-    if (selectedSubId === id) selectedSubId = null;
-    toast("Kayıt silindi.");
+    try {
+      await deleteDoc(doc(db, "form_submissions", id));
+      selectedSubIds.delete(id);
+      if (selectedSubId === id) selectedSubId = null;
+      toast("Kayıt silindi.");
+    } catch (err) { toast(err?.message || "Silme başarısız.", true); }
   }));
 }
 
@@ -1340,23 +1538,31 @@ function renderArchive(el) {
     </div>
   `;
   el.querySelectorAll("[data-restore]").forEach((b) => b.addEventListener("click", async () => {
-    await updateDoc(doc(db, "form_submissions", b.dataset.restore), { isArchived: false, status: "new", updatedAt: serverTimestamp() });
-    toast("Kayıt gelen kutusuna geri alındı.");
+    try {
+      await updateDoc(doc(db, "form_submissions", b.dataset.restore), { isArchived: false, status: "new", updatedAt: serverTimestamp() });
+      toast("Kayıt gelen kutusuna geri alındı.");
+    } catch (err) { toast(err?.message || "Geri alma başarısız.", true); }
   }));
   el.querySelectorAll("[data-harddel]").forEach((b) => b.addEventListener("click", async () => {
     if (!confirm("Bu kaydı kalıcı olarak silmek istiyor musunuz?")) return;
-    await deleteDoc(doc(db, "form_submissions", b.dataset.harddel));
-    toast("Kayıt silindi.");
+    try {
+      await deleteDoc(doc(db, "form_submissions", b.dataset.harddel));
+      toast("Kayıt silindi.");
+    } catch (err) { toast(err?.message || "Silme başarısız.", true); }
   }));
   document.getElementById("archClearSpamBtn")?.addEventListener("click", async () => {
     if (!confirm(`${spamList.length} spam kaydı kalıcı olarak silinecek. Devam edilsin mi?`)) return;
-    await Promise.all(spamList.map((s) => deleteDoc(doc(db, "form_submissions", s.id))));
-    toast(`${spamList.length} spam kaydı silindi.`);
+    try {
+      await Promise.all(spamList.map((s) => deleteDoc(doc(db, "form_submissions", s.id))));
+      toast(`${spamList.length} spam kaydı silindi.`);
+    } catch (err) { toast(err?.message || "Toplu silme başarısız.", true); }
   });
   document.getElementById("archClearAllBtn")?.addEventListener("click", async () => {
     if (!confirm(`Arşiv ve spam altındaki ${list.length} kayıt kalıcı olarak silinecek. Devam edilsin mi?`)) return;
-    await Promise.all(list.map((s) => deleteDoc(doc(db, "form_submissions", s.id))));
-    toast(`${list.length} kayıt kalıcı olarak silindi.`);
+    try {
+      await Promise.all(list.map((s) => deleteDoc(doc(db, "form_submissions", s.id))));
+      toast(`${list.length} kayıt kalıcı olarak silindi.`);
+    } catch (err) { toast(err?.message || "Toplu silme başarısız.", true); }
   });
 }
 
@@ -1415,12 +1621,12 @@ function renderCourses(el) {
           <option value="">Tüm Kategoriler</option>
           ${(catalogData.categories || []).map((c) => `<option value="${esc(c.name)}" ${catFilter === c.name ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
         </select>
-        <span style="font-size:12px;color:#334155;font-weight:600;">${filtered.length.toLocaleString("tr-TR")} sonuç</span>
+        <span id="crsCount" style="font-size:12px;color:#334155;font-weight:600;">${filtered.length.toLocaleString("tr-TR")} sonuç</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Hizmet Adı</th><th>Kategori</th><th>Süre</th><th>Ücret</th><th>Durum</th><th>İşlem</th></tr></thead>
-          <tbody>
+          <tbody id="crsTbody">
             ${filtered.slice(0, 80).map((c) => `
               <tr>
                 <td><strong>${esc(c.title)}</strong></td>
@@ -1437,12 +1643,56 @@ function renderCourses(el) {
   `;
 
   document.getElementById("crsCancelEditBtn")?.addEventListener("click", () => { editingCourseId = ""; renderCourses(el); });
+  const bindCourseRows = () => {
+    el.querySelectorAll("[data-editcrs]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        editingCourseId = btn.dataset.editcrs;
+        renderCourses(el);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    el.querySelectorAll("[data-togcrs]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const next = btn.dataset.curst === "published" ? "draft" : "published";
+        try {
+          await updateDoc(doc(db, "courses", btn.dataset.togcrs), { status: next });
+          await reloadCmsCollection("courses");
+          toast(next === "published" ? "Hizmet yayına alındı." : "Hizmet hazırlık durumuna alındı.");
+        } catch (err) { toast(err?.message || "Durum değiştirilemedi.", true); }
+      });
+    });
+    el.querySelectorAll("[data-delcrs]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("Bu hizmeti silmek istediğinize emin misiniz?")) return;
+        try {
+          await deleteDoc(doc(db, "courses", btn.dataset.delcrs));
+          await reloadCmsCollection("courses");
+          toast("Hizmet silindi.");
+        } catch (err) { toast(err?.message || "Hizmet silinemedi.", true); }
+      });
+    });
+  };
+  const updateCourseRowsOnly = debounce(() => {
+    const tbody = document.getElementById("crsTbody");
+    const cnt = document.getElementById("crsCount");
+    if (!tbody) return;
+    const qLow = (window.__crsQ || "").toLocaleLowerCase("tr-TR");
+    const nextRows = merged.filter((m) => (!catFilter || m.category === catFilter) && (!qLow || `${m.title} ${m.category}`.toLocaleLowerCase("tr-TR").includes(qLow)));
+    if (cnt) cnt.textContent = `${nextRows.length.toLocaleString("tr-TR")} sonuç`;
+    tbody.innerHTML = nextRows.slice(0, 80).map((c) => `
+      <tr>
+        <td><strong>${esc(c.title)}</strong></td>
+        <td>${esc(c.category)}</td>
+        <td>${c.hours ? c.hours + " sa" : "-"}</td>
+        <td>${c.price > 0 ? c.price.toLocaleString("tr-TR") + " ₺" : "Teklif"}</td>
+        <td><span class="pill ${c.status === "published" ? "pill-won" : "pill-muted"}">${c.status === "published" ? "Yayında" : "Hazırlık"}</span></td>
+        <td>${c.id ? `<div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" data-editcrs="${esc(c.id)}">Düzenle</button><button class="btn btn-outline btn-sm" data-togcrs="${esc(c.id)}" data-curst="${c.status}">${c.status === "published" ? "Gizle" : "Yayınla"}</button><button class="btn btn-danger btn-sm" data-delcrs="${esc(c.id)}">Sil</button></div>` : "-"}</td>
+      </tr>`).join("");
+    bindCourseRows();
+  }, 90);
   document.getElementById("crsSearch")?.addEventListener("input", (e) => {
     window.__crsQ = e.target.value;
-    const pos = e.target.selectionStart ?? window.__crsQ.length;
-    renderCourses(el);
-    const next = document.getElementById("crsSearch");
-    if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+    updateCourseRowsOnly();
   });
   document.getElementById("crsCatFilter")?.addEventListener("change", (e) => { window.__crsCat = e.target.value; renderCourses(el); });
   document.getElementById("newCourseForm")?.addEventListener("submit", async (e) => {
@@ -1460,39 +1710,19 @@ function renderCourses(el) {
       status: document.getElementById("ncStatus").value,
       updatedAt: serverTimestamp(),
     };
-    if (editingCourseId) {
-      await setDoc(doc(db, "courses", editingCourseId), payload, { merge: true });
-      toast("Hizmet güncellendi.");
-    } else {
-      await addDoc(collection(db, "courses"), { ...payload, createdAt: serverTimestamp() });
-      toast("Yeni hizmet kaydedildi.");
-    }
-    editingCourseId = "";
-    await reloadCmsCollection("courses");
-  });
-  el.querySelectorAll("[data-editcrs]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      editingCourseId = btn.dataset.editcrs;
-      renderCourses(el);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
-  el.querySelectorAll("[data-togcrs]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const next = btn.dataset.curst === "published" ? "draft" : "published";
-      await updateDoc(doc(db, "courses", btn.dataset.togcrs), { status: next });
+    try {
+      if (editingCourseId) {
+        await setDoc(doc(db, "courses", editingCourseId), payload, { merge: true });
+        toast("Hizmet güncellendi.");
+      } else {
+        await addDoc(collection(db, "courses"), { ...payload, createdAt: serverTimestamp() });
+        toast("Yeni hizmet kaydedildi.");
+      }
+      editingCourseId = "";
       await reloadCmsCollection("courses");
-      toast(next === "published" ? "Hizmet yayına alındı." : "Hizmet hazırlık durumuna alındı.");
-    });
+    } catch (err) { toast(err?.message || "Hizmet kaydedilemedi.", true); }
   });
-  el.querySelectorAll("[data-delcrs]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      if (!confirm("Bu hizmeti silmek istediğinize emin misiniz?")) return;
-      await deleteDoc(doc(db, "courses", btn.dataset.delcrs));
-      await reloadCmsCollection("courses");
-      toast("Hizmet silindi.");
-    });
-  });
+  bindCourseRows();
 }
 
 function renderCategories(el) {
@@ -1627,9 +1857,7 @@ function renderNotifications(el) {
 function renderSeoGeo(el) {
   const featured = catalogData.featuredPrograms || [];
   const programs = catalogData.programs || [];
-  const cats = catalogData.categories || [];
   const totalCatalog = featured.length + programs.length;
-  const totalIndexedPages = 14 + featured.length + 6;
 
   const forbidden = ["e-devlet garantisi", "kesin işe giriş", "iş garantisi", "atama garantisi", "meb onaylı", "üniversite onaylı", "devlet onaylı", "resmi yetki garantisi"];
   const seenTitles = new Map();
@@ -1879,7 +2107,7 @@ function renderPosts(el) {
     </div>
 
     <div class="card">
-      <div class="card-head"><h3>Yönetim Panelinden Eklenen Yazılar (${visiblePosts.length}/${cmsPosts.length})</h3></div>
+      <div class="card-head"><h3 id="postCount">Yönetim Panelinden Eklenen Yazılar (${visiblePosts.length}/${cmsPosts.length})</h3></div>
       <div class="toolbar">
         <input id="postSearch" class="input" style="max-width:280px;" placeholder="Başlık, kategori veya özet ara..." value="${esc(window.__postQ || "")}" />
         <select id="postStatusFilter" class="select" style="max-width:170px;">
@@ -1891,7 +2119,7 @@ function renderPosts(el) {
       <div class="table-wrap">
         <table>
           <thead><tr><th>Başlık</th><th>Kategori</th><th>Durum</th><th>Tarih</th><th>Bağlantı</th><th>İşlem</th></tr></thead>
-          <tbody>
+          <tbody id="postTbody">
             ${visiblePosts.map((p) => `<tr>
               <td><strong>${esc(p.title)}</strong></td>
               <td>${esc(p.category || "-")}</td>
@@ -1919,35 +2147,77 @@ function renderPosts(el) {
       badge.className = `pill ${n >= 120 && n <= 160 ? "pill-won" : "pill-warn"}`;
     }
   });
+  const bindPostRows = () => {
+    el.querySelectorAll("[data-duppost]").forEach((b) => b.onclick = async () => {
+      const p = cmsPosts.find((x) => x.id === b.dataset.duppost);
+      if (!p) return;
+      try {
+        await addDoc(collection(db, "posts"), {
+          tenantId: TENANT_ID,
+          title: `${p.title} (Kopya)`,
+          slug: `${slugifyTr(p.slug || p.title)}-kopya-${Date.now().toString(36).slice(-4)}`,
+          category: p.category || "Deprem Güvenliği",
+          status: "draft",
+          publishedAt: p.publishedAt || "",
+          coverImage: p.coverImage || "",
+          summary: p.summary || "",
+          content: p.content || "",
+          author: p.author || "Doç. Dr. Onur Özbay",
+          updatedAtIso: new Date().toISOString(),
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        await reloadCmsCollection("posts");
+        toast("Yazı taslak olarak çoğaltıldı.");
+      } catch (err) { toast(err?.message || "Çoğaltma başarısız.", true); }
+    });
+    el.querySelectorAll("[data-editpost]").forEach((b) => b.onclick = () => { editingPostId = b.dataset.editpost; renderPosts(el); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    el.querySelectorAll("[data-togpost]").forEach((b) => b.onclick = async () => {
+      const p = cmsPosts.find((x) => x.id === b.dataset.togpost);
+      if (!p) return;
+      try {
+        await updateDoc(doc(db, "posts", p.id), { status: p.status === "published" ? "draft" : "published", updatedAt: serverTimestamp() });
+        await reloadCmsCollection("posts");
+        toast("Yazı durumu güncellendi.");
+      } catch (err) { toast(err?.message || "Durum değiştirilemedi.", true); }
+    });
+    el.querySelectorAll("[data-delpost]").forEach((b) => b.onclick = async () => {
+      if (!confirm("Bu yazı kalıcı olarak silinsin mi?")) return;
+      try {
+        await deleteDoc(doc(db, "posts", b.dataset.delpost));
+        await reloadCmsCollection("posts");
+        toast("Yazı silindi.");
+      } catch (err) { toast(err?.message || "Silme başarısız.", true); }
+    });
+  };
+  const updatePostRowsOnly = debounce(() => {
+    const tbody = document.getElementById("postTbody");
+    const cnt = document.getElementById("postCount");
+    if (!tbody) return;
+    const qLow = (window.__postQ || "").toLocaleLowerCase("tr-TR");
+    const nextRows = cmsPosts.filter((p) => (!stVal || p.status === stVal) && (!qLow || `${p.title || ""} ${p.category || ""} ${p.summary || ""}`.toLocaleLowerCase("tr-TR").includes(qLow)));
+    if (cnt) cnt.textContent = `Yönetim Panelinden Eklenen Yazılar (${nextRows.length}/${cmsPosts.length})`;
+    tbody.innerHTML = nextRows.map((p) => `<tr>
+      <td><strong>${esc(p.title)}</strong></td>
+      <td>${esc(p.category || "-")}</td>
+      <td><span class="pill ${p.status === "published" ? "pill-won" : "pill-muted"}">${p.status === "published" ? "Yayında" : "Taslak"}</span></td>
+      <td>${esc(p.publishedAt || "-")}</td>
+      <td>${p.status === "published" ? `<a href="/yazi?slug=${encodeURIComponent(p.slug || p.id)}" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:700;">Aç ↗</a>` : "-"}</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" data-editpost="${esc(p.id)}">Düzenle</button>
+        <button class="btn btn-outline btn-sm" data-duppost="${esc(p.id)}">Çoğalt</button>
+        <button class="btn btn-outline btn-sm" data-togpost="${esc(p.id)}">${p.status === "published" ? "Taslağa Al" : "Yayınla"}</button>
+        <button class="btn btn-danger btn-sm" data-delpost="${esc(p.id)}">Sil</button>
+      </td>
+    </tr>`).join("") || `<tr><td colspan="6" class="empty-state">Eşleşen yazı yok (6 statik makale sitede yayındadır).</td></tr>`;
+    bindPostRows();
+  }, 90);
   document.getElementById("postSearch")?.addEventListener("input", (e) => {
     window.__postQ = e.target.value;
-    const pos = e.target.selectionStart ?? window.__postQ.length;
-    renderPosts(el);
-    const next = document.getElementById("postSearch");
-    if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+    updatePostRowsOnly();
   });
   document.getElementById("postStatusFilter")?.addEventListener("change", (e) => { window.__postSt = e.target.value; renderPosts(el); });
-  el.querySelectorAll("[data-duppost]").forEach((b) => b.onclick = async () => {
-    const p = cmsPosts.find((x) => x.id === b.dataset.duppost);
-    if (!p) return;
-    await addDoc(collection(db, "posts"), {
-      tenantId: TENANT_ID,
-      title: `${p.title} (Kopya)`,
-      slug: `${slugifyTr(p.slug || p.title)}-kopya-${Date.now().toString(36).slice(-4)}`,
-      category: p.category || "Deprem Güvenliği",
-      status: "draft",
-      publishedAt: p.publishedAt || "",
-      coverImage: p.coverImage || "",
-      summary: p.summary || "",
-      content: p.content || "",
-      author: p.author || "Doç. Dr. Onur Özbay",
-      updatedAtIso: new Date().toISOString(),
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    });
-    await reloadCmsCollection("posts");
-    toast("Yazı taslak olarak çoğaltıldı.");
-  });
+  bindPostRows();
 
   document.getElementById("cpTitle")?.addEventListener("input", (e) => {
     const slugEl = document.getElementById("cpSlug");
@@ -1988,21 +2258,6 @@ function renderPosts(el) {
     } catch (err) {
       toast(err.message || "Yazı kaydedilemedi.", true);
     }
-  });
-
-  el.querySelectorAll("[data-editpost]").forEach((b) => b.onclick = () => { editingPostId = b.dataset.editpost; renderPosts(el); window.scrollTo({ top: 0, behavior: "smooth" }); });
-  el.querySelectorAll("[data-togpost]").forEach((b) => b.onclick = async () => {
-    const p = cmsPosts.find((x) => x.id === b.dataset.togpost);
-    if (!p) return;
-    await updateDoc(doc(db, "posts", p.id), { status: p.status === "published" ? "draft" : "published", updatedAt: serverTimestamp() });
-    await reloadCmsCollection("posts");
-    toast("Yazı durumu güncellendi.");
-  });
-  el.querySelectorAll("[data-delpost]").forEach((b) => b.onclick = async () => {
-    if (!confirm("Bu yazı kalıcı olarak silinsin mi?")) return;
-    await deleteDoc(doc(db, "posts", b.dataset.delpost));
-    await reloadCmsCollection("posts");
-    toast("Yazı silindi.");
   });
 }
 
@@ -2061,25 +2316,31 @@ function renderBooks(el) {
       pdfUrl: document.getElementById("cbPdf").value.trim(),
       updatedAt: serverTimestamp(),
     };
-    if (editingBookId) await setDoc(doc(db, "books", editingBookId), docData, { merge: true });
-    else await addDoc(collection(db, "books"), { ...docData, createdAt: serverTimestamp() });
-    editingBookId = "";
-    await reloadCmsCollection("books");
-    toast("Yayın kaydedildi.");
+    try {
+      if (editingBookId) await setDoc(doc(db, "books", editingBookId), docData, { merge: true });
+      else await addDoc(collection(db, "books"), { ...docData, createdAt: serverTimestamp() });
+      editingBookId = "";
+      await reloadCmsCollection("books");
+      toast("Yayın kaydedildi.");
+    } catch (err) { toast(err?.message || "Yayın kaydedilemedi.", true); }
   });
   el.querySelectorAll("[data-editbook]").forEach((b) => b.onclick = () => { editingBookId = b.dataset.editbook; renderBooks(el); });
   el.querySelectorAll("[data-togbook]").forEach((b) => b.onclick = async () => {
     const item = cmsBooks.find((x) => x.id === b.dataset.togbook);
     if (!item) return;
-    await updateDoc(doc(db, "books", item.id), { status: item.status === "published" ? "draft" : "published", updatedAt: serverTimestamp() });
-    await reloadCmsCollection("books");
-    toast("Yayın durumu güncellendi.");
+    try {
+      await updateDoc(doc(db, "books", item.id), { status: item.status === "published" ? "draft" : "published", updatedAt: serverTimestamp() });
+      await reloadCmsCollection("books");
+      toast("Yayın durumu güncellendi.");
+    } catch (err) { toast(err?.message || "Durum değiştirilemedi.", true); }
   });
   el.querySelectorAll("[data-delbook]").forEach((b) => b.onclick = async () => {
     if (!confirm("Bu yayın silinsin mi?")) return;
-    await deleteDoc(doc(db, "books", b.dataset.delbook));
-    await reloadCmsCollection("books");
-    toast("Yayın silindi.");
+    try {
+      await deleteDoc(doc(db, "books", b.dataset.delbook));
+      await reloadCmsCollection("books");
+      toast("Yayın silindi.");
+    } catch (err) { toast(err?.message || "Yayın silinemedi.", true); }
   });
 }
 
@@ -2151,29 +2412,35 @@ function renderFaqs(el) {
       updatedAt: serverTimestamp(),
     };
     if (!payload.question || !payload.answer) return;
-    if (editingFaqId) {
-      await setDoc(doc(db, "faqs", editingFaqId), payload, { merge: true });
-      toast("SSS sorusu güncellendi.");
-    } else {
-      await addDoc(collection(db, "faqs"), { ...payload, createdAt: serverTimestamp() });
-      toast("SSS sorusu eklendi.");
-    }
-    editingFaqId = "";
-    await reloadCmsCollection("faqs");
+    try {
+      if (editingFaqId) {
+        await setDoc(doc(db, "faqs", editingFaqId), payload, { merge: true });
+        toast("SSS sorusu güncellendi.");
+      } else {
+        await addDoc(collection(db, "faqs"), { ...payload, createdAt: serverTimestamp() });
+        toast("SSS sorusu eklendi.");
+      }
+      editingFaqId = "";
+      await reloadCmsCollection("faqs");
+    } catch (err) { toast(err?.message || "SSS kaydedilemedi.", true); }
   });
   el.querySelectorAll("[data-editfaq]").forEach((b) => b.onclick = () => { editingFaqId = b.dataset.editfaq; renderFaqs(el); window.scrollTo({ top: 0, behavior: "smooth" }); });
   el.querySelectorAll("[data-togfaq]").forEach((b) => b.onclick = async () => {
     const f = cmsFaqs.find((x) => x.id === b.dataset.togfaq);
     if (!f) return;
-    await updateDoc(doc(db, "faqs", f.id), { status: f.status === "published" ? "draft" : "published", updatedAt: serverTimestamp() });
-    await reloadCmsCollection("faqs");
-    toast("SSS durumu güncellendi.");
+    try {
+      await updateDoc(doc(db, "faqs", f.id), { status: f.status === "published" ? "draft" : "published", updatedAt: serverTimestamp() });
+      await reloadCmsCollection("faqs");
+      toast("SSS durumu güncellendi.");
+    } catch (err) { toast(err?.message || "Durum değiştirilemedi.", true); }
   });
   el.querySelectorAll("[data-delfaq]").forEach((b) => b.onclick = async () => {
     if (!confirm("Bu SSS sorusu silinsin mi?")) return;
-    await deleteDoc(doc(db, "faqs", b.dataset.delfaq));
-    await reloadCmsCollection("faqs");
-    toast("SSS sorusu silindi.");
+    try {
+      await deleteDoc(doc(db, "faqs", b.dataset.delfaq));
+      await reloadCmsCollection("faqs");
+      toast("SSS sorusu silindi.");
+    } catch (err) { toast(err?.message || "SSS silinemedi.", true); }
   });
 }
 
@@ -2329,12 +2596,14 @@ function renderSettings(el) {
       whatsapp: brandSettings.whatsapp,
       updatedAt: serverTimestamp(),
     };
-    await Promise.all([
-      setDoc(doc(db, "settings", "brand"), brandSettings, { merge: true }),
-      setDoc(doc(db, "settings", "onurozbay_site"), siteContent, { merge: true }),
-    ]);
-    await syncPublicCmsBundle();
-    toast("Tüm site içeriği ve görünürlük ayarları canlı siteye yansıtıldı.");
+    try {
+      await Promise.all([
+        setDoc(doc(db, "settings", "brand"), brandSettings, { merge: true }),
+        setDoc(doc(db, "settings", "onurozbay_site"), siteContent, { merge: true }),
+      ]);
+      await syncPublicCmsBundle();
+      toast("Tüm site içeriği ve görünürlük ayarları canlı siteye yansıtıldı.");
+    } catch (err) { toast(err?.message || "Ayarlar kaydedilemedi.", true); }
   });
 }
 
@@ -2406,10 +2675,11 @@ document.getElementById("emailComposeForm")?.addEventListener("submit", async (e
 });
 
 // Manual Lead & Quick Email Modal wiring
-document.getElementById("quickNewEmailBtn")?.addEventListener("click", () => {
-  if (mailCenter) {
-    mailCenter.openCompose({});
-  } else {
+document.getElementById("quickNewEmailBtn")?.addEventListener("click", async () => {
+  try {
+    const mc = await ensureMailCenter();
+    mc.openCompose({});
+  } catch {
     setView("emails");
   }
 });
@@ -2423,29 +2693,37 @@ document.getElementById("manualLeadForm")?.addEventListener("submit", async (e) 
   const fullName = document.getElementById("mlName").value.trim();
   const phone = document.getElementById("mlPhone").value.trim();
   if (!fullName || !phone) return;
-  const docRef = await addDoc(collection(db, "form_submissions"), {
-    tenantId: TENANT_ID,
-    referenceNumber: generateRefCode(),
-    fullName,
-    phone,
-    email: document.getElementById("mlEmail").value.trim(),
-    city: document.getElementById("mlCity").value.trim(),
-    formType: document.getElementById("mlType").value,
-    priority: document.getElementById("mlPriority").value,
-    courseTitle: document.getElementById("mlCourse").value.trim(),
-    message: document.getElementById("mlMessage").value.trim(),
-    kvkkConsent: true,
-    status: "new",
-    isRead: false,
-    isArchived: false,
-    pageUrl: "dashboard-manual",
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-  });
-  e.target.reset();
-  newLeadModal?.classList.remove("open");
-  toast("Manuel başvuru CRM'e eklendi.");
-  setView("inbox", { selectedSubId: docRef.id });
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
+  try {
+    const docRef = await addDoc(collection(db, "form_submissions"), {
+      tenantId: TENANT_ID,
+      referenceNumber: generateRefCode(),
+      fullName,
+      phone,
+      email: document.getElementById("mlEmail").value.trim(),
+      city: document.getElementById("mlCity").value.trim(),
+      formType: document.getElementById("mlType").value,
+      priority: document.getElementById("mlPriority").value,
+      courseTitle: document.getElementById("mlCourse").value.trim(),
+      message: document.getElementById("mlMessage").value.trim(),
+      kvkkConsent: true,
+      status: "new",
+      isRead: false,
+      isArchived: false,
+      pageUrl: "dashboard-manual",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    e.target.reset();
+    newLeadModal?.classList.remove("open");
+    toast("Manuel başvuru CRM'e eklendi.");
+    setView("inbox", { selectedSubId: docRef.id });
+  } catch (err) {
+    toast(err?.message || "Başvuru kaydedilemedi.", true);
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
 });
 
 // Navigation & Auth Gate
@@ -2506,6 +2784,7 @@ document.getElementById("gatePwToggle")?.addEventListener("click", () => {
   const show = pwEl.type === "password";
   pwEl.type = show ? "text" : "password";
   btn.textContent = show ? "Gizle" : "Göster";
+  btn.setAttribute("aria-label", show ? "Şifreyi gizle" : "Şifreyi göster");
 });
 
 document.getElementById("gateEmailForm")?.addEventListener("submit", async (e) => {
@@ -2558,6 +2837,16 @@ onAuthStateChanged(auth, async (user) => {
   if (!user) {
     unsubs.forEach((fn) => fn());
     unsubs = [];
+    if (pendingRenderRaf) { cancelAnimationFrame(pendingRenderRaf); pendingRenderRaf = 0; }
+    submissions = [];
+    emailLogs = [];
+    selectedSubIds.clear();
+    selectedSubId = null;
+    auditLogs = [];
+    auditLoaded = false;
+    const avReset = document.getElementById("tbAvatar");
+    if (avReset) { avReset.style.display = "none"; avReset.src = ""; }
+    mailCenter?.dispose();
     gate.style.display = "grid";
     appEl.classList.remove("ready");
     if (roleBadge) roleBadge.style.display = "none";
@@ -2575,9 +2864,14 @@ onAuthStateChanged(auth, async (user) => {
   let claimRole = "";
   let altClaimRole = "";
   try {
-    const tokenRes = await user.getIdTokenResult(true);
+    const tokenRes = await user.getIdTokenResult(false);
     claimRole = String(tokenRes?.claims?.onurozbayRole || "");
     altClaimRole = String(tokenRes?.claims?.onovaAkademiRole || "");
+    if (!claimRole && !altClaimRole && !SUPER_ADMIN_EMAILS.has(email) && !ADMIN_EMAILS.has(email)) {
+      const freshRes = await user.getIdTokenResult(true);
+      claimRole = String(freshRes?.claims?.onurozbayRole || "");
+      altClaimRole = String(freshRes?.claims?.onovaAkademiRole || "");
+    }
   } catch {
     claimRole = "";
     altClaimRole = "";
@@ -2624,7 +2918,7 @@ onAuthStateChanged(auth, async (user) => {
     updatedAt: serverTimestamp(),
   }, { merge: true }).catch(() => {});
   startListeners();
-  render();
+  scheduleRender();
 });
 
 // Topbar quick actions & Global Search (Ctrl+K)
@@ -2701,5 +2995,7 @@ document.addEventListener("keydown", (e) => {
     openGlobalSearch();
   } else if (e.key === "Escape") {
     document.getElementById("dashGlobalSearch")?.remove();
+    document.getElementById("newLeadModal")?.classList.remove("open");
+    document.getElementById("emailComposeModal")?.classList.remove("open");
   }
 });

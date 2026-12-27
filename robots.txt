@@ -3,32 +3,76 @@ Allow: /
 Disallow: /dashboard
 Disallow: /dashboard/
 
+# Traditional Search Engines
+User-agent: Googlebot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: Applebot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+
+# AI Search & User-Triggered Fetchers (GEO / AEO)
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /dashboard
-
-User-agent: GPTBot
-Allow: /
-Disallow: /dashboard
+Disallow: /dashboard/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /dashboard
+Disallow: /dashboard/
+
+# AI Training Crawlers (explicitly permitted for public authoritative pages)
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /dashboard
+Disallow: /dashboard/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /dashboard
+Disallow: /dashboard/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /dashboard
+Disallow: /dashboard/
 
 Sitemap: https://www.onurozbay.com.tr/sitemap.xml
+# LLMs summary: https://www.onurozbay.com.tr/llms.txt
+# LLMs full knowledge base: https://www.onurozbay.com.tr/llms-full.txt
+# Entity knowledge graph: https://www.onurozbay.com.tr/entity.jsonld
