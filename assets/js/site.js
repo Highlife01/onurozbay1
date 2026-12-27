@@ -1,10 +1,173 @@
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".nav");
+const prefersReducedMotion =
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (toggle && nav) {
   toggle.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(open));
+  });
+}
+
+// Header scroll elevation, progress bar & bulletproof scroll-reveal
+const revealSelector = [
+  ".cred-bar p",
+  ".service-row",
+  ".book",
+  ".pub-card",
+  ".journal-main",
+  ".journal-item",
+  ".faq details",
+  ".card",
+  ".panel",
+  ".related-card",
+  ".chips > *",
+  ".section-head",
+  ".quote",
+  ".cta-band .wrap",
+  ".bio-aside > *",
+].join(",");
+
+const revealTargets = Array.from(document.querySelectorAll(revealSelector)).filter(
+  (el) => !el.closest(".site-header, .site-footer, .page-hero, .hero")
+);
+
+const finalizeReveal = (el) => {
+  el.classList.remove("oz-reveal", "is-inview");
+  el.style.removeProperty("--oz-delay");
+};
+
+const triggerReveal = (el) => {
+  if (!el.classList.contains("oz-reveal") || el.classList.contains("is-inview")) return;
+  el.classList.add("is-inview");
+  el.addEventListener("animationend", () => finalizeReveal(el), { once: true });
+  window.setTimeout(() => finalizeReveal(el), 950);
+};
+
+let sweepReveal = () => {};
+
+if (revealTargets.length && !prefersReducedMotion && "IntersectionObserver" in window) {
+  const siblingCount = new WeakMap();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        triggerReveal(entry.target);
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px 80px 0px", threshold: 0.01 }
+  );
+
+  revealTargets.forEach((el) => {
+    const parent = el.parentElement;
+    const idx = parent ? siblingCount.get(parent) || 0 : 0;
+    if (parent) siblingCount.set(parent, idx + 1);
+    const staggerStep = Math.min(idx % 6, 5);
+    el.style.setProperty("--oz-delay", `${staggerStep * 50}ms`);
+    el.classList.add("oz-reveal");
+    observer.observe(el);
+  });
+
+  sweepReveal = () => {
+    const viewBottom = (window.innerHeight || 900) + 80;
+    revealTargets.forEach((el) => {
+      if (!el.classList.contains("oz-reveal") || el.classList.contains("is-inview")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewBottom) {
+        triggerReveal(el);
+        observer.unobserve(el);
+      }
+    });
+  };
+
+  sweepReveal();
+  window.addEventListener("load", sweepReveal, { passive: true });
+  window.addEventListener("scrollend", sweepReveal, { passive: true });
+}
+
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader) {
+  const progressBar = document.createElement("span");
+  progressBar.className = "scroll-progress";
+  progressBar.setAttribute("aria-hidden", "true");
+  siteHeader.appendChild(progressBar);
+
+  let rafPending = false;
+  let trailTimer = null;
+  const syncScrollUI = () => {
+    rafPending = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    siteHeader.classList.toggle("is-scrolled", y > 12);
+    const maxScroll = Math.max(
+      document.documentElement.scrollHeight - window.innerHeight,
+      1
+    );
+    const ratio = Math.min(Math.max(y / maxScroll, 0), 1);
+    progressBar.style.setProperty("--scroll-progress", ratio.toFixed(4));
+    sweepReveal();
+  };
+
+  const onScrollOrResize = () => {
+    if (!rafPending) {
+      rafPending = true;
+      window.requestAnimationFrame(syncScrollUI);
+    }
+    if (trailTimer) window.clearTimeout(trailTimer);
+    trailTimer = window.setTimeout(syncScrollUI, 160);
+  };
+
+  syncScrollUI();
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", onScrollOrResize, { passive: true });
+}
+
+const filterButtons = Array.from(document.querySelectorAll("[data-pub-filter]"));
+const pubCards = Array.from(document.querySelectorAll("[data-pub-card]"));
+const pubCount = document.querySelector("[data-pub-count]");
+
+if (filterButtons.length && pubCards.length) {
+  const applyFilter = (key) => {
+    let visible = 0;
+    pubCards.forEach((card) => {
+      const cat = card.getAttribute("data-category") || "";
+      const hasPdf = card.getAttribute("data-has-pdf") === "true";
+      const match = key === "all" || (key === "pdf" ? hasPdf : cat === key);
+      card.hidden = !match;
+      if (match) {
+        finalizeReveal(card);
+        if (!prefersReducedMotion) {
+          card.classList.remove("is-filtering");
+          void card.offsetWidth;
+          card.classList.add("is-filtering");
+          card.style.animationDelay = `${Math.min(visible, 5) * 40}ms`;
+          card.addEventListener(
+            "animationend",
+            () => {
+              card.classList.remove("is-filtering");
+              card.style.removeProperty("animation-delay");
+            },
+            { once: true }
+          );
+        }
+        visible += 1;
+      }
+    });
+    filterButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-pub-filter") === key;
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    if (pubCount) {
+      pubCount.textContent = `${visible} yayın gösteriliyor`;
+    }
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyFilter(btn.getAttribute("data-pub-filter") || "all");
+    });
   });
 }
 
