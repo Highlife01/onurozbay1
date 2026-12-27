@@ -34,7 +34,24 @@
 | `https://www.onurozbay.com.tr/dashboard` | `200`, `noindex, nofollow` | `200`, `X-Robots-Tag: noindex, nofollow`, `no-cache` (ancak `dashboard.js?v=7`) | 312 ms | Merge + deploy bekliyor (P0) |
 | `https://www.onurozbay.com.tr/olmayan-bir-sayfa-test` | `404 Not Found` | `404 Not Found` (gerçek HTTP 404, soft-404 yok) | 436 ms | Uygun |
 
+## 4. Birleştirme ve Deploy Sonrası Canlı Doğrulama (`159f8f0`, 2026-12-27)
+| Test | Beklenen | Gerçekleşen | Durum |
+|---|---|---|---|
+| `npm run seo:audit:strict` (birleştirme sonrası) | `0` hata, `0` uyarı | `35` HTML, `93` görsel, `32` JSON-LD, `958` dahili bağlantı, `32` sitemap URL / `42` görsel, **`0` hata / `0` uyarı** | **Geçti** |
+| `node --check` (7 JS dosyası) | `EXIT=0` | `site.js`, `cms-sync.js`, `canonical-redirect.js`, `oz-auth.js`, `dashboard.js`, `mail-center.js`, `functions-mail/index.js` → `EXIT=0` | **Geçti** |
+| Canlı HTTP taraması (`50` × `200` + `5` × `404`) | `badCount: 0` | `55/55` geçti (`badCount: 0`) | **Geçti** |
+| `https://www.onurozbay.com.tr/` | `200`, CSP/PP/HSTS, 7 hizmet, ONOVA + Safir | `200`, `csp/pp/hsts: true`, `serviceRows: 7`, `onovaImg: true`, `safir: true`, `fetchPrio: true` | **Geçti** |
+| `https://www.onurozbay.com.tr/yayinlar` & `/yayinlar/balans` | `200`, yerel PDF, `wpLeak: false` | `200`, `localPdf: true`, `wpLeak: false`, `onovaImg: true`, `safir: true` | **Geçti** |
+| `https://www.onurozbay.com.tr/entity.jsonld` | `200`, `application/ld+json`, 5 düğüm | `200`, `application/ld+json; charset=utf-8`, `nodes: 5` | **Geçti** |
+| `https://www.onurozbay.com.tr/feed.xml` | `200`, `application/rss+xml` | `200`, `application/rss+xml; charset=utf-8` | **Geçti** |
+| `https://www.onurozbay.com.tr/manifest.webmanifest` | `200`, `application/manifest+json` | `200`, `application/manifest+json; charset=utf-8` | **Geçti** |
+| `https://www.onurozbay.com.tr/assets/pdf/balans.pdf` | `200`, 7 gün cache | `200`, `public, max-age=604800, stale-while-revalidate=86400` | **Geçti** |
+| `https://www.onurozbay.com.tr/llms-full.txt` | `200`, `wpLeak: false` | `200`, `30.629` kr, `wpLeak: false` | **Geçti** |
+| `https://www.onurozbay.com.tr/yazi` | `200`, `X-Robots-Tag: noindex, follow` | `200`, `noindex, follow`, meta `noindex, follow` | **Geçti** |
+| `https://www.onurozbay.com.tr/dashboard` | `200`, `noindex, nofollow`, `v=19`, `modulepreload` | `200`, `noindex, nofollow`, `no-cache`, `dashboard.js?v=19`, `modulepreload: true` | **Geçti** |
+| `/seo.config.json`, `/SEO-AUDIT.md`, `/package.json`, `/firestore.indexes.json`, `/olmayan-bir-sayfa-test` | `404` | **5/5 `404 Not Found`** | **Geçti** |
+| Canlı tarayıcı QA (`/`) | Görsel temiz, `0` konsol hatası | `/` (`1280×800`) temiz açıldı, `0` konsol hatası; webview host kapandığı için `/biyografi`, `/yayinlar`, `/dashboard` tarayıcı adımları yarıda kaldı | **Kısmi** |
+
 ## 3. Çalıştırılamayan / Erişim Gerektiren Testler
-- **Lighthouse / PageSpeed Insights API / CrUX:** Yerel sandbox’ta Lighthouse CLI / API anahtarı yok; deploy sonrası Google PageSpeed Insights ile gerçek mobil/masaüstü LCP, INP, CLS ölçülmelidir.
-- **Google Rich Results Test & Schema.org Validator:** Canlı deploy sonrası `entity.jsonld` ve güncellenen sayfalar üzerinde harici doğrulama yapılmalıdır.
-- **Production Post-Deploy Test:** Yetkisiz deploy yapılmadığından yeni `robots.txt`, `sitemap.xml`, `llms.txt`, `yazi.html` `noindex`, 13 meta description, `fetchpriority="high"` ve yeni `Cache-Control` başlıkları **henüz canlıda doğrulanmadı**.
+- **Lighthouse / PageSpeed Insights API / CrUX:** Yerel sandbox’ta Lighthouse CLI / API anahtarı yok; Google PageSpeed Insights ile gerçek mobil/masaüstü LCP, INP, CLS ölçülmelidir.
+- **Google Rich Results Test & Schema.org Validator:** Canlı URL’ler üzerinde harici doğrulama yapılmalıdır.

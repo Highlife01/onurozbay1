@@ -1,5 +1,15 @@
 # SEO-CHANGELOG
 
+## 2026-12-27 — Birleştirme (`159f8f0`), Git Push ve Canlı Firebase Deploy
+- **Birleştirildi:** `origin/main` (`04474b5`, `d298b69`, `db3550d`) ile yerel `3a9a9c9` (`044606a` + `dashboard v19` + SEO/GEO/AEO paketi) **sıfır özellik kaybıyla** birleştirildi (`159f8f0`).
+  - `assets/css/site.css?v=8`: Yüksek kontrast + `[hidden]` + `.footer-onova` + Safir Suite `.footer-credit` + `.oz-reveal` scroll animasyonları.
+  - `assets/js/site.js?v=5`: Güvenli Firestore form hata yönetimi + scroll-reveal / progress bar / yayın filtresi animasyonları.
+  - `biyografi.html`, `yayinlar.html` ve 10 `yayinlar/*.html`: Yeni `<main>` düzenleri + yerel `/assets/pdf/*.pdf` linkleri + tam SEO/OG/JSON-LD + ONOVA logosu + Safir Suite imzası.
+  - `llms-full.txt`: `origin/main` (30.6 KB) sürümü kurtarılan yerel PDF URL’leri ve `entity.jsonld` / `feed.xml` başlığıyla birleştirildi.
+  - `sitemap.xml`: 32 URL ve 42 `<image:image>` ile yeniden üretildi.
+- **Push & Deploy:** `git push origin main` (`db3550d..159f8f0`) ve `firebase deploy --only hosting,firestore:rules,firestore:indexes --project onova-9bf07` tamamlandı; `postdeploy` 5 finalized sürüm bıraktı (silinen: `0cf5d6e3f868609b`).
+- **Canlı doğrulama:** **55/55** kontrol geçti (`50` × `200`, `5` × `404`, `badCount: 0`).
+
 ## 2026-12-27 — Teknik SEO, GEO, AEO ve Performans Denetim Paketi
 - **Eklendi:** [seo.config.json](seo.config.json) — tek merkezi kanonik domain, marka, dil (`tr-TR`), NAP, `sameAs`, `noindexPaths` ve entegrasyon durum konfigürasyonu (uydurma tracking ID yok).
 - **Eklendi:** [scripts/seo-audit.mjs](scripts/seo-audit.mjs) — 35 HTML dosyası, canonical, H1, title/description, OG/Twitter, JSON-LD `@id` bütünlüğü, dahili linkler, görsel `alt`/`width`/`height`/dosya varlığı, eski WordPress/`web.app`/`localhost` sızıntıları, `robots.txt`, `sitemap.xml` ve GEO dosyalarını kontrol eden sıfır bağımlılıklı CI aracı.

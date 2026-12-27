@@ -14,7 +14,7 @@
 
 | 1. Tespit edilen problem | 2. URL veya dosya | 3. Öncelik | 4. SEO etkisi | 5. Yapılan düzeltme | 6. Değiştirilen dosyalar | 7. Test sonucu | 8. Önceki değer | 9. Sonraki değer | 10. Tamamlanma | 11. Kalan işlemler | 12. Kullanıcı erişimi gerektirenler |
 |---|---|---:|---|---|---|---|---|---|---|---|---|
-| Git/yayın ayrışması nedeniyle canlıda GEO/PDF/CMS dosyaları 404 ve dashboard `v=7` | Canlı `/entity.jsonld`, `/feed.xml`, `/manifest.webmanifest`, `/assets/pdf/*.pdf`, `/dashboard` | **P0** | PDF/şema/RSS/manifest keşfi kırık; yönetim paneli eski sürümde | Yerel depo doğrulandı; canlıdaki `origin/main` tasarım/footer/SEO commit’lerini ezmemek için yetkisiz deploy yapılmadı | Raporlandı ([SEO-DEPLOYMENT-CHECKLIST.md](SEO-DEPLOYMENT-CHECKLIST.md)) | Canlı doğrulandı (`404` / `v=7`) | `entity.jsonld`, `feed.xml`, `manifest.webmanifest`, PDF’ler canlıda `404` | Yerelde tamamı mevcut (`seo-audit`: `0` hata) | **Bekliyor** | `origin/main` (`04474b5`, `d298b69`, `db3550d`) ile `044606a` birleştirilip deploy edilmeli | Git merge onayı + `firebase deploy` |
+| Git/yayın ayrışması nedeniyle canlıda GEO/PDF/CMS dosyaları 404 ve dashboard `v=7` | Canlı `/entity.jsonld`, `/feed.xml`, `/manifest.webmanifest`, `/assets/pdf/*.pdf`, `/dashboard` | **P0** | PDF/şema/RSS/manifest keşfi kırık; yönetim paneli eski sürümde | `origin/main` (`04474b5`, `d298b69`, `db3550d`) + yerel `044606a` + `3a9a9c9` (`159f8f0`) kayıpsız birleştirildi, push edildi ve deploy edildi | Tüm 38 çakışan dosya + `yazi.html` + `sitemap.xml` | Canlı 55/55 kontrol geçti (`badCount: 0`) | `entity.jsonld`, `feed.xml`, `manifest.webmanifest`, PDF’ler canlıda `404`, dashboard `v=7` | Tümü `200 OK`, `dashboard.js?v=19`, `entity.jsonld` 5 düğüm, `balans.pdf` 7 gün cache | **Tamamlandı (Canlı)** | Yok | Yok |
 | `http://onurozbay.com.tr/` 2 adımlı yönlendirme zinciri | `http://onurozbay.com.tr/` | **P1** | Tarama bütçesi ve yönlendirme gecikmesi | Durum ölçüldü ve raporlandı | [SEO-REDIRECTS.md](SEO-REDIRECTS.md) | Canlı doğrulandı (`301` → `301` → `200`) | 2 hop (`http` → `https` apex → `https` `www`) | 1 hop hedef (edge/Cloudflare gerekir) | **Raporlandı** | Tek adım 301 kuralı | Cloudflare / DNS edge yapılandırması |
 | `onurozbay1.web.app` ve `.firebaseapp.com` sunucu 301 yerine `200 OK` döndürüyor | `https://onurozbay1.web.app/`, `https://onurozbay1.firebaseapp.com/` | **P1** | Alternatif host kopya içerik riski (JS yönlendirmeye bağımlı) | Kök neden belgelendi; HTML içi `canonical` ve dahili linkler `www`’ye sabitlendi | [SEO-REDIRECTS.md](SEO-REDIRECTS.md), `seo.config.json` | Yerelde sızıntı `0`; canlıda `200` | `200 OK` + JS redirect | `200 OK` (Firebase Hosting limiti) | **Kısmi** | Sunucu/edge host-bazlı 301 veya WAF/proxy çözümü | Cloudflare / reverse proxy kararı |
 | `yazi.html` boş dinamik şablonu `index, follow` olarak işaretliydi | [yazi.html](yazi.html), [firebase.json](firebase.json) | **P1** | Thin content / soft-404 indekslenme riski | `<meta name="robots" content="noindex, follow">` ve Hosting `X-Robots-Tag: noindex, follow` eklendi | `yazi.html`, `firebase.json` | `seo-audit` geçti | `index, follow, max-image-preview:large` | `noindex, follow` + HTTP header | **Tamamlandı (yerel)** | Deploy sonrası canlı header teyidi | Deploy onayı |
@@ -31,9 +31,10 @@
 
 ## Yerel Otomatik Denetim Özeti (`scripts/seo-audit.mjs --strict`)
 - **Toplam HTML:** 35 (32 indekslenebilir, 3 `noindex`: `404.html`, `dashboard/index.html`, `yazi.html`)
-- **Görseller:** 63 (`missingAlt: 0`, `missingDimensions: 0`, `missingImgFile: 0`)
+- **Görseller:** 93 (`missingAlt: 0`, `missingDimensions: 0`, `missingImgFile: 0`)
 - **JSON-LD:** 32 blok (`invalidJsonLd: 0`, `danglingIds: 0`)
-- **Dahili bağlantılar:** 922 (`brokenInternalLinks: 0`)
+- **Dahili bağlantılar:** 958 (`brokenInternalLinks: 0`)
 - **Sızıntılar:** `wpLeaks: 0`, `altHostLeaks: 0`, `localhostLeaks: 0`
-- **Sitemap:** 32 URL, 12 `<image:image>`
+- **Sitemap:** 32 URL, 42 `<image:image>`
 - **Hata / Uyarı:** **0 hata / 0 uyarı** (`EXIT=0`)
+- **Canlı doğrulama (`159f8f0`):** **50/50** beklenen `200 OK`, **5/5** beklenen `404 Not Found` (`seo.config.json`, `SEO-AUDIT.md`, `package.json`, `firestore.indexes.json`, `/olmayan-bir-sayfa-test`), `badCount: 0`.

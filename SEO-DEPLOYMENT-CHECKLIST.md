@@ -1,34 +1,15 @@
-# SEO-DEPLOYMENT-CHECKLIST — Yayın Öncesi Birleştirme ve Konsol Kontrol Listesi
+# SEO-DEPLOYMENT-CHECKLIST — Yayın Durumu ve Konsol Kontrol Listesi
 
-> **Önemli Durum (2026-12-27):** Bu çalışma kapsamında yetkisiz production deploy, DNS değişikliği veya `git push` **yapılmamıştır**.
+> **Güncel Durum (2026-12-27):** `origin/main` ile birleştirme (`159f8f0`), `git push origin main`, `firebase deploy --only hosting,firestore:rules,firestore:indexes --project onova-9bf07` ve **55/55 canlı HTTP/başlık doğrulaması TAMAMLANDI.**
 
-## 1. Git Branch Birleştirme (Deploy Öncesi Zorunlu!)
-Canlı sitede şu an `origin/main` (`04474b5` + `d298b69` + `db3550d`) yayındadır; bu nedenle canlıda `entity.jsonld`, `feed.xml`, `manifest.webmanifest`, 4 PDF ve `cms-sync.js` **`404`**, `/dashboard` ise **`v=7`** durumundadır. Yerelde ise tüm bunlar + `dashboard v19` + yeni SEO paketi hazırdır.
-
-İki dalı **hiçbir özelliği kaybetmeden** birleştirmek için:
-1. Yerel uncommitted değişiklikleri güvenli bir dalda veya commit’te kaydedin (`dashboard/`, `seo.config.json`, `scripts/*`, `package.json`, `robots.txt`, `sitemap.xml`, `llms.txt`, `yazi.html`, `firebase.json`, 13 HTML, `SEO-*.md`).
-2. `origin/main` içindeki 3 commit’i inceleyerek birleştirin:
-   - `04474b5`: `biyografi.html`, `yayinlar.html`, 10 kitap sayfası, `assets/css/site.css` (scroll animasyonları — **yüksek kontrast değişkenleri ve `[hidden] { display: none !important; }` korunmalı!**), `assets/js/site.js`.
-   - `d298b69`: AI crawler & JSON-LD güncellemeleri (yerel `seo-audit.mjs --strict` `0/0` sonucu korunmalı).
-   - `db3550d`: 33 public sayfada Safir Suite footer imzası (`onova-akademi-logo.png` korunmalı!).
-   - `firebase.json`: Yerel CSP + `Permissions-Policy` + `hosting.ignore` + 7 günlük cache başlıkları korunmalı.
-3. Birleştirme sonrası çalıştırın:
-   - `npm run seo:sitemap`
-   - `npm run seo:audit:strict` (`errorCount: 0, warningCount: 0` olmalı)
-   - `dashboard/dashboard.js` ve `dashboard/mail-center.js` sözdizimi kontrolü (`node --check`).
-4. Onay verdikten sonra deploy:
-   - `firebase deploy --only hosting,firestore:rules,firestore:indexes --project onova-9bf07`
-   - `postdeploy` otomatik olarak son **5** finalized sürümü koruyacaktır.
-
-## 2. Deploy Sonrası Canlı Doğrulama Adımları
-- `https://www.onurozbay.com.tr/entity.jsonld` → `200`, `application/ld+json`
-- `https://www.onurozbay.com.tr/feed.xml` → `200`, `application/rss+xml`
-- `https://www.onurozbay.com.tr/manifest.webmanifest` → `200`, `application/manifest+json`
-- `https://www.onurozbay.com.tr/assets/pdf/balans.pdf` → `200`, `Cache-Control: public, max-age=604800, stale-while-revalidate=86400`
-- `https://www.onurozbay.com.tr/yazi` → `X-Robots-Tag: noindex, follow`
-- `https://www.onurozbay.com.tr/dashboard` → `dashboard.js?v=19`, `mail-center.js` ilk açılışta istenmiyor
-- `https://www.onurozbay.com.tr/seo.config.json` & `/SEO-AUDIT.md` → **`404`** (yayına çıkmamalı!)
-- `https://www.onurozbay.com.tr/olmayan-bir-sayfa-test` → **`404`**
+## 1. Tamamlanan Yayın & Birleştirme Adımları
+- [x] `origin/main` (`04474b5`, `d298b69`, `db3550d`) + yerel `044606a` + `3a9a9c9` (`dashboard v19` + SEO paketi) kayıpsız birleştirildi (`159f8f0`).
+- [x] `CONFLICT_MARKERS=0`, `WP_LEAKS=0`, 7/7 JS `node --check` temiz, `npm run seo:audit:strict` → **0 hata / 0 uyarı** (35 HTML, 93 görsel, 32 JSON-LD, 958 dahili bağlantı, 32 sitemap URL / 42 görsel).
+- [x] `git push origin main` (`db3550d..159f8f0`).
+- [x] `firebase deploy --only hosting,firestore:rules,firestore:indexes --project onova-9bf07` (67 dosya, 5 finalized sürüm saklandı; silinen en eski: `0cf5d6e3f868609b`).
+- [x] Canlı `50/50` beklenen `200 OK` (`/`, `/biyografi`, `/yayinlar`, `/yayinlar/balans`, `/entity.jsonld` 5 düğüm, `/feed.xml`, `/manifest.webmanifest`, 4 PDF, `onova-akademi-logo.png`, `site.css?v=8`, `site.js?v=5`, `cms-sync.js?v=5`, `/yazi` `noindex, follow`, `/dashboard` `dashboard.js?v=19` + `noindex, nofollow`).
+- [x] Canlı `5/5` beklenen `404` (`/seo.config.json`, `/SEO-AUDIT.md`, `/package.json`, `/firestore.indexes.json`, `/olmayan-bir-sayfa-test`).
+- [ ] Kısmi tarayıcı QA: Canlı `/` ekran görüntüsü (`1280×800`) temiz alındı; webview host kapandığı için `/biyografi`, `/yayinlar` ve `/dashboard` canlı görsel kontrolü tarayıcı yeniden bağlanınca tekrarlanabilir (HTML marker’ları HTTP üzerinden doğrulandı).
 
 ## 3. Kullanıcı Erişimi Gerektiren Dış Konsol İşlemleri
 1. **Google Search Console:** `https://www.onurozbay.com.tr/` (veya Domain property) doğrulayın ve `https://www.onurozbay.com.tr/sitemap.xml` gönderin.
