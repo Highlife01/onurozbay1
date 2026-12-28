@@ -2745,8 +2745,12 @@ export function createMailCenter({
       } catch (err) { toast(err.message, true); }
     });
     containerEl.querySelector("#mcRunRulesBtn")?.addEventListener("click", async () => {
-      if (state.backendStatus !== "online") return toast(`${state.rules.length} kural kayıtlı; canlı IMAP bağlandığında otomatik uygulanır.`);
-      try { await call("applyRules", { accountId: state.activeAccountId, folder: state.activeFolder }); toast("Kurallar uygulandı."); } catch (err) { toast(err.message, true); }
+      if (state.backendStatus !== "online") return toast(`${state.rules.length} kural kayıtlı; ortak e-posta servisi bağlandığında otomatik uygulanır.`);
+      try {
+        const res = await call("applyRules", { accountId: state.activeAccountId, folder: state.activeFolder });
+        toast(`${res?.matched || 0} iletiye kural uygulandı.`);
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
     });
 
     // Reading pane actions
@@ -3074,14 +3078,17 @@ export function createMailCenter({
     containerEl.querySelector("#mcRuleForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
+        const tgt = containerEl.querySelector("#mcRuleTarget").value.trim();
         await addDoc(collection(db, "mailRules"), {
           tenantId: TENANT_ID,
+          accountId: state.activeAccountId === "all" ? "all" : state.activeAccountId,
           name: containerEl.querySelector("#mcRuleName").value.trim(),
           field: containerEl.querySelector("#mcRuleField").value,
           condition: containerEl.querySelector("#mcRuleCond").value,
           value: containerEl.querySelector("#mcRuleVal").value.trim(),
           action: containerEl.querySelector("#mcRuleAct").value,
-          target: containerEl.querySelector("#mcRuleTarget").value.trim(),
+          target: tgt,
+          targetFolder: tgt,
           enabled: true,
           createdAt: serverTimestamp(),
         });

@@ -144,7 +144,7 @@ service cloud.firestore {
       allow create: if isAdmin() && (!('tenantId' in request.resource.data) || validTenantWrite());
     }
 
-    // SafirMail & shared Mail Center collections (admin only)
+    // Shared Mail Center collections (admin only; shared by onurozbay & onovaakademi)
     match /mailTemplates/{id} { allow read, write: if isAdmin(); }
     match /mailContacts/{id} { allow read, write: if isAdmin(); }
     match /mailMeta/{id} { allow read, write: if isAdmin(); }
