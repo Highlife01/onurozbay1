@@ -132,8 +132,23 @@ service cloud.firestore {
         && request.resource.data.phone is string
         && request.resource.data.phone.size() >= 7
         && request.resource.data.phone.size() <= 40
+        && optionalStr('referenceNumber', 40)
+        && optionalStr('email', 160)
+        && optionalStr('city', 80)
+        && optionalStr('courseTitle', 160)
+        && optionalStr('message', 5000)
+        && optionalStr('formType', 40)
+        && optionalStr('priority', 20)
+        && optionalStr('pageUrl', 500)
+        && optionalStr('referrer', 500)
+        && optionalStr('utmSource', 120)
+        && optionalStr('utmMedium', 120)
+        && optionalStr('utmCampaign', 120)
+        && optionalStr('utmContent', 120)
+        && optionalStr('utmTerm', 120)
         && (!('status' in request.resource.data) || request.resource.data.status == 'new')
         && (!('isRead' in request.resource.data) || request.resource.data.isRead == false)
+        && (!('isArchived' in request.resource.data) || request.resource.data.isArchived == false)
       );
       allow read, update, delete: if isAdmin();
     }
