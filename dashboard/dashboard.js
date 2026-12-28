@@ -9,7 +9,7 @@ import {
 const SUPER_ADMIN_EMAILS = new Set(["cebrailkara@gmail.com", "dronurozbay@gmail.com"]);
 const ADMIN_EMAILS = new Set(["info@onurozbay.com.tr", "info@onovaakademi.com.tr"]);
 const TENANT_ID = "onurozbay";
-const MAIL_CENTER_URL = "./mail-center.js?v=14";
+const MAIL_CENTER_URL = "./mail-center.js?v=15";
 const DASH_CACHE_KEY = "oz_dash_cms_v1";
 const DASH_CACHE_TTL_MS = 5 * 60 * 1000;
 const BUNDLE_SEEDED_KEY = "oz_cms_bundle_seeded";
@@ -262,7 +262,7 @@ async function ensureMailCenter() {
     })
     .catch((err) => {
       mailCenterPromise = null;
-      toast("SafirMail modülü yüklenemedi: " + (err?.message || "Ağ hatası"), true);
+      toast("E-posta Merkezi modülü yüklenemedi: " + (err?.message || "Ağ hatası"), true);
       throw err;
     });
   return mailCenterPromise;
@@ -654,7 +654,7 @@ function render() {
   if (activeView === "inbox") return renderInbox(el);
   if (activeView === "emails") {
     if (mailCenter) return mailCenter.mount(el);
-    el.innerHTML = `<div class="card card-pad"><div class="empty-state"><strong>SafirMail E-posta Merkezi yükleniyor...</strong><br><span style="font-size:12px;">İlk açılışta talep üzerine indirilir (ana paneli hızlandırmak için ayrıldı).</span></div></div>`;
+    el.innerHTML = `<div class="card card-pad"><div class="empty-state"><strong>Onur Özbay E-posta Merkezi yükleniyor...</strong><br><span style="font-size:12px;">İlk açılışta talep üzerine indirilir (ana paneli hızlandırmak için ayrıldı).</span></div></div>`;
     ensureMailCenter().then((mc) => { if (activeView === "emails") mc.mount(el); }).catch(() => {});
     return;
   }
@@ -758,7 +758,7 @@ function renderOverview(el) {
         <span class="pill pill-won">Tek Paket Cache: Aktif (10 dk)</span>
         <span class="pill pill-teal">Panel Cache: ${lastCmsCacheTs ? `${Math.max(0, Math.round((Date.now() - lastCmsCacheTs) / 60000))} dk önce` : "canlı"} (5 dk TTL)</span>
         <span class="pill pill-new">Canlı Dinleyici: 2 (Limitli)</span>
-        <span class="pill pill-muted">SafirMail: Talep Üzerine (${mailCenter ? "Hazır" : "Hafif Mod"})</span>
+        <span class="pill pill-muted">E-posta Merkezi: Talep Üzerine (${mailCenter ? "Hazır" : "Hafif Mod"})</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn btn-outline btn-sm" id="ovRefreshAllBtn">↻ Verileri Yenile</button>
@@ -778,7 +778,7 @@ function renderOverview(el) {
         <button type="button" class="btn btn-outline btn-sm" id="ovActBook">+ Kitap / PDF</button>
         <button type="button" class="btn btn-outline btn-sm" id="ovActService">+ Hizmet</button>
         <button type="button" class="btn btn-navy btn-sm" id="ovActSettings">Site Ayarları</button>
-        <button type="button" class="btn btn-teal btn-sm" id="ovActMail">SafirMail</button>
+        <button type="button" class="btn btn-teal btn-sm" id="ovActMail">E-posta Merkezi</button>
         <a href="/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Canlı Site ↗</a>
       </div>
     </div>
@@ -1755,7 +1755,7 @@ function renderUsers(el) {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
           <div>
             <strong style="font-size:14.5px;color:#0B2239;">Kurumsal Admin — Onur Özbay</strong>
-            <div style="font-size:13px;color:#475569;margin-top:3px;">info@onurozbay.com.tr — E-posta/Şifre ile giriş, CRM, SafirMail E-posta Merkezi ve site yönetimi yetkili.</div>
+            <div style="font-size:13px;color:#475569;margin-top:3px;">info@onurozbay.com.tr — E-posta/Şifre ile giriş, CRM, E-posta Merkezi ve site yönetimi yetkili.</div>
           </div>
           <span class="pill pill-teal">Admin</span>
         </div>
@@ -1764,7 +1764,7 @@ function renderUsers(el) {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
           <div>
             <strong style="font-size:14.5px;color:#0B2239;">Kurumsal Admin — ONOVA Akademi</strong>
-            <div style="font-size:13px;color:#475569;margin-top:3px;">info@onovaakademi.com.tr — E-posta/Şifre ile giriş, CRM, SafirMail E-posta Merkezi ve site yönetimi yetkili.</div>
+            <div style="font-size:13px;color:#475569;margin-top:3px;">info@onovaakademi.com.tr — E-posta/Şifre ile giriş, CRM, E-posta Merkezi ve site yönetimi yetkili.</div>
           </div>
           <span class="pill pill-teal">Admin</span>
         </div>
@@ -2458,7 +2458,7 @@ function renderAuditLogs(el) {
           <td>${esc(a.targetId || "-")}</td>
           <td>${esc(a.actorEmail || "-")}</td>
           <td style="font-size:11.5px;color:#334155;">${esc(a.details ? JSON.stringify(a.details).slice(0, 140) : "-")}</td>
-        </tr>`).join("") || `<tr><td colspan="5" class="empty-state">Henüz sistem güvenlik kaydı oluşmadı (SafirMail kasa/ayar değişiklikleri buraya otomatik yazılır).</td></tr>`}</tbody>
+        </tr>`).join("") || `<tr><td colspan="5" class="empty-state">Henüz sistem güvenlik kaydı oluşmadı (E-posta kasa/ayar değişiklikleri buraya otomatik yazılır).</td></tr>`}</tbody>
       </table>
     </div>
   `;
@@ -2933,7 +2933,7 @@ function openGlobalSearch() {
   const items = [
     { label: "Genel Bakış", sub: "Sayfa", go: () => setView("overview") },
     { label: "Gelen Kutusu & Form Mesajları", sub: `${submissions.filter((s) => !s.isArchived && !s.isRead).length} okunmamış`, go: () => setView("inbox") },
-    { label: "SafirMail E-posta Merkezi", sub: "Çoklu hesap", go: () => setView("emails") },
+    { label: "E-posta Merkezi", sub: "onurozbay.com.tr & onovaakademi.com.tr", go: () => setView("emails") },
     { label: "Yeni Yazı / Blog Ekle (CMS)", sub: "İçerik", go: () => { editingPostId = ""; setView("posts"); } },
     { label: "Kitap & Yayın Yönetimi", sub: "İçerik", go: () => setView("books") },
     { label: "SSS Yönetimi (Canlı Site)", sub: `${cmsFaqs.length} soru`, go: () => { editingFaqId = ""; setView("faqs"); } },

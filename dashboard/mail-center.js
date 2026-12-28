@@ -1148,7 +1148,7 @@ export function createMailCenter({
     div.id = "mcComposeModal";
     div.innerHTML = `<div class="modal-box" style="max-width:860px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;color:#0F172A;" id="mcCmpTitle">Yeni E-posta (SafirMail Editör)</h3>
+        <h3 style="margin:0;color:#0F172A;" id="mcCmpTitle">Yeni E-posta</h3>
         <button type="button" class="btn btn-outline btn-sm" id="mcCmpClose">Kapat</button>
       </div>
       <form id="mcCmpForm" style="display:grid;gap:10px;">
@@ -1432,7 +1432,7 @@ export function createMailCenter({
       : "";
     const sigHtml = rawSigHtml ? sanitizeRichHtml(rawSigHtml, { blockRemote: false }).html : "";
     div.querySelector("#mcCmpEditor").innerHTML = `${esc(seed.body).replace(/\n/g, "<br>")}${sigHtml ? `<br><br><div data-mc-sig-wrap="1" style="border-top:1px solid #E2E8F0;padding-top:10px;">${sigHtml}</div>` : ""}`;
-    div.querySelector("#mcCmpTitle").textContent = seed.mode === "reply" ? "Yanıtla" : seed.mode === "replyAll" ? "Tümünü Yanıtla" : seed.mode === "forward" ? "İlet" : "Yeni E-posta (SafirMail Editör)";
+    div.querySelector("#mcCmpTitle").textContent = seed.mode === "reply" ? "Yanıtla" : seed.mode === "replyAll" ? "Tümünü Yanıtla" : seed.mode === "forward" ? "İlet" : "Yeni E-posta";
     div.classList.add("open");
     setTimeout(() => div.querySelector(seed.to ? "#mcCmpEditor" : "#mcCmpTo").focus(), 40);
   }
@@ -1450,7 +1450,7 @@ export function createMailCenter({
       { label: "Otomatik Yönlendirme", hint: "", run: () => { state.wsTab = "forwarding"; render(); } },
       { label: "Kota & Arşiv", hint: "", run: () => { state.wsTab = "archive"; render(); } },
       { label: "Takip, Okundu & Cevapsız Teklifler", hint: "", run: () => { state.wsTab = "tracking"; render(); } },
-      { label: "SafirMail AI & Yönetici Raporu", hint: "", run: () => { state.wsTab = "ai"; render(); } },
+      { label: "Akıllı Özet & Yönetici Raporu", hint: "", run: () => { state.wsTab = "ai"; render(); } },
       { label: "Otomasyon, Telegram & MCP", hint: "", run: () => { state.wsTab = "automation"; render(); } },
       { label: "Hesaplar & İmzalar", hint: "", run: () => { state.wsTab = "settings"; render(); } },
       { label: state.prefs.theme === "dark" ? "Açık Temaya Geç" : "Koyu Temaya Geç", hint: "Tema", run: () => { state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark"; savePrefs(); render(); } },
@@ -1559,7 +1559,7 @@ export function createMailCenter({
     return `
       <div class="card card-pad" style="margin-bottom:14px;border-color:#BFDBFE;background:#EFF6FF;color:#1E3A8A;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <div>
-          <strong>SafirMail Çalışma Alanı Aktif (Canlı IMAP/SMTP Köprüsü Bekliyor):</strong>
+          <strong>E-posta Çalışma Alanı Aktif (Canlı IMAP/SMTP Köprüsü Bekliyor):</strong>
           Kişiler, şablonlar, etiketler, kurallar, spam kalkanı, yönlendirme, taslaklar, zamanlanmış kuyruk, imzalar, AI yerel analiz, CRM formları, komut paleti (<code>Ctrl+K</code>) ve tema ayarları <strong>şu anda Firestore üzerinden çalışıyor</strong>.
           Canlı gelen/giden IMAP/SMTP kutuları için Firebase <code>onova-9bf07</code> projesinin Blaze planına yükseltilmesi, <code>functions-mail/</code> dağıtılması ve <code>onurozbay.com.tr</code> / <code>onovaakademi.com.tr</code> MX kayıtlarının aktif edilmesi gerekir.
         </div>
@@ -1732,7 +1732,7 @@ export function createMailCenter({
               }).join("") :
               `<div class="empty-state">
                 ${state.backendStatus === "offline"
-                  ? `<strong style="display:block;color:var(--mc-ink,#0F172A);margin-bottom:6px;">Canlı IMAP bağlantısı henüz kurulmadı</strong>Gelen e-postalar <code>onurozbayMail</code> Cloud Function yayınlandığında burada anında listelenecektir.<br><br>Şu anda sol üstteki <strong>Yeni E-posta</strong>, <strong>Formlardan Gelenler</strong>, <strong>Kişiler</strong>, <strong>Şablonlar</strong>, <strong>Kurallar</strong>, <strong>Yönlendirme</strong>, <strong>Arşiv</strong> ve <strong>SafirMail AI</strong> modüllerini eksiksiz kullanabilirsiniz.`
+                  ? `<strong style="display:block;color:var(--mc-ink,#0F172A);margin-bottom:6px;">Canlı IMAP bağlantısı henüz kurulmadı</strong>Gelen e-postalar <code>onurozbayMail</code> Cloud Function yayınlandığında burada anında listelenecektir.<br><br>Şu anda sol üstteki <strong>Yeni E-posta</strong>, <strong>Formlardan Gelenler</strong>, <strong>Kişiler</strong>, <strong>Şablonlar</strong>, <strong>Kurallar</strong>, <strong>Yönlendirme</strong>, <strong>Arşiv</strong> ve <strong>Akıllı Rapor</strong> modüllerini eksiksiz kullanabilirsiniz.`
                   : "Bu görünümde ileti bulunamadı."}
               </div>`}
           </div>
@@ -2143,7 +2143,7 @@ export function createMailCenter({
       </div>
       <div class="card card-pad">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-          <h3>SafirMail AI Günlük Yönetici Raporu</h3>
+          <h3>Akıllı Özet &amp; Günlük Yönetici Raporu</h3>
           <button type="button" class="btn btn-primary btn-sm" id="mcGenReportBtn">Rapor Üret</button>
         </div>
         ${state.aiReport ? `<pre style="margin:0;padding:12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;white-space:pre-wrap;font-family:inherit;font-size:13px;">${esc(state.aiReport)}</pre>` : `<p style="font-size:13px;color:#334155;margin:0;">Açık talepler, takip bekleyen teklifler ve posta hesaplarının anlık özet raporunu üretmek için tıklayın.</p>`}
@@ -2352,7 +2352,7 @@ export function createMailCenter({
       ["forwarding", `Yönlendirme (${state.forwardingRules.length})`],
       ["archive", "Kota & Arşiv"],
       ["tracking", `Takip (${unansweredQuotesList().length})`],
-      ["ai", "SafirMail AI"],
+      ["ai", "Akıllı Rapor"],
       ["automation", "Otomasyon & MCP"],
       ["settings", "Hesaplar & İmzalar"],
     ];
@@ -2361,7 +2361,7 @@ export function createMailCenter({
       <div class="mc-shell ${dark ? "mc-dark" : ""}">
         <div class="page-head">
           <div>
-            <h1>SafirMail E-posta Merkezi</h1>
+            <h1>Onur Özbay &amp; ONOVA E-posta Merkezi</h1>
             <p>info@onurozbay.com.tr &amp; info@onovaakademi.com.tr — tam özellikli çoklu hesap, şablon, kural, spam kalkanı, zamanlama, arşiv ve AI destekli posta çalışma alanı.</p>
           </div>
           <div class="head-actions">
@@ -3031,7 +3031,7 @@ export function createMailCenter({
     });
     containerEl.querySelector("#mcConExport")?.addEventListener("click", () => {
       const lines = ["name,email,phone,company,group", ...state.contacts.map((c) => [c.name, c.email, c.phone, c.company, c.group].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))];
-      downloadText("safirmail-kisiler.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+      downloadText("onurozbay-kisiler.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
     });
     bindContactActions();
 
@@ -3166,7 +3166,7 @@ export function createMailCenter({
       const subs = getSubmissions().filter((s) => !s.isArchived && s.status !== "spam");
       const pending = unansweredQuotesList().length;
       state.aiReport = [
-        `SafirMail AI Günlük Yönetici Raporu — ${new Date().toLocaleString("tr-TR")}`,
+        `Onur Özbay & ONOVA Günlük E-posta Raporu — ${new Date().toLocaleString("tr-TR")}`,
         `• Tanımlı Hesaplar: ${state.accounts.map((a) => a.email).join(", ")}`,
         `• Canlı IMAP Durumu: ${state.backendStatus === "online" ? "Bağlı" : "Cloud Functions yayını bekleniyor"}`,
         `• Aktif Form / Lead Kaydı: ${subs.length}`,
