@@ -9,7 +9,7 @@ import {
 const SUPER_ADMIN_EMAILS = new Set(["cebrailkara@gmail.com", "dronurozbay@gmail.com"]);
 const ADMIN_EMAILS = new Set(["info@onurozbay.com.tr", "info@onovaakademi.com.tr"]);
 const TENANT_ID = "onurozbay";
-const MAIL_CENTER_URL = "./mail-center.js?v=15";
+const MAIL_CENTER_URL = "./mail-center.js?v=16";
 const DASH_CACHE_KEY = "oz_dash_cms_v1";
 const DASH_CACHE_TTL_MS = 5 * 60 * 1000;
 const BUNDLE_SEEDED_KEY = "oz_cms_bundle_seeded";
@@ -513,7 +513,7 @@ async function loadStaticDashboardData({ force = false } = {}) {
     getDocs(query(collection(db, "faqs"), where("tenantId", "==", TENANT_ID))),
     getDoc(doc(db, "settings", "brand")),
     getDoc(doc(db, "settings", "onurozbay_site")),
-    getDocs(collection(db, "mailAccountMeta")),
+    getDocs(collection(db, "mailAccountSettings")),
     !bundleSeeded ? getDoc(doc(db, "settings", "onurozbay_public_bundle")) : Promise.resolve(null),
   ];
   const res = await Promise.allSettled(tasks);

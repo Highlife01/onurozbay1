@@ -13,7 +13,7 @@ const LOCAL_CACHE_KEY = "oz_safirmail_state_v2";
 
 const DEFAULT_ACCOUNTS = [
   {
-    id: "onurozbay_info",
+    id: "onurozbay",
     email: "info@onurozbay.com.tr",
     displayName: "Doç. Dr. Onur Özbay",
     department: "Ana İletişim & Danışmanlık",
@@ -42,7 +42,7 @@ const DEFAULT_ACCOUNTS = [
     summary: { ok: false, inboxTotal: 0, inboxUnseen: 0, usedMb: 0 },
   },
   {
-    id: "onova_info",
+    id: "info",
     email: "info@onovaakademi.com.tr",
     displayName: "ONOVA Akademi",
     department: "Eğitim & Kurumsal Akademi",
@@ -140,7 +140,7 @@ const DEFAULT_AI_PROFILES = [
     rules: "Kesin fiyat veya yapısal dayanıklılık garantisi verilmez; saha incelemesi ve proje bilgisi istenir. Profesyonel, sade ve bilimsel ton kullanılır.",
     approvedCatalog: "Bina Performans Analizi, İş Kazası Kök Neden Analizi, Afet Yönetim Sistemi, 3. Göz Denetimleri, Kurumsal Dayanıklılık, Risk Analizi ve Kriz Yönetimi, Patlamadan Korunma Dokümanı",
     signature: "Saygılarımızla,\nDoç. Dr. Onur Özbay\ninfo@onurozbay.com.tr · 0532 514 70 63",
-    boundAccountIds: ["onurozbay_info"],
+    boundAccountIds: ["onurozbay"],
   },
   {
     id: "onova-akademi",
@@ -149,7 +149,7 @@ const DEFAULT_AI_PROFILES = [
     rules: "Katılımcı sayısı, kurum sektörü ve tarih aralığı sorulur; onaylanmamış kesin ücret taahhüdü verilmez.",
     approvedCatalog: "Afet farkındalık eğitimleri, tatbikatlar, kriz simülasyonu, yangın/ilk yardım organizasyonu, kitap ve yayınlar",
     signature: "Saygılarımızla,\nONOVA Afet ve Risk Akademisi\ninfo@onovaakademi.com.tr · 0532 514 70 63",
-    boundAccountIds: ["onova_info"],
+    boundAccountIds: ["info"],
   },
 ];
 
@@ -493,7 +493,7 @@ export function createMailCenter({
   onUnreadChange,
   onNewMail,
 }) {
-  const callable = httpsCallable(getFunctions(app, "europe-west1"), "onurozbayMail");
+  const callable = httpsCallable(getFunctions(app, "europe-west1"), "onovaakademiMail");
   const canManage = () => {
     if (typeof getIsSuperAdmin === "function" && getIsSuperAdmin()) return true;
     if (typeof getIsAdmin === "function" && getIsAdmin()) return true;
@@ -606,9 +606,9 @@ export function createMailCenter({
       return data;
     } catch (err) {
       const msg = String(err?.message || "E-posta sunucusuna ulaşılamadı.");
-      if (/not-found|unavailable|internal|CORS|Failed to fetch|network/i.test(msg + " " + (err?.code || ""))) {
+      if (/not-found|unavailable|CORS|Failed to fetch|network/i.test(msg + " " + (err?.code || ""))) {
         state.backendStatus = "offline";
-        state.backendMessage = "Canlı IMAP/SMTP köprüsü (`onurozbayMail` Cloud Function) henüz yayınlanmamış. Firebase `onova-9bf07` projesi Blaze planına alınıp `functions-mail/` yayınlandığında ve `.com.tr` DNS/MX kayıtları aktif olduğunda canlı posta kutusu anında bağlanır.";
+        state.backendMessage = "Ortak IMAP/SMTP köprüsü (`onovaakademiMail` Cloud Function) şu anda ulaşılamaz durumda. Lütfen bağlantınızı kontrol edip Yenile'ye basın.";
       }
       throw new Error(msg.replace(/^FirebaseError:\s*/i, ""));
     }
@@ -731,7 +731,7 @@ export function createMailCenter({
           const loaded = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           state.aiProfiles = loaded.length ? loaded : DEFAULT_AI_PROFILES.map((p) => ({ ...p }));
         });
-        add("accounts", (preseededAccounts && !force) ? Promise.resolve(null) : getDocs(collection(db, "mailAccountMeta")), (snap) => {
+        add("accounts", (preseededAccounts && !force) ? Promise.resolve(null) : getDocs(collection(db, "mailAccountSettings")), (snap) => {
           if (!snap) return;
           preseededAccounts = false;
           state.accounts = mergeAccounts(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
@@ -824,6 +824,11 @@ export function createMailCenter({
         filter: state.filter === "pinned" ? "all" : state.filter,
         search: state.search,
         includeFolders,
+        from: state.advFrom,
+        to: state.advTo,
+        subject: state.advSubject,
+        since: state.advSince,
+        before: state.advBefore,
         advanced: {
           from: state.advFrom,
           to: state.advTo,
@@ -863,6 +868,7 @@ export function createMailCenter({
         accountId: item.accountId,
         folder: item.folder,
         uid: item.uid,
+        markRead: true,
         markSeen: true,
         allowRemoteImages,
       });
@@ -1732,7 +1738,7 @@ export function createMailCenter({
               }).join("") :
               `<div class="empty-state">
                 ${state.backendStatus === "offline"
-                  ? `<strong style="display:block;color:var(--mc-ink,#0F172A);margin-bottom:6px;">Canlı IMAP bağlantısı henüz kurulmadı</strong>Gelen e-postalar <code>onurozbayMail</code> Cloud Function yayınlandığında burada anında listelenecektir.<br><br>Şu anda sol üstteki <strong>Yeni E-posta</strong>, <strong>Formlardan Gelenler</strong>, <strong>Kişiler</strong>, <strong>Şablonlar</strong>, <strong>Kurallar</strong>, <strong>Yönlendirme</strong>, <strong>Arşiv</strong> ve <strong>Akıllı Rapor</strong> modüllerini eksiksiz kullanabilirsiniz.`
+                  ? `<strong style="display:block;color:var(--mc-ink,#0F172A);margin-bottom:6px;">Ortak IMAP/SMTP köprüsüne bağlanılamadı</strong>Gelen e-postalar <code>onovaakademiMail</code> ortak servisine ulaşıldığında burada listelenecektir (her iki site tek kasa üzerinden paralel çalışır).<br><br>Şu anda sol üstteki <strong>Yeni E-posta</strong>, <strong>Formlardan Gelenler</strong>, <strong>Kişiler</strong>, <strong>Şablonlar</strong>, <strong>Kurallar</strong>, <strong>Yönlendirme</strong>, <strong>Arşiv</strong> ve <strong>Akıllı Rapor</strong> modüllerini kullanabilirsiniz.`
                   : "Bu görünümde ileti bulunamadı."}
               </div>`}
           </div>
@@ -2191,7 +2197,7 @@ export function createMailCenter({
           <li><strong>Uzak Görsel / Takip Pikseli Kalkanı:</strong> Varsayılan olarak açık (ileti bazında izin verilir).</li>
           <li><strong>SPF / DKIM / DMARC Kontrolü:</strong> Okuma ekranında otomatik doğrulama rozetleri.</li>
           <li><strong>Geri Alınabilir Gönderim (Undo Send):</strong> ${state.prefs.undoSendSeconds || 0} sn gecikme aktif.</li>
-          <li><strong>Canlı Cloud Function (<code>onurozbayMail</code>):</strong> ${state.backendStatus === "online" ? "Çevrimiçi ✓" : "Blaze + deploy bekleniyor"}</li>
+          <li><strong>Ortak Canlı Servis (<code>onovaakademiMail</code>):</strong> ${state.backendStatus === "online" ? "Çevrimiçi ✓ (her iki site paralel)" : "Bağlantı bekleniyor"}</li>
         </ul>
       </div>
     </div>`;
@@ -2250,7 +2256,7 @@ export function createMailCenter({
             </div>
             <div style="display:flex;gap:6px;">
               <button type="button" id="mcTestCredsBtn" class="btn btn-teal btn-sm">Bağlantıyı Test Et</button>
-              ${!acc.isDefault && acc.id !== "onova_info" ? `<button type="button" id="mcRemoveAccBtn" class="btn btn-danger btn-sm">Kaldır</button>` : ""}
+              ${!acc.isDefault && acc.id !== "info" && acc.id !== "onurozbay" ? `<button type="button" id="mcRemoveAccBtn" class="btn btn-danger btn-sm">Kaldır</button>` : ""}
             </div>
           </div>
           <form id="mcAccSetForm" class="form-grid">
@@ -2514,7 +2520,7 @@ export function createMailCenter({
       state.backendStatus = "checking";
       await loadAccounts({ withCounts: true });
       if (state.backendStatus === "online") await loadMessages({ includeFolders: true });
-      else toast("onurozbayMail Cloud Function henüz erişilebilir değil.", true);
+      else toast("Ortak e-posta servisi (onovaakademiMail) henüz erişilebilir değil.", true);
     });
     containerEl.querySelector("#mcRefreshBtn")?.addEventListener("click", async () => {
       const btn = containerEl.querySelector("#mcRefreshBtn");
@@ -3151,7 +3157,7 @@ export function createMailCenter({
 
     // Archive
     containerEl.querySelector("#mcRunArchiveBtn")?.addEventListener("click", async () => {
-      if (state.backendStatus !== "online") return toast("Toplu IMAP arşivleme için `onurozbayMail` Cloud Function gerekir.", true);
+      if (state.backendStatus !== "online") return toast("Toplu IMAP arşivleme için ortak e-posta servisi (onovaakademiMail) gerekir.", true);
       try { await call("archiveMessages", { accountId: state.activeAccountId, olderThanDays: 365 }); toast("Arşivleme tamamlandı."); } catch (err) { toast(err.message, true); }
     });
 
@@ -3208,7 +3214,7 @@ export function createMailCenter({
       const email = containerEl.querySelector("#mcNaEmail").value.trim().toLowerCase();
       const id = uidGen("acc");
       try {
-        await setDoc(doc(db, "mailAccountMeta", id), {
+        await setDoc(doc(db, "mailAccountSettings", id), {
           tenantId: TENANT_ID,
           email,
           displayName: containerEl.querySelector("#mcNaName").value.trim() || email,
@@ -3237,7 +3243,7 @@ export function createMailCenter({
       } catch (err) { toast(err.message, true); }
     });
     containerEl.querySelector("#mcRemoveAccBtn")?.addEventListener("click", async () => {
-      if (state.editingAccountId === "onurozbay_info" || state.editingAccountId === "onova_info") {
+      if (state.editingAccountId === "onurozbay" || state.editingAccountId === "info") {
         return toast("Ana kurumsal hesaplar silinemez.", true);
       }
       if (!confirm("Bu posta hesabı ve kasa kaydı kaldırılsın mı?")) return;
@@ -3245,7 +3251,7 @@ export function createMailCenter({
         if (state.backendStatus === "online") {
           await call("removeAccount", { accountId: state.editingAccountId });
         } else {
-          await deleteDoc(doc(db, "mailAccountMeta", state.editingAccountId)).catch(() => {});
+          await deleteDoc(doc(db, "mailAccountSettings", state.editingAccountId)).catch(() => {});
         }
         await loadExtras(["accounts"]);
         render();
@@ -3357,7 +3363,7 @@ export function createMailCenter({
           return toast(err.message, true);
         }
       } else {
-        await setDoc(doc(db, "mailAccountMeta", acc.id), patch, { merge: true });
+        await setDoc(doc(db, "mailAccountSettings", acc.id), patch, { merge: true });
       }
       await loadExtras(["accounts"]);
       render();
@@ -3415,7 +3421,7 @@ export function createMailCenter({
       if (btn) btn.textContent = `Formlar (${formsCount()})`;
     },
     preloadCounts() {
-      // Zero Cloud Function invocation on dashboard login: read cached summary from mailAccountMeta only.
+      // Zero Cloud Function invocation on dashboard login: read cached summary from mailAccountSettings only.
       loadExtras(["accounts"]).then(() => notifyUnread()).catch(() => {});
     },
     dispose() {

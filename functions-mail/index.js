@@ -879,7 +879,9 @@ async function runUnifiedMailboxScan() {
       const meta = metaSnap.data() || {};
       if (meta.enabled === false) continue;
 
-      const password = decryptSecret(vDoc.data().encryptedPassword, key);
+      const encVal = vDoc.data().encryptedPassword;
+      if (typeof encVal !== "string") continue; // Skip unified {v,iv,tag,data} vault docs managed by onovaakademiMailAutoReply.
+      const password = decryptSecret(encVal, key);
       const acc = { id: accountId, ...meta, password };
       const scanRef = db.collection("mailMeta").doc(`hourly_scan_${accountId}`);
       const prevSnap = await scanRef.get();
@@ -992,21 +994,6 @@ async function runUnifiedMailboxScan() {
   return { scanned, newCount, accounts: accountsOut };
 }
 
-// Single unified hourly mail scanner for ALL accounts stored in mailVault
-// (e.g. info@onurozbay.com.tr + info@onovaakademi.com.tr in ONE low-cost run/hour).
-export const onurozbayMailHourlyScan = onSchedule(
-  {
-    schedule: "0 * * * *",
-    timeZone: "Europe/Istanbul",
-    region: REGION,
-    memory: "256MiB",
-    minInstances: 0,
-    maxInstances: 1,
-    timeoutSeconds: 60,
-    retryConfig: { retryCount: 0 },
-    secrets: [MASTER_KEY],
-  },
-  async () => {
-    await runUnifiedMailboxScan();
-  }
-);
+// Duplicate scheduler removed: unified hourly scan + auto-reply for BOTH
+// info@onovaakademi.com.tr and info@onurozbay.com.tr now runs once per hour
+// inside onovaakademi-mail:onovaakademiMailAutoReply (single shared mailVault).
