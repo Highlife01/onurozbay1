@@ -419,7 +419,7 @@ export const onurozbayMail = onCall(
         const accountIds = data.accountId === "all"
           ? (await db.collection("mailVault").get()).docs.map((d) => d.id)
           : [String(data.accountId || "")];
-        const folder = String(data.folder || "INBOX");
+        const requestedFolder = String(data.folder || "INBOX");
         const page = Math.max(1, Number(data.page || 1));
         const pageSize = Math.min(60, Math.max(10, Number(data.pageSize || 30)));
         const messages = [];
@@ -429,20 +429,37 @@ export const onurozbayMail = onCall(
         for (const id of accountIds) {
           try {
             const acc = await loadAccountWithSecret(id);
+            if (data.accountId === "all" && acc.enabled === false) continue;
             await withImap(acc, async (c) => {
+              const targetFolder = await resolveFolderByRole(c, requestedFolder);
               if (data.includeFolders && !folders.length) {
                 const list = await c.list();
-                folders = list.map((f) => ({ path: f.path, name: f.name, role: normalizeRole(f) }));
+                const outFolders = [];
+                for (const f of list.slice(0, 16)) {
+                  let unseen = 0;
+                  let totalMsgs = 0;
+                  try {
+                    const st = await c.status(f.path, { messages: true, unseen: true });
+                    unseen = Number(st.unseen || 0);
+                    totalMsgs = Number(st.messages || 0);
+                  } catch {
+                    // Skip non-selectable folders
+                  }
+                  outFolders.push({ path: f.path, name: f.name, role: normalizeRole(f), unseen, total: totalMsgs });
+                }
+                folders = outFolders;
               }
-              const lock = await c.getMailboxLock(folder);
+              const lock = await c.getMailboxLock(targetFolder);
               try {
-                const total = c.mailbox.exists || 0;
-                if (!total) return;
-                const start = Math.max(1, total - 119);
-                for await (const msg of c.fetch(`${start}:${total}`, { envelope: true, flags: true, uid: true, bodyStructure: true })) {
+                const totalInBox = c.mailbox.exists || 0;
+                if (!totalInBox) return;
+                const hasQuery = Boolean(String(data.search || "").trim() || Object.values(data.advanced || {}).some(Boolean));
+                const windowSize = hasQuery ? 350 : 250;
+                const start = Math.max(1, totalInBox - windowSize + 1);
+                for await (const msg of c.fetch(`${start}:${totalInBox}`, { envelope: true, flags: true, uid: true, bodyStructure: true })) {
                   const row = {
                     accountId: id,
-                    folder,
+                    folder: targetFolder,
                     uid: msg.uid,
                     subject: msg.envelope?.subject || "",
                     from: msg.envelope?.from || [],
@@ -467,10 +484,17 @@ export const onurozbayMail = onCall(
           }
         }
         messages.sort((a, b) => Date.parse(b.date || 0) - Date.parse(a.date || 0));
-        const sliceStart = (page - 1) * pageSize;
+        const total = messages.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        const safePage = Math.min(page, totalPages);
+        const sliceStart = (safePage - 1) * pageSize;
         return {
           messages: messages.slice(sliceStart, sliceStart + pageSize),
-          total: messages.length,
+          total,
+          page: safePage,
+          pageSize,
+          totalPages,
+          hasMore: safePage < totalPages,
           unseen: messages.filter((m) => !m.seen).length,
           folders,
           errors,
@@ -620,6 +644,7 @@ export const onurozbayMail = onCall(
           status: "sent",
           provider: "onurozbayMail_smtp",
           messageId: info.messageId || "",
+          trackingId: data.trackingId || null,
           isRead: true,
           isArchived: false,
           createdAt: FieldValue.serverTimestamp(),
@@ -706,11 +731,12 @@ export const onurozbayMail = onCall(
       if (action === "markAllRead") {
         const acc = await loadAccountWithSecret(String(data.accountId || ""));
         return withImap(acc, async (c) => {
-          const lock = await c.getMailboxLock(String(data.folder || "INBOX"));
+          const folder = await resolveFolderByRole(c, String(data.folder || "INBOX"));
+          const lock = await c.getMailboxLock(folder);
           try {
             const total = c.mailbox.exists || 0;
             if (total > 0) await c.messageFlagsAdd(`1:${total}`, ["\\Seen"]);
-            return { ok: true };
+            return { ok: true, count: total };
           } finally {
             lock.release();
           }
@@ -719,16 +745,17 @@ export const onurozbayMail = onCall(
 
       if (action === "emptyFolder") {
         const acc = await loadAccountWithSecret(String(data.accountId || ""));
-        const folder = String(data.folder || "Trash");
-        if (!/trash|junk|spam|çöp|gereksiz/i.test(folder)) {
+        const requested = String(data.folder || "Trash");
+        if (!/trash|junk|spam|çöp|gereksiz|deleted/i.test(requested)) {
           throw new HttpsError("permission-denied", "Yalnızca Çöp Kutusu veya Spam klasörü toplu boşaltılabilir.");
         }
         return withImap(acc, async (c) => {
+          const folder = await resolveFolderByRole(c, requested);
           const lock = await c.getMailboxLock(folder);
           try {
             const total = c.mailbox.exists || 0;
             if (total > 0) await c.messageDelete(`1:${total}`);
-            return { ok: true };
+            return { ok: true, count: total };
           } finally {
             lock.release();
           }
@@ -742,7 +769,8 @@ export const onurozbayMail = onCall(
         if (!rules.length) return { ok: true, matched: 0 };
         let matched = 0;
         await withImap(acc, async (c) => {
-          const lock = await c.getMailboxLock(String(data.folder || "INBOX"));
+          const folder = await resolveFolderByRole(c, String(data.folder || "INBOX"));
+          const lock = await c.getMailboxLock(folder);
           try {
             const total = c.mailbox.exists || 0;
             if (!total) return;
@@ -761,7 +789,17 @@ export const onurozbayMail = onCall(
                 matched += 1;
                 if (r.action === "star") await c.messageFlagsAdd(msg.uid, ["\\Flagged"], { uid: true }).catch(() => {});
                 else if (r.action === "read") await c.messageFlagsAdd(msg.uid, ["\\Seen"], { uid: true }).catch(() => {});
-                else if (r.action === "move" && r.target) await c.messageMove(msg.uid, r.target, { uid: true }).catch(() => {});
+                else if (r.action === "label" && r.target) {
+                  const mid = `${acc.id}__${folder}__${msg.uid}`.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 140);
+                  await db.collection("mailMeta").doc(mid).set({
+                    tenantId: TENANT_ID,
+                    tags: FieldValue.arrayUnion(String(r.target).trim()),
+                    updatedAt: FieldValue.serverTimestamp(),
+                  }, { merge: true }).catch(() => {});
+                } else if (r.action === "move" && r.target) {
+                  const dest = await resolveFolderByRole(c, r.target, { createIfMissing: true });
+                  await c.messageMove(msg.uid, dest, { uid: true }).catch(() => {});
+                }
               }
             }
           } finally {
@@ -776,18 +814,34 @@ export const onurozbayMail = onCall(
         const olderThanDays = Math.max(30, Number(data.olderThanDays || 365));
         const cutoff = new Date(Date.now() - olderThanDays * 86400000);
         let moved = 0;
+        const archivedMeta = [];
         await withImap(acc, async (c) => {
+          const archivePath = await resolveFolderByRole(c, "archive", { createIfMissing: true });
           const lock = await c.getMailboxLock("INBOX");
           try {
             const uids = await c.search({ before: cutoff }, { uid: true });
-            if (Array.isArray(uids) && uids.length) {
-              await c.messageMove(uids.slice(0, 50), "Archive", { uid: true });
-              moved = Math.min(uids.length, 50);
+            const batch = Array.isArray(uids) ? uids.slice(0, 50) : [];
+            if (batch.length) {
+              for await (const msg of c.fetch(batch, { envelope: true, uid: true, size: true }, { uid: true })) {
+                archivedMeta.push({
+                  accountId: acc.id,
+                  accountEmail: acc.email || acc.id,
+                  from: String(msg.envelope?.from?.[0]?.address || ""),
+                  subject: String(msg.envelope?.subject || "(Konusuz)").slice(0, 180),
+                  size: Number(msg.size || 0),
+                  archivedAtIso: new Date().toISOString(),
+                });
+              }
+              await c.messageMove(batch, archivePath, { uid: true });
+              moved = batch.length;
             }
           } finally {
             lock.release();
           }
         });
+        for (const row of archivedMeta) {
+          await db.collection("mailArchive").add({ tenantId: TENANT_ID, ...row, createdAt: FieldValue.serverTimestamp() }).catch(() => {});
+        }
         return { ok: true, archivedCount: moved };
       }
 

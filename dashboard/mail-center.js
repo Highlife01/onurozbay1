@@ -304,19 +304,20 @@ function stripRemoteImages(html) {
   return sanitizeRichHtml(html, { blockRemote: true });
 }
 
-function renderShadowBody(hostEl, message, mode = "html", allowRemote = false, dark = false) {
+function renderShadowBody(hostEl, message, mode = "html", allowRemote = false, dark = false, fontScale = 100) {
   if (!hostEl) return { blockedCount: 0 };
   const shadow = hostEl.shadowRoot || hostEl.attachShadow({ mode: "open" });
+  const px = Math.round((13.5 * Math.min(150, Math.max(85, Number(fontScale || 100)))) / 100 * 10) / 10;
   let blockedCount = 0;
   let content = "";
   if (mode === "text" || !message.html) {
-    content = `<pre style="white-space:pre-wrap;font-family:inherit;margin:0;color:${dark ? "#E2E8F0" : "#1E293B"};font-size:13.5px;line-height:1.65;">${esc(message.text || "(İçerik metni bulunmuyor)")}</pre>`;
+    content = `<pre style="white-space:pre-wrap;font-family:inherit;margin:0;color:${dark ? "#E2E8F0" : "#1E293B"};font-size:${px}px;line-height:1.68;">${esc(message.text || "(İçerik metni bulunmuyor)")}</pre>`;
   } else {
     const sanitized = sanitizeRichHtml(message.html, { blockRemote: !allowRemote });
     content = sanitized.html;
     blockedCount = sanitized.blockedCount;
   }
-  shadow.innerHTML = `<style>:host{display:block;width:100%;overflow-x:auto;}*{box-sizing:border-box;max-width:100%;}img{max-width:100%;height:auto;}table{max-width:100%;border-collapse:collapse;}a{color:${dark ? "#60A5FA" : "#1D4ED8"};}blockquote{border-left:3px solid #94A3B8;margin:8px 0;padding:4px 12px;color:${dark ? "#CBD5E1" : "#475569"};}</style><div style="font-family:Inter,system-ui,sans-serif;font-size:13.5px;line-height:1.65;color:${dark ? "#E2E8F0" : "#1E293B"};">${content}</div>`;
+  shadow.innerHTML = `<style>:host{display:block;width:100%;overflow-x:auto;}*{box-sizing:border-box;max-width:100%;}img{max-width:100%;height:auto;}table{max-width:100%;border-collapse:collapse;}a{color:${dark ? "#60A5FA" : "#1D4ED8"};}blockquote{border-left:3px solid #94A3B8;margin:8px 0;padding:4px 12px;color:${dark ? "#CBD5E1" : "#475569"};}</style><div style="font-family:Inter,system-ui,sans-serif;font-size:${px}px;line-height:1.68;color:${dark ? "#E2E8F0" : "#1E293B"};">${content}</div>`;
   return { blockedCount };
 }
 
@@ -537,7 +538,12 @@ export function createMailCenter({
     advBefore: "",
     page: 1,
     total: 0,
+    totalPages: 1,
+    hasMore: false,
     unseen: 0,
+    fullscreenReader: false,
+    quickReplyText: "",
+    sortBy: "newest", // newest | oldest | unread | attachments
     messages: [],
     selectedKeys: new Set(),
     activeMessageKey: "",
@@ -574,6 +580,9 @@ export function createMailCenter({
       pinnedKeys: [],
       snoozedMap: {}, // key -> epoch ms
       customFolders: {}, // accountId -> string[]
+      layout: "3col", // 3col | split | focus
+      hideFolders: false,
+      fontScale: 100,
     },
     editingAccountId: DEFAULT_ACCOUNTS[0].id,
     showAddAccount: false,
@@ -826,9 +835,11 @@ export function createMailCenter({
       const res = await call("listMessages", params);
       state.messages = res.messages || [];
       state.total = Number(res.total || 0);
+      state.totalPages = Math.max(1, Number(res.totalPages || Math.ceil(state.total / 30) || 1));
+      state.hasMore = Boolean(res.hasMore);
       state.unseen = Number(res.unseen || 0);
       state.accountErrors = res.errors || [];
-      if (Array.isArray(res.folders)) state.folders = res.folders;
+      if (Array.isArray(res.folders) && res.folders.length) state.folders = res.folders;
       if (res.quota !== undefined) state.quota = res.quota;
       state.lastSyncIso = new Date().toISOString();
     } catch (err) {
@@ -927,8 +938,15 @@ export function createMailCenter({
     if (!/junk|spam/i.test(state.activeFolder)) {
       list = list.filter((m) => !isBlocked(m));
     }
-    // Float pinned messages to top
-    list.sort((a, b) => Number(pinnedSet.has(msgKeyOf(b))) - Number(pinnedSet.has(msgKeyOf(a))));
+    // Float pinned messages to top, then apply user sort choice
+    list.sort((a, b) => {
+      const pinDiff = Number(pinnedSet.has(msgKeyOf(b))) - Number(pinnedSet.has(msgKeyOf(a)));
+      if (pinDiff !== 0) return pinDiff;
+      if (state.sortBy === "oldest") return Date.parse(a.date || 0) - Date.parse(b.date || 0);
+      if (state.sortBy === "unread") return Number(a.seen) - Number(b.seen) || (Date.parse(b.date || 0) - Date.parse(a.date || 0));
+      if (state.sortBy === "attachments") return Number(b.hasAttachments) - Number(a.hasAttachments) || (Date.parse(b.date || 0) - Date.parse(a.date || 0));
+      return Date.parse(b.date || 0) - Date.parse(a.date || 0);
+    });
     return list;
   }
 
@@ -1341,13 +1359,43 @@ export function createMailCenter({
 
     div.querySelector("#mcCmpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const p = await buildPayload();
-      div.classList.remove("open");
-      if (div.__seed?.draftId) {
-        deleteDoc(doc(db, "mailDrafts", div.__seed.draftId)).catch(() => {});
+      const sendBtn = div.querySelector("#mcCmpSendBtn");
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Gönderiliyor..."; }
+      try {
+        const p = await buildPayload();
+        div.classList.remove("open");
+        if (div.__seed?.draftId) {
+          deleteDoc(doc(db, "mailDrafts", div.__seed.draftId)).catch(() => {});
+        }
+        queueSendWithUndo(p, p.accountEmail);
+      } catch (err) {
+        toast(err?.message || "İleti hazırlanamadı.", true);
+      } finally {
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Gönder"; }
       }
-      queueSendWithUndo(p, p.accountEmail);
     });
+
+    const swapComposeSignature = () => {
+      const fromId = div.querySelector("#mcCmpFrom")?.value;
+      const acc = state.accounts.find((a) => a.id === fromId);
+      const ed = div.querySelector("#mcCmpEditor");
+      if (!ed) return;
+      const oldWrap = ed.querySelector("[data-mc-sig-wrap]");
+      const mode = div.__seed?.mode || "new";
+      const rawSigHtml = acc?.signatureEnabled !== false
+        ? (mode === "reply" || mode === "replyAll"
+            ? (acc?.signatureReplyHtml || esc(acc?.signatureReplyText || acc?.signatureText || "").replace(/\n/g, "<br>"))
+            : (acc?.signatureHtml || esc(acc?.signatureText || "").replace(/\n/g, "<br>")))
+        : "";
+      const sigHtml = rawSigHtml ? sanitizeRichHtml(rawSigHtml, { blockRemote: false }).html : "";
+      if (oldWrap) {
+        if (sigHtml) oldWrap.innerHTML = sigHtml;
+        else oldWrap.remove();
+      } else if (sigHtml) {
+        ed.insertAdjacentHTML("beforeend", `<br><br><div data-mc-sig-wrap="1" style="border-top:1px solid #E2E8F0;padding-top:10px;">${sigHtml}</div>`);
+      }
+    };
+    div.querySelector("#mcCmpFrom")?.addEventListener("change", swapComposeSignature);
 
     div.querySelector("#mcCmpClose").onclick = () => div.classList.remove("open");
     div.onclick = (e) => { if (e.target === div) div.classList.remove("open"); };
@@ -1383,7 +1431,7 @@ export function createMailCenter({
           : (acc?.signatureHtml || esc(acc?.signatureText || "").replace(/\n/g, "<br>")))
       : "";
     const sigHtml = rawSigHtml ? sanitizeRichHtml(rawSigHtml, { blockRemote: false }).html : "";
-    div.querySelector("#mcCmpEditor").innerHTML = `${esc(seed.body).replace(/\n/g, "<br>")}${sigHtml ? `<br><br><div style="border-top:1px solid #E2E8F0;padding-top:10px;">${sigHtml}</div>` : ""}`;
+    div.querySelector("#mcCmpEditor").innerHTML = `${esc(seed.body).replace(/\n/g, "<br>")}${sigHtml ? `<br><br><div data-mc-sig-wrap="1" style="border-top:1px solid #E2E8F0;padding-top:10px;">${sigHtml}</div>` : ""}`;
     div.querySelector("#mcCmpTitle").textContent = seed.mode === "reply" ? "Yanıtla" : seed.mode === "replyAll" ? "Tümünü Yanıtla" : seed.mode === "forward" ? "İlet" : "Yeni E-posta (SafirMail Editör)";
     div.classList.add("open");
     setTimeout(() => div.querySelector(seed.to ? "#mcCmpEditor" : "#mcCmpTo").focus(), 40);
@@ -1427,6 +1475,47 @@ export function createMailCenter({
     setTimeout(() => ov.querySelector("#mcPalQ")?.focus(), 20);
   }
 
+  function showShortcutsModal() {
+    const existing = document.getElementById("mcShortcutsModal");
+    if (existing) { existing.remove(); return; }
+    const rows = [
+      ["j / k", "Sonraki / Önceki e-postayı aç"],
+      ["c", "Yeni e-posta yaz"],
+      ["r / a / f", "Yanıtla / Tümünü Yanıtla / İlet"],
+      ["e", "Seçili iletiyi arşivle"],
+      ["s / u", "Yıldızla / Okunmadı işaretle"],
+      ["# / Delete", "Seçili iletiyi sil"],
+      ["x", "Okuma alanını büyüt / daralt (Odak)"],
+      ["z", "Klasör sütununu gizle / göster"],
+      ["/", "Arama kutusuna odaklan"],
+      ["Ctrl+K", "Komut paleti"],
+      ["Esc", "Tam ekran / odak / modal kapat"],
+    ];
+    const ov = document.createElement("div");
+    ov.id = "mcShortcutsModal";
+    ov.className = "modal-bg open";
+    ov.innerHTML = `<div class="modal-box" style="max-width:460px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Klavye Kısayolları</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="mcScClose">Kapat</button>
+      </div>
+      <div style="display:grid;gap:6px;font-size:13px;">
+        ${rows.map(([k, v]) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 8px;border-bottom:1px solid #E2E8F0;"><span>${esc(v)}</span><kbd style="background:#F1F5F9;border:1px solid #94A3B8;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:700;">${esc(k)}</kbd></div>`).join("")}
+      </div>
+    </div>`;
+    ov.querySelector("#mcScClose").onclick = () => ov.remove();
+    ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov);
+  }
+
+  function stepMessage(dir) {
+    const list = getFilteredMessages();
+    if (!list.length) return;
+    const idx = list.findIndex((it) => msgKeyOf(it) === state.activeMessageKey);
+    const nextIdx = idx < 0 ? 0 : Math.min(list.length - 1, Math.max(0, idx + dir));
+    if (nextIdx !== idx || idx < 0) openMessage(list[nextIdx]);
+  }
+
   function bindGlobalShortcuts() {
     if (keydownBound) return;
     keydownBound = true;
@@ -1439,15 +1528,29 @@ export function createMailCenter({
         return;
       }
       if (e.key === "Escape") {
+        if (document.getElementById("mcShortcutsModal")) { document.getElementById("mcShortcutsModal").remove(); return; }
         if (paletteEl) { paletteEl.remove(); paletteEl = null; return; }
         if (composeModalEl?.classList.contains("open")) { composeModalEl.classList.remove("open"); return; }
+        if (state.fullscreenReader) { state.fullscreenReader = false; render(); return; }
+        if (state.prefs.layout === "focus") { state.prefs.layout = "3col"; savePrefs(); render(); return; }
       }
       const tag = (e.target?.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable) return;
-      if (e.key === "c") openCompose({});
-      else if (e.key === "r" && state.activeMessage) openCompose({ mode: "reply", message: state.activeMessage, accountId: state.activeMessage.accountId });
-      else if (e.key === "f" && state.activeMessage) openCompose({ mode: "forward", message: state.activeMessage, accountId: state.activeMessage.accountId });
-      else if (e.key === "/") { e.preventDefault(); containerEl?.querySelector("#mcSearchInput")?.focus(); }
+      const k = e.key;
+      if (k === "c") openCompose({});
+      else if (k === "r" && state.activeMessage) openCompose({ mode: "reply", message: state.activeMessage, accountId: state.activeMessage.accountId });
+      else if (k === "a" && state.activeMessage) openCompose({ mode: "replyAll", message: state.activeMessage, accountId: state.activeMessage.accountId });
+      else if (k === "f" && state.activeMessage) openCompose({ mode: "forward", message: state.activeMessage, accountId: state.activeMessage.accountId });
+      else if (k === "j") stepMessage(1);
+      else if (k === "k") stepMessage(-1);
+      else if (k === "x") { state.prefs.layout = state.prefs.layout === "focus" ? "3col" : "focus"; savePrefs(); render(); }
+      else if (k === "z") { state.prefs.hideFolders = !state.prefs.hideFolders; savePrefs(); render(); }
+      else if (k === "e" && state.activeMessage) containerEl.querySelector("#mcArchiveBtn")?.click();
+      else if (k === "s" && state.activeMessage) containerEl.querySelector("#mcStarBtn")?.click();
+      else if (k === "u" && state.activeMessage) containerEl.querySelector("#mcMarkUnreadBtn")?.click();
+      else if ((k === "#" || k === "Delete") && state.activeMessage) containerEl.querySelector("#mcDeleteBtn")?.click();
+      else if (k === "?") showShortcutsModal();
+      else if (k === "/") { e.preventDefault(); containerEl?.querySelector("#mcSearchInput")?.focus(); }
     });
   }
 
@@ -1495,15 +1598,35 @@ export function createMailCenter({
     ];
     const m = state.activeMessage;
     const mKey = m ? msgKeyOf(m) : "";
+    const mIdx = list.findIndex((it) => msgKeyOf(it) === mKey);
     const mMeta = m ? (state.meta[metaId(m.accountId, m.folder, m.uid)] || {}) : {};
     const mTags = new Set(Array.isArray(mMeta.tags) ? mMeta.tags : []);
     const customFolders = state.prefs.customFolders?.[state.activeAccountId] || [];
+    const layout = state.prefs.layout || "3col";
+    const hideFolders = Boolean(state.prefs.hideFolders) || layout === "focus";
+    const fontScale = Math.min(150, Math.max(85, Number(state.prefs.fontScale || 100)));
+    const gridCls = `mc-grid layout-${layout}${hideFolders ? " no-folders" : ""}`;
 
     return `
       ${renderAccountStrip()}
-      <div class="mc-grid" style="display:grid;grid-template-columns:230px 360px 1fr;gap:14px;align-items:start;">
+      ${(state.error || (state.accountErrors && state.accountErrors.length)) ? `<div class="card card-pad" style="margin-bottom:12px;border-color:#DC2626;background:#FEF2F2;color:#7F1D1D;font-size:12.5px;">
+        <strong>Posta sunucusu uyarısı:</strong> ${esc(state.error || state.accountErrors.map((e) => `${e.accountId}: ${e.error}`).join(" · "))}
+      </div>` : ""}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;background:var(--mc-surface,#fff);border:1.5px solid var(--mc-border,#94A3B8);border-radius:12px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="mcToggleFoldersBtn" class="btn btn-sm ${hideFolders ? "btn-outline" : "btn-navy"}" title="Klasörleri gizle/göster (Z)">☰ Klasörler</button>
+          <button type="button" class="btn btn-sm ${layout === "3col" ? "btn-primary" : "btn-outline"}" data-mc-layout="3col" title="3 Sütun görünüm">◫ 3 Sütun</button>
+          <button type="button" class="btn btn-sm ${layout === "split" ? "btn-primary" : "btn-outline"}" data-mc-layout="split" title="Üstte liste, altta geniş okuma">▤ Üst/Alt Geniş</button>
+          <button type="button" class="btn btn-sm ${layout === "focus" ? "btn-primary" : "btn-outline"}" data-mc-layout="focus" title="Okuma alanını büyüt (X)">⤢ Odak Okuma</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;">
+          <span style="color:var(--mc-muted,#334155);font-weight:600;">${state.total ? `${state.total} ileti` : "Hazır"}</span>
+          <button type="button" id="mcShortcutsBtn" class="btn btn-outline btn-sm" title="Klavye kısayolları (?)">? Kısayollar</button>
+        </div>
+      </div>
+      <div class="${gridCls}">
         <!-- Folder & Label Pane -->
-        <aside class="card card-pad" style="padding:12px;display:grid;gap:10px;">
+        <aside class="card card-pad mc-pane-folders" style="padding:12px;display:grid;gap:10px;">
           <button type="button" id="mcSideComposeBtn" class="btn btn-primary" style="width:100%;">+ Yeni E-posta</button>
           <div style="display:grid;gap:3px;">
             <button type="button" class="btn btn-sm ${state.activeAccountId === "all" && state.activeFolder === "INBOX" ? "btn-navy" : "btn-outline"}" style="justify-content:space-between;" data-mc-acc="all"><span>Tüm Hesaplar</span><span>${totalUnseenAll()}</span></button>
@@ -1530,14 +1653,20 @@ export function createMailCenter({
         </aside>
 
         <!-- Message List Pane -->
-        <section class="card" style="overflow:hidden;">
-          <div style="padding:10px;border-bottom:1px solid ${dark ? "#334155" : "#E2E8F0"};display:grid;gap:8px;">
+        <section class="card mc-pane-list" style="overflow:hidden;">
+          <div style="padding:10px;border-bottom:1px solid var(--mc-border,#CBD5E1);display:grid;gap:8px;">
             <div style="display:flex;gap:6px;">
-              <input id="mcSearchInput" class="input" placeholder="Ara... (/ odakla)" value="${esc(state.search)}" />
+              <input id="mcSearchInput" class="input" placeholder="Ara... (/ odakla, Enter ara)" value="${esc(state.search)}" />
+              <select id="mcSortSel" class="select" style="width:auto;min-height:36px;font-size:12px;" title="Sırala">
+                <option value="newest" ${state.sortBy === "newest" ? "selected" : ""}>En yeni</option>
+                <option value="oldest" ${state.sortBy === "oldest" ? "selected" : ""}>En eski</option>
+                <option value="unread" ${state.sortBy === "unread" ? "selected" : ""}>Okunmamış önce</option>
+                <option value="attachments" ${state.sortBy === "attachments" ? "selected" : ""}>Ekli önce</option>
+              </select>
               <button type="button" id="mcAdvToggleBtn" class="btn btn-outline btn-sm" title="Gelişmiş arama">Filtre</button>
             </div>
             ${state.searchOpen ? `
-              <div style="display:grid;gap:6px;padding:8px;background:#F8FAFC;border-radius:8px;font-size:12px;">
+              <div style="display:grid;gap:6px;padding:8px;background:var(--mc-surface-soft,#F8FAFC);border:1px solid var(--mc-border,#CBD5E1);border-radius:8px;font-size:12px;">
                 <input id="mcAdvFrom" class="input" placeholder="Gönderen" value="${esc(state.advFrom)}" />
                 <input id="mcAdvSubj" class="input" placeholder="Konu" value="${esc(state.advSubject)}" />
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -1576,8 +1705,8 @@ export function createMailCenter({
               <button type="button" class="btn btn-outline btn-sm" id="mcRunRulesBtn" title="Kuralları bu klasöre uygula">Kuralları Çalıştır</button>
             </div>
           </div>
-          <div style="max-height:66dvh;overflow-y:auto;">
-            ${state.msgLoading ? `<div class="empty-state">İletiler yükleniyor...</div>` :
+          <div class="mc-list-scroll">
+            ${state.msgLoading ? `<div style="padding:14px;display:grid;gap:10px;">${[1,2,3,4,5].map(() => `<div class="mc-skel"></div>`).join("")}</div>` :
               list.length ? list.map((it) => {
                 const k = msgKeyOf(it);
                 const pinned = pinnedSet.has(k);
@@ -1603,27 +1732,50 @@ export function createMailCenter({
               }).join("") :
               `<div class="empty-state">
                 ${state.backendStatus === "offline"
-                  ? `<strong style="display:block;color:#0F172A;margin-bottom:6px;">Canlı IMAP bağlantısı henüz kurulmadı</strong>Gelen e-postalar <code>onurozbayMail</code> Cloud Function yayınlandığında burada anında listelenecektir.<br><br>Şu anda sol üstteki <strong>Yeni E-posta</strong>, <strong>Formlardan Gelenler</strong>, <strong>Kişiler</strong>, <strong>Şablonlar</strong>, <strong>Kurallar</strong>, <strong>Yönlendirme</strong>, <strong>Arşiv</strong> ve <strong>SafirMail AI</strong> modüllerini eksiksiz kullanabilirsiniz.`
+                  ? `<strong style="display:block;color:var(--mc-ink,#0F172A);margin-bottom:6px;">Canlı IMAP bağlantısı henüz kurulmadı</strong>Gelen e-postalar <code>onurozbayMail</code> Cloud Function yayınlandığında burada anında listelenecektir.<br><br>Şu anda sol üstteki <strong>Yeni E-posta</strong>, <strong>Formlardan Gelenler</strong>, <strong>Kişiler</strong>, <strong>Şablonlar</strong>, <strong>Kurallar</strong>, <strong>Yönlendirme</strong>, <strong>Arşiv</strong> ve <strong>SafirMail AI</strong> modüllerini eksiksiz kullanabilirsiniz.`
                   : "Bu görünümde ileti bulunamadı."}
               </div>`}
           </div>
+          ${state.total > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--mc-border,#CBD5E1);background:var(--mc-surface-soft,#F8FAFC);font-size:12px;">
+            <button type="button" id="mcPagePrevBtn" class="btn btn-outline btn-sm" ${state.page <= 1 ? "disabled" : ""}>← Önceki</button>
+            <span style="font-weight:700;color:var(--mc-ink,#0F172A);">Sayfa ${state.page} / ${state.totalPages} (${state.total})</span>
+            <button type="button" id="mcPageNextBtn" class="btn btn-outline btn-sm" ${state.page >= state.totalPages ? "disabled" : ""}>Sonraki →</button>
+          </div>` : ""}
         </section>
 
         <!-- Reading Pane -->
-        <section class="card card-pad" style="min-height:460px;">
+        <section class="card card-pad mc-pane-reader${state.fullscreenReader ? " mc-reader-fullscreen" : ""}">
           ${!m ? `<div class="empty-state" style="padding:70px 20px;">
             <strong style="display:block;font-size:16px;color:var(--mc-ink,#0F172A);margin-bottom:6px;">Okuma Alanı</strong>
-            Bir ileti seçtiğinizde gövde, SPF/DKIM/DMARC güvenlik rozetleri, ek önizleme, takvim kartı, akıllı yanıtlar ve AI analizi burada görünür.
+            Bir ileti seçtiğinizde gövde, SPF/DKIM/DMARC güvenlik rozetleri, ek önizleme, takvim kartı, hızlı yanıt ve AI analizi burada görünür.
             <div style="margin-top:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm" id="mcEmptyComposeBtn">+ Yeni E-posta</button>
               <button type="button" class="btn btn-outline btn-sm" id="mcEmptyPaletteBtn">Komut Paleti (Ctrl+K)</button>
             </div>
           </div>` : `
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:1px solid #E2E8F0;padding-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin-bottom:12px;border-radius:10px;background:var(--mc-surface-soft,#F8FAFC);border:1px solid var(--mc-border,#CBD5E1);">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                ${(layout === "focus" || state.fullscreenReader) ? `<button type="button" id="mcBackToListBtn" class="btn btn-navy btn-sm">← Listeye Dön</button>` : ""}
+                <button type="button" id="mcPrevMsgBtn" class="btn btn-outline btn-sm" ${mIdx <= 0 ? "disabled" : ""} title="Önceki ileti (K)">←</button>
+                <button type="button" id="mcNextMsgBtn" class="btn btn-outline btn-sm" ${(mIdx < 0 || mIdx >= list.length - 1) ? "disabled" : ""} title="Sonraki ileti (J)">→</button>
+                <button type="button" id="mcZoomOutBtn" class="btn btn-outline btn-sm" title="Yazıyı küçült">A−</button>
+                <span style="font-size:11.5px;font-weight:700;min-width:38px;text-align:center;color:var(--mc-ink,#0F172A);">${fontScale}%</span>
+                <button type="button" id="mcZoomInBtn" class="btn btn-outline btn-sm" title="Yazıyı büyüt">A+</button>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                <button type="button" id="mcExpandReaderBtn" class="btn btn-sm ${layout === "focus" ? "btn-primary" : "btn-outline"}" title="Okuma alanını genişlet/daralt (X)">${layout === "focus" ? "⤡ Daralt" : "⤢ Büyüt"}</button>
+                <button type="button" id="mcFullscreenReaderBtn" class="btn btn-sm ${state.fullscreenReader ? "btn-navy" : "btn-outline"}" title="Tam ekran okuma (Esc çık)">${state.fullscreenReader ? "✕ Tam Ekrandan Çık" : "⛶ Tam Ekran"}</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--mc-border,#CBD5E1);padding-bottom:12px;">
               <div>
-                <h2 style="font-size:19px;margin:0 0 6px;">${esc(m.subject || "(Konusuz)")}</h2>
-                <div style="font-size:12.5px;color:#475569;"><strong>Kimden:</strong> ${esc(fmtAddrLine(m.from))} • <strong>Kime:</strong> ${esc(fmtRecipients(m.to))}</div>
-                <div style="font-size:12px;color:#334155;margin-top:3px;">${fmtMailDate(m.date, true)}</div>
+                <h2 style="font-size:20px;margin:0 0 6px;color:var(--mc-ink,#0F172A);">${esc(m.subject || "(Konusuz)")}</h2>
+                <div style="font-size:12.5px;color:var(--mc-muted,#334155);line-height:1.6;">
+                  <strong>Kimden:</strong> ${esc(fmtAddrLine(m.from))}
+                  <button type="button" id="mcCopySenderBtn" class="btn btn-outline btn-sm" style="min-height:22px;padding:0 6px;font-size:10.5px;margin-left:4px;">Kopyala</button><br>
+                  <strong>Kime:</strong> ${esc(fmtRecipients(m.to))}${Array.isArray(m.cc) && m.cc.length ? ` · <strong>Cc:</strong> ${esc(fmtRecipients(m.cc))}` : ""}
+                </div>
+                <div style="font-size:12px;color:var(--mc-muted,#334155);margin-top:3px;">${fmtMailDate(m.date, true)}</div>
                 <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;">
                   <span class="pill ${m.authResults?.spfPass ? "pill-won" : "pill-muted"}">SPF ${m.authResults?.spfPass ? "✓" : "?"}</span>
                   <span class="pill ${m.authResults?.dkimPass ? "pill-won" : "pill-muted"}">DKIM ${m.authResults?.dkimPass ? "✓" : "?"}</span>
@@ -1664,7 +1816,7 @@ export function createMailCenter({
                 <button type="button" class="btn btn-outline btn-sm" id="mcRawBtn">.eml</button>
               </div>
             </div>
-            ${state.activeAnalysis ? `<div style="margin:12px 0;padding:12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:12.5px;">
+            ${state.activeAnalysis ? `<div style="margin:12px 0;padding:12px;border-radius:10px;background:var(--mc-accent-soft,#EFF6FF);border:1px solid #93C5FD;color:var(--mc-ink,#0F172A);font-size:12.5px;">
               <strong>AI Analiz (${esc(state.activeAnalysis.category)} · Öncelik: ${esc(state.activeAnalysis.urgency)} · Ton: ${esc(state.activeAnalysis.sentiment)})</strong>
               <p style="margin:6px 0;">${esc(state.activeAnalysis.summary)}</p>
               <ul style="margin:4px 0 8px;padding-left:18px;">${state.activeAnalysis.actionItems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -1683,10 +1835,19 @@ export function createMailCenter({
               <strong>📅 Takvim Daveti: ${esc(m.calendarEvent.summary)}</strong>
               <div>${esc(m.calendarEvent.dtstart || "")} ${m.calendarEvent.location ? " · " + esc(m.calendarEvent.location) : ""}</div>
             </div>` : ""}
-            <div id="mcBodyHost" style="padding:14px;border:1px solid #E2E8F0;border-radius:10px;background:${dark ? "#1E293B" : "#fff"};min-height:200px;"></div>
-            ${Array.isArray(m.attachments) && m.attachments.length ? `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+            <div id="mcBodyHost" style="padding:18px;border:1.5px solid var(--mc-border,#CBD5E1);border-radius:12px;background:${dark ? "#1E293B" : "#fff"};min-height:${(layout === "focus" || layout === "split" || state.fullscreenReader) ? "52dvh" : "300px"};"></div>
+            ${Array.isArray(m.attachments) && m.attachments.length ? `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               ${m.attachments.map((att, idx) => `<button type="button" class="btn btn-outline btn-sm" data-mc-att="${idx}">📎 ${esc(att.filename)} (${fmtSize(att.size)})</button>`).join("")}
+              ${m.attachments.length > 1 ? `<button type="button" id="mcDownloadAllAttBtn" class="btn btn-teal btn-sm">↓ Tümünü İndir (${m.attachments.length})</button>` : ""}
             </div>` : ""}
+            <form id="mcQuickReplyForm" style="margin-top:14px;padding:12px;border:1.5px solid var(--mc-border,#CBD5E1);border-radius:12px;background:var(--mc-surface-soft,#F8FAFC);display:grid;gap:8px;">
+              <div style="font-size:12px;font-weight:700;color:var(--mc-ink,#0F172A);">Hızlı Yanıt → ${esc(fmtSender(m.from))}</div>
+              <textarea id="mcQuickReplyText" class="textarea" style="min-height:76px;" placeholder="Yanıtınızı buraya yazın (kısa yanıt imzanız otomatik eklenir)...">${esc(state.quickReplyText || "")}</textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="mcQuickReplyFullBtn" class="btn btn-outline btn-sm">Tam Editörde Aç</button>
+                <button type="submit" id="mcQuickReplySendBtn" class="btn btn-primary btn-sm">Hemen Gönder</button>
+              </div>
+            </form>
           `}
         </section>
       </div>
@@ -2144,16 +2305,34 @@ export function createMailCenter({
     const styleEl = document.createElement("style");
     styleEl.id = "mc-styles";
     styleEl.textContent = `
-      .mc-shell.mc-dark { --mc-ink:#F8FAFC; --mc-muted:#CBD5E1; background:#020617; color:#F1F5F9; padding:16px; border-radius:16px; }
+      .mc-shell { --mc-surface:#FFFFFF; --mc-surface-soft:#F8FAFC; --mc-border:#CBD5E1; --mc-ink:#0F172A; --mc-muted:#334155; --mc-accent-soft:#EFF6FF; }
+      .mc-shell.mc-dark { --mc-surface:#0F172A; --mc-surface-soft:#1E293B; --mc-border:#475569; --mc-ink:#F8FAFC; --mc-muted:#CBD5E1; --mc-accent-soft:#172554; background:#020617; color:#F1F5F9; padding:16px; border-radius:16px; }
       .mc-shell.mc-dark .card { background:#0F172A; border-color:#475569; color:#F1F5F9; }
-      .mc-shell.mc-dark .input, .mc-shell.mc-dark .select, .mc-shell.mc-dark .textarea { background:#020617; border-color:#334155; color:#F8FAFC; }
+      .mc-shell.mc-dark .input, .mc-shell.mc-dark .select, .mc-shell.mc-dark .textarea { background:#020617; border-color:#475569; color:#F8FAFC; }
       .mc-shell.mc-dark .inbox-item { background:#0F172A; border-color:#334155; color:#F1F5F9; }
       .mc-shell.mc-dark .inbox-item.active { background:#1E3A8A; border-left:4px solid #60A5FA; }
       .mc-shell.mc-dark .inbox-item.unread { background:#172554; }
-      .mc-shell.mc-dark .btn-outline { background:#1E293B; color:#F8FAFC; border-color:#334155; }
+      .mc-shell.mc-dark .btn-outline { background:#1E293B; color:#F8FAFC; border-color:#475569; }
       .mc-shell.mc-dark th { background:#1E293B; color:#F8FAFC; border-color:#475569; }
       .mc-shell.mc-dark td { color:#F1F5F9; border-color:#334155; }
-      @media (max-width: 1220px) { .mc-grid { grid-template-columns: 1fr !important; } }
+      .mc-grid { display:grid; gap:14px; align-items:start; }
+      .mc-grid.layout-3col { grid-template-columns:220px 350px 1fr; }
+      .mc-grid.layout-3col.no-folders { grid-template-columns:360px 1fr; }
+      .mc-grid.no-folders .mc-pane-folders { display:none !important; }
+      .mc-grid.layout-split { grid-template-columns:220px 1fr; grid-template-areas:"folders list" "reader reader"; }
+      .mc-grid.layout-split.no-folders { grid-template-columns:1fr; grid-template-areas:"list" "reader"; }
+      .mc-grid.layout-split .mc-pane-folders { grid-area:folders; }
+      .mc-grid.layout-split .mc-pane-list { grid-area:list; }
+      .mc-grid.layout-split .mc-pane-reader { grid-area:reader; }
+      .mc-grid.layout-focus { grid-template-columns:1fr; }
+      .mc-grid.layout-focus .mc-pane-folders, .mc-grid.layout-focus .mc-pane-list { display:none !important; }
+      .mc-list-scroll { max-height:66dvh; overflow-y:auto; }
+      .mc-grid.layout-split .mc-list-scroll { max-height:34dvh; }
+      .mc-pane-reader { min-height:480px; }
+      .mc-reader-fullscreen { position:fixed !important; inset:12px !important; z-index:90 !important; overflow-y:auto !important; margin:0 !important; border-radius:16px !important; box-shadow:0 24px 64px -16px rgba(2,6,23,.55) !important; background:var(--mc-surface,#fff) !important; }
+      .mc-skel { height:56px; border-radius:10px; background:linear-gradient(90deg,var(--mc-surface-soft) 25%,var(--mc-border) 50%,var(--mc-surface-soft) 75%); background-size:200% 100%; animation:mcPulse 1.3s ease-in-out infinite; opacity:.45; }
+      @keyframes mcPulse { 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+      @media (max-width: 1220px) { .mc-grid, .mc-grid.layout-3col, .mc-grid.layout-3col.no-folders, .mc-grid.layout-split { grid-template-columns: 1fr !important; grid-template-areas: none !important; } .mc-grid.layout-split .mc-pane-folders, .mc-grid.layout-split .mc-pane-list, .mc-grid.layout-split .mc-pane-reader { grid-area: auto !important; } }
     `;
     document.head.appendChild(styleEl);
   }
@@ -2220,13 +2399,107 @@ export function createMailCenter({
 
     bindEvents();
     if (state.wsTab === "mailbox" && state.activeMessage) {
-      renderShadowBody(containerEl.querySelector("#mcBodyHost"), state.activeMessage, state.viewMode, state.allowRemoteImages, dark);
+      renderShadowBody(containerEl.querySelector("#mcBodyHost"), state.activeMessage, state.viewMode, state.allowRemoteImages, dark, state.prefs.fontScale || 100);
     }
   }
 
   function bindEvents() {
     containerEl.querySelector("#mcPaletteBtn")?.addEventListener("click", openCommandPalette);
     containerEl.querySelector("#mcEmptyPaletteBtn")?.addEventListener("click", openCommandPalette);
+    containerEl.querySelector("#mcShortcutsBtn")?.addEventListener("click", showShortcutsModal);
+    containerEl.querySelector("#mcToggleFoldersBtn")?.addEventListener("click", () => {
+      if (state.prefs.layout === "focus") { state.prefs.layout = "3col"; state.prefs.hideFolders = false; }
+      else state.prefs.hideFolders = !state.prefs.hideFolders;
+      savePrefs();
+      render();
+    });
+    containerEl.querySelectorAll("[data-mc-layout]").forEach((b) => b.onclick = () => {
+      state.prefs.layout = b.dataset.mcLayout;
+      if (state.prefs.layout === "3col" || state.prefs.layout === "split") state.fullscreenReader = false;
+      savePrefs();
+      render();
+    });
+    containerEl.querySelector("#mcSortSel")?.addEventListener("change", (e) => { state.sortBy = e.target.value; render(); });
+    containerEl.querySelector("#mcPagePrevBtn")?.addEventListener("click", () => { if (state.page > 1) { state.page -= 1; loadMessages(); } });
+    containerEl.querySelector("#mcPageNextBtn")?.addEventListener("click", () => { if (state.page < state.totalPages) { state.page += 1; loadMessages(); } });
+    containerEl.querySelector("#mcBackToListBtn")?.addEventListener("click", () => {
+      state.fullscreenReader = false;
+      if (state.prefs.layout === "focus") { state.prefs.layout = "3col"; savePrefs(); }
+      render();
+    });
+    containerEl.querySelector("#mcPrevMsgBtn")?.addEventListener("click", () => stepMessage(-1));
+    containerEl.querySelector("#mcNextMsgBtn")?.addEventListener("click", () => stepMessage(1));
+    containerEl.querySelector("#mcZoomOutBtn")?.addEventListener("click", () => {
+      state.prefs.fontScale = Math.max(85, Number(state.prefs.fontScale || 100) - 10);
+      savePrefs();
+      renderShadowBody(containerEl.querySelector("#mcBodyHost"), state.activeMessage, state.viewMode, state.allowRemoteImages, state.prefs.theme === "dark", state.prefs.fontScale);
+      const lbl = containerEl.querySelector("#mcZoomOutBtn")?.nextElementSibling;
+      if (lbl) lbl.textContent = `${state.prefs.fontScale}%`;
+    });
+    containerEl.querySelector("#mcZoomInBtn")?.addEventListener("click", () => {
+      state.prefs.fontScale = Math.min(150, Number(state.prefs.fontScale || 100) + 10);
+      savePrefs();
+      renderShadowBody(containerEl.querySelector("#mcBodyHost"), state.activeMessage, state.viewMode, state.allowRemoteImages, state.prefs.theme === "dark", state.prefs.fontScale);
+      const lbl = containerEl.querySelector("#mcZoomOutBtn")?.nextElementSibling;
+      if (lbl) lbl.textContent = `${state.prefs.fontScale}%`;
+    });
+    containerEl.querySelector("#mcExpandReaderBtn")?.addEventListener("click", () => {
+      state.prefs.layout = state.prefs.layout === "focus" ? "3col" : "focus";
+      savePrefs();
+      render();
+    });
+    containerEl.querySelector("#mcFullscreenReaderBtn")?.addEventListener("click", () => {
+      state.fullscreenReader = !state.fullscreenReader;
+      render();
+    });
+    containerEl.querySelector("#mcCopySenderBtn")?.addEventListener("click", async () => {
+      const addr = fmtSenderEmail(state.activeMessage?.from);
+      if (!addr) return;
+      try { await navigator.clipboard.writeText(addr); toast(`Kopyalandı: ${addr}`); } catch { toast("Kopyalama başarısız.", true); }
+    });
+    containerEl.querySelector("#mcDownloadAllAttBtn")?.addEventListener("click", async () => {
+      const mNow = state.activeMessage;
+      if (!mNow?.attachments?.length) return;
+      toast(`${mNow.attachments.length} ek dosya indiriliyor...`);
+      for (let i = 0; i < mNow.attachments.length; i++) {
+        try {
+          const file = await call("downloadAttachment", { accountId: mNow.accountId, folder: mNow.folder, uid: mNow.uid, attachmentIndex: i });
+          downloadBase64(file.filename, file.contentType, file.contentBase64);
+        } catch (err) { toast(err.message, true); }
+      }
+    });
+    containerEl.querySelector("#mcQuickReplyText")?.addEventListener("input", (e) => { state.quickReplyText = e.target.value; });
+    containerEl.querySelector("#mcQuickReplyFullBtn")?.addEventListener("click", () => {
+      const mNow = state.activeMessage;
+      if (!mNow) return;
+      openCompose({ mode: "reply", message: mNow, accountId: mNow.accountId, bodyOverride: state.quickReplyText });
+    });
+    containerEl.querySelector("#mcQuickReplyForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const mNow = state.activeMessage;
+      const bodyTxt = (containerEl.querySelector("#mcQuickReplyText")?.value || "").trim();
+      if (!mNow || !bodyTxt) return toast("Lütfen yanıt metni yazın.", true);
+      const acc = state.accounts.find((a) => a.id === mNow.accountId) || state.accounts[0];
+      const seed = buildComposeSeed({ mode: "reply", message: mNow, accountEmail: acc?.email || "", bodyOverride: bodyTxt });
+      const sigTxt = acc?.signatureEnabled !== false ? (acc?.signatureReplyText || acc?.signatureText || "") : "";
+      const sigHtml = acc?.signatureEnabled !== false ? (acc?.signatureReplyHtml || esc(sigTxt).replace(/\n/g, "<br>")) : "";
+      state.quickReplyText = "";
+      queueSendWithUndo({
+        accountId: acc.id,
+        to: seed.to,
+        cc: "",
+        bcc: "",
+        subject: seed.subject,
+        priority: "normal",
+        requestReadReceipt: false,
+        text: `${seed.body}${sigTxt ? `\n\n${sigTxt}` : ""}`,
+        html: `${esc(seed.body).replace(/\n/g, "<br>")}${sigHtml ? `<br><br>${sanitizeRichHtml(sigHtml, { blockRemote: false }).html}` : ""}`,
+        inReplyTo: seed.inReplyTo,
+        references: seed.references,
+        attachments: [],
+        accountEmail: acc.email,
+      }, acc.email);
+    });
     containerEl.querySelector("#mcThemeBtn")?.addEventListener("click", () => {
       state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
       savePrefs();

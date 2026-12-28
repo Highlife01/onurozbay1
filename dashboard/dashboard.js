@@ -9,7 +9,7 @@ import {
 const SUPER_ADMIN_EMAILS = new Set(["cebrailkara@gmail.com", "dronurozbay@gmail.com"]);
 const ADMIN_EMAILS = new Set(["info@onurozbay.com.tr", "info@onovaakademi.com.tr"]);
 const TENANT_ID = "onurozbay";
-const MAIL_CENTER_URL = "./mail-center.js?v=13";
+const MAIL_CENTER_URL = "./mail-center.js?v=14";
 const DASH_CACHE_KEY = "oz_dash_cms_v1";
 const DASH_CACHE_TTL_MS = 5 * 60 * 1000;
 const BUNDLE_SEEDED_KEY = "oz_cms_bundle_seeded";
