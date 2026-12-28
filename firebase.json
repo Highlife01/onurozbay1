@@ -10,6 +10,7 @@
       "package.json",
       "seo.config.json",
       "SEO-*.md",
+      "email-signatures/**",
       "README.md",
       ".firebaserc",
       ".gitignore",

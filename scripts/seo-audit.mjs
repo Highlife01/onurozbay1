@@ -4,7 +4,7 @@ import path from "node:path";
 const ROOT = process.cwd();
 const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, "seo.config.json"), "utf8"));
 const ORIGIN = CONFIG.canonicalOrigin.replace(/\/+$/, "");
-const IGNORE_DIRS = new Set(["node_modules", ".git", ".firebase", ".preview", "functions-mail", "scripts"]);
+const IGNORE_DIRS = new Set(["node_modules", ".git", ".firebase", ".preview", "functions-mail", "scripts", "email-signatures"]);
 
 function walkHtml(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

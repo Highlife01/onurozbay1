@@ -358,7 +358,7 @@ export const onurozbayMail = onCall(
           updatedAt: FieldValue.serverTimestamp(),
         };
         const changedFields = [];
-        for (const k of ["displayName", "department", "defaultReplyTo", "color", "signatureText", "signatureHtml", "autoReplySubject", "autoReplyBody"]) {
+        for (const k of ["displayName", "department", "defaultReplyTo", "color", "signatureText", "signatureHtml", "signatureReplyText", "signatureReplyHtml", "autoReplySubject", "autoReplyBody"]) {
           if (data[k] !== undefined) {
             patch[k] = String(data[k] || "").slice(0, k.includes("Html") ? 20000 : 2000);
             changedFields.push(k);
