@@ -70,43 +70,43 @@
 
 ---
 
-# Ayrıntılı İçerik Özeti (GEO Referansı)
+# Ayrıntılı İçerik Özeti (GEO Referansı — Güncelleme: 2026-12-26)
 
 ## Hizmet Detayları
-### Bina Performans Analizi
+### bina-performans-analizi
 Kaynak: https://www.onurozbay.com.tr/hizmetler/bina-performans-analizi
 
-Hizmetler / Bina Performans Analizi Deprem öncesinde binanın gerçek güvenlik durumu. Depremde bir binanın güvenli olup olmadığını dış görünüşü belirlemez. Gerçek durum ancak bina performans analizi ile ortaya çıkar. Bu çalışma, mevcut yapının olası bir deprem altında nasıl davranacağını bilimsel ve mühendislik esaslarına göre değerlendirir. ONOVA; taşıyıcı sistemi, beton dayanımını, donatı durumunu, zemin özelliklerini ve deprem performansını Türkiye Bina Deprem Yönetmeliği (TBDY 2018) esaslarına göre değerlendirir. Gerekli görülmesi halinde güçlendirme önerileri hazırlanır. Analiz kapsamında Mevcut taşıyıcı sistem incelenir. Beton dayanımı belirlenir. Donatı tespiti yapılır. Zemin verileri değerlendirilir. Yapının bilgisayar modeli oluşturulur. Deprem etkileri altında performans hesaplanır. Güçlendirme ihtiyacı belirlenir. Kimler yaptırmalıdır? 1999 öncesi binalar, apartman ve site yönetimleri, fabrikalar, hastaneler, okullar, oteller, AVM ve iş merkezleri, satın alma planlayanlar, güçlendirme düşünen yapılar ve kullanım amacı değişen binalar için önerilir. Doğru karar, tahminle değil analizle verilir. Analiz talebi oluşturun
+Hizmetler / Bina Performans Analizi Deprem öncesinde binanın gerçek güvenlik durumu. Kısaca Bina performans analizi, mevcut bir yapının olası deprem yükleri altındaki davranışını TBDY 2018 esaslarına göre sayısal olarak belirleyip güçlendirme ihtiyacını ortaya koyan mühendislik çalışmasıdır. Mevcut yapıların deprem altındaki davranışı saha verileri ve bilgisayar modeliyle değerlendirilir. Depremde bir binanın güvenli olup olmadığını dış görünüşü belirlemez. Gerçek durum ancak bina performans analizi ile ortaya çıkar. Bu çalışma, mevcut yapının olası bir deprem altında nasıl davranacağını bilimsel ve mühendislik esaslarına göre değerlendirir. ONOVA; taşıyıcı sistemi, beton dayanımını, donatı durumunu, zemin özelliklerini ve deprem performansını Türkiye Bina Deprem Yönetmeliği (TBDY 2018) esaslarına göre değerlendirir. Gerekli görülmesi halinde güçlendirme önerileri hazırlanır. Analiz kapsamında Mevcut taşıyıcı sistem incelenir. Beton dayanımı belirlenir. Donatı tespiti yapılır. Zemin verileri değerlendirilir. Yapının bilgisayar modeli oluşturulur. Deprem etkileri altında performans hesaplanır. Güçlendirme ihtiyacı belirlenir. Kimler yaptırmalıdır? 1999 öncesi binalar, apartman ve site yönetimleri, fabrikalar, hastaneler, okullar, oteller, AVM ve iş merkezleri, satın alma planlayanlar, güçlendirme düşünen yapılar ve kullanım amacı değişen binalar için önerilir. Doğru karar, tahminle değil analizle verilir. Süreç nasıl ilerler? 01 Proje & Saha İncelemesi Mevcut mimari/statik projeler incelenir, taşıyıcı sistem yerinde doğrulanır. 02 Malzeme & Donatı Tespiti Beton dayanımı, donatı detayları ve zemin verileri toplanır. 03 Sayısal Modelleme Yapının üç boyutlu bilgisayar modeli kurulup TBDY 2018 hesabı yapılır. 04 Rapor & Yol Haritası Performans düzeyi ve gerekiyorsa güçlendirme önerileri raporlanır. Analiz talebi oluşturun WhatsApp ile görüşün ↗
 
-### İş Kazası Kök Neden Analizi
+### is-kazasi-kok-neden-analizi
 Kaynak: https://www.onurozbay.com.tr/hizmetler/is-kazasi-kok-neden-analizi
 
-Hizmetler / Kök Neden Analizi İş kazalarını tekrar etmeden önlemek. Bir iş kazasının ardından en sık yapılan hata, yalnızca görünen nedeni araştırmaktır. Oysa çoğu kazanın arkasında eğitim eksikliği, yetersiz denetim, bakım sorunları, riskli çalışma yöntemleri veya yönetimsel eksiklikler bulunur. İş kazası kök neden analizi; kazaya yol açan teknik, organizasyonel ve yönetimsel faktörleri inceleyen sistematik bir süreçtir. Çalışan davranışı çoğu zaman zincirin son halkasıdır. Ne zaman yapılmalıdır? İş kazaları ve ramak kala olaylar Meslek hastalığı şüpheleri Tekrarlayan benzer kazalar Yangın, patlama, kimyasal ve elektrik olayları Yüksekten düşme, ölüm veya ağır yaralanma Eğitim programı Eğitim; iş kazası inceleme süreci, 5 Neden ve balık kılçığı gibi yöntemler, delil toplama, tanık görüşmesi, düzeltici faaliyetler ve vaka analizlerini kapsar. İş güvenliği uzmanları, yöneticiler, bakım ekipleri ve İSG profesyonelleri için hazırlanmıştır. Eğitim veya danışmanlık talebi
+Hizmetler / Kök Neden Analizi İş kazalarını tekrar etmeden önlemek. Kısaca İş kazası kök neden analizi, olayın yalnızca görünen tetikleyicisiyle yetinmeyip teknik, organizasyonel ve yönetimsel eksiklikleri ortaya çıkararak benzer kazaların tekrarını önler. Olayı anlama, temel nedenleri belirleme, düzeltici önlem ve takip aşamalarıyla sistematik inceleme. Bir iş kazasının ardından en sık yapılan hata, yalnızca görünen nedeni araştırmaktır. Oysa çoğu kazanın arkasında eğitim eksikliği, yetersiz denetim, bakım sorunları, riskli çalışma yöntemleri veya yönetimsel eksiklikler bulunur. İş kazası kök neden analizi; kazaya yol açan teknik, organizasyonel ve yönetimsel faktörleri inceleyen sistematik bir süreçtir. Çalışan davranışı çoğu zaman zincirin son halkasıdır. Ne zaman yapılmalıdır? İş kazaları ve ramak kala olaylar Meslek hastalığı şüpheleri Tekrarlayan benzer kazalar Yangın, patlama, kimyasal ve elektrik olayları Yüksekten düşme, ölüm veya ağır yaralanma Eğitim programı Eğitim; iş kazası inceleme süreci, 5 Neden ve balık kılçığı gibi yöntemler, delil toplama, tanık görüşmesi, düzeltici faaliyetler ve vaka analizlerini kapsar. İş güvenliği uzmanları, yöneticiler, bakım ekipleri ve İSG profesyonelleri için hazırlanmıştır. Süreç nasıl ilerler? 01 Olayı Anlama Saha bulguları, deliller ve tanık beyanları objektif şekilde toplanır. 02 Neden Analizi 5 Neden ve balık kılçığı yöntemleriyle ara ve temel nedenler ayrıştırılır. 03 Kök Neden Tespiti Eğitim, bakım, yöntem ve yönetim halkalarındaki kırılma belirlenir. 04 Aksiyon & Takip Kalıcı düzeltici/önleyici faaliyetler tanımlanır ve izleme planı kurulur. Eğitim veya danışmanlık talebi WhatsApp ile görüşün ↗
 
-### Afet Yönetim Sistemi
+### afet-yonetim-sistemi
 Kaynak: https://www.onurozbay.com.tr/hizmetler/afet-yonetim-sistemi
 
-Hizmetler / Afet Yönetim Sistemi Afetlere hazır kurumlar, dayanıklı kurumlar. Deprem, yangın, sel, endüstriyel kazalar ve siber saldırılar yalnızca can güvenliğini değil, işletmelerin faaliyetlerini de etkiler. Afetlere hazırlıklı olmak stratejik bir gerekliliktir. Afet Yönetim Sistemi; afet öncesi hazırlık, müdahale, iyileştirme ve yeniden normale dönüş süreçlerini planlayan kurumsal bir yönetim modelidir. Hizmet kapsamı Kurumsal afet risk analizi Afet ve acil durum planları Olay yönetim ekibi ve görev tanımları Tahliye planları ve toplanma alanı organizasyonu Eğitim, masa başı ve saha tatbikatları İş sürekliliği planlaması Fabrikalar, hastaneler, okullar, oteller, AVM’ler, bankalar, lojistik merkezleri ve kamu kurumları için uygulanır. Amaç yalnızca plan hazırlamak değil; eğitim ve tatbikatla yaşayan bir sistem kurmaktır. Sistem kurulumu için görüşün
+Hizmetler / Afet Yönetim Sistemi Afetlere hazır kurumlar, dayanıklı kurumlar. Kısaca Afet yönetim sistemi; deprem, yangın, sel ve endüstriyel krizlere karşı hazırlık, müdahale, iyileştirme ve normale dönüş adımlarını eğitim ve tatbikatla desteklenen tek bir modele bağlar. Hazırlık, müdahale, eğitim, tatbikat ve sürekli iyileştirme döngüsüyle yaşayan kurumsal sistem. Deprem, yangın, sel, endüstriyel kazalar ve siber saldırılar yalnızca can güvenliğini değil, işletmelerin faaliyetlerini de etkiler. Afetlere hazırlıklı olmak stratejik bir gerekliliktir. Afet Yönetim Sistemi; afet öncesi hazırlık, müdahale, iyileştirme ve yeniden normale dönüş süreçlerini planlayan kurumsal bir yönetim modelidir. Hizmet kapsamı Kurumsal afet risk analizi Afet ve acil durum planları Olay yönetim ekibi ve görev tanımları Tahliye planları ve toplanma alanı organizasyonu Eğitim, masa başı ve saha tatbikatları İş sürekliliği planlaması Fabrikalar, hastaneler, okullar, oteller, AVM’ler, bankalar, lojistik merkezleri ve kamu kurumları için uygulanır. Amaç yalnızca plan hazırlamak değil; eğitim ve tatbikatla yaşayan bir sistem kurmaktır. Süreç nasıl ilerler? 01 Risk Haritalama Kuruma özgü doğal, teknik ve operasyonel afet riskleri belirlenir. 02 Plan & Organizasyon Acil durum ekipleri, komuta zinciri ve tahliye planları oluşturulur. 03 Eğitim & Tatbikat Masa başı senaryolar ve saha tahliye tatbikatlarıyla ekipler hazırlanır. 04 İyileştirme Tatbikat bulguları doğrultusunda planlar düzenli güncellenir. Sistem kurulumu için görüşün WhatsApp ile görüşün ↗
 
-### 3. Göz Denetimleri
+### 3-goz-denetimleri
 Kaynak: https://www.onurozbay.com.tr/hizmetler/3-goz-denetimleri
 
-Hizmetler / 3. Göz Denetimleri Tarafsız denetim, güçlü güvenlik kültürü. İşletmelerde zamanla oluşan alışkanlıklar, bazı risklerin fark edilmesini zorlaştırabilir. 3. Göz Denetimleri, işletmeyi bağımsız bir bakış açısıyla değerlendirerek görünmeyen riskleri ortaya çıkarır. Denetimde yalnızca mevzuata uygunluk değil; saha uygulamaları, riskli davranışlar, yönetim sistemi, güvenlik kültürü, operasyonel riskler ve acil durum hazırlıkları birlikte incelenir. Denetim kapsamı İş sağlığı ve güvenliği uygulamaları Makine, bakım, elektrik ve yüksekte çalışma Kişisel koruyucu donanım kullanımı Acil durum ve yangın güvenliği Güvenlik kültürü ve yönetim sistemi Denetim sonunda uygunsuzluklar, risk önceliklendirmesi, fotoğraflı saha raporu, iyileştirme önerileri ve yönetim özeti sunulur. Denetim talebi oluşturun
+Hizmetler / 3. Göz Denetimleri Tarafsız denetim, güçlü güvenlik kültürü. Kısaca 3. göz denetimleri, işletmenin iç kör noktalarını bağımsız uzman bakış açısıyla inceleyerek uygunsuzlukları risk önceliğine göre fotoğraflı rapor ve yönetim özetiyle sunar. Bağımsız uzman gözüyle alışkanlık nedeniyle gözden kaçan saha ve sistem risklerinin tespiti. İşletmelerde zamanla oluşan alışkanlıklar, bazı risklerin fark edilmesini zorlaştırabilir. 3. Göz Denetimleri, işletmeyi bağımsız bir bakış açısıyla değerlendirerek görünmeyen riskleri ortaya çıkarır. Denetimde yalnızca mevzuata uygunluk değil; saha uygulamaları, riskli davranışlar, yönetim sistemi, güvenlik kültürü, operasyonel riskler ve acil durum hazırlıkları birlikte incelenir. Denetim kapsamı İş sağlığı ve güvenliği uygulamaları Makine, bakım, elektrik ve yüksekte çalışma Kişisel koruyucu donanım kullanımı Acil durum ve yangın güvenliği Güvenlik kültürü ve yönetim sistemi Denetim sonunda uygunsuzluklar, risk önceliklendirmesi, fotoğraflı saha raporu, iyileştirme önerileri ve yönetim özeti sunulur. Süreç nasıl ilerler? 01 Ön İnceleme Mevcut İSG kayıtları, dokümantasyon ve kritik prosesler gözden geçirilir. 02 Saha Denetimi Makine, elektrik, bakım, yüksekte çalışma ve acil durum uygulamaları incelenir. 03 Risk Önceliklendirme Bulgular önem derecesi ve yasal yükümlülük açısından sınıflandırılır. 04 Yönetim Raporu Fotoğraflı saha raporu ve uygulanabilir iyileştirme önerileri teslim edilir. Denetim talebi oluşturun WhatsApp ile görüşün ↗
 
-### Kurumsal Dayanıklılık
+### kurumsal-dayaniklilik
 Kaynak: https://www.onurozbay.com.tr/hizmetler/kurumsal-dayaniklilik
 
-Hizmetler / Kurumsal Dayanıklılık Belirsizliklere karşı hazırlıklı kurumlar. Kurumlar yalnızca iş kazaları veya doğal afetlerle değil; ekonomik dalgalanmalar, tedarik zinciri sorunları, siber saldırılar, yangınlar, salgınlar ve operasyonel krizlerle de karşılaşır. Kurumsal dayanıklılık; riskleri önceden belirlemek, krizlere hazırlanmak, kriz anında doğru karar almak ve operasyonları sürdürülebilir biçimde devam ettirmektir. Yalnızca afet planı hazırlamak değil; insan, süreç, teknoloji ve yönetim sistemlerini birlikte güçlendirmektir. Çalışma başlıkları Kurumsal risk analizi ve iş sürekliliği planlaması Afet, kriz ve acil durum yönetimi İş kazası kök neden analizi ve 3. göz denetimleri Bina performans analizi ve güvenlik kültürü Yönetici eğitimleri, masa başı ve saha tatbikatları İlk 72 saat operasyon planlaması Kurumsal dayanıklılık, kriz anında ne yapılacağını bilmekten önce krize hazırlıklı olmaktır. Kurumsal değerlendirme talep edin
+Hizmetler / Kurumsal Dayanıklılık Belirsizliklere karşı hazırlıklı kurumlar. Kısaca Kurumsal dayanıklılık; afetler, tedarik zinciri kesintileri, yangın veya operasyonel krizler karşısında kurumun faaliyetlerini en az kesintiyle sürdürebilme kapasitesini bütüncül biçimde geliştirir. İnsan, süreç, teknoloji ve yönetim boyutlarını birlikte güçlendiren kurumsal dayanıklılık yaklaşımı. Kurumlar yalnızca iş kazaları veya doğal afetlerle değil; ekonomik dalgalanmalar, tedarik zinciri sorunları, siber saldırılar, yangınlar, salgınlar ve operasyonel krizlerle de karşılaşır. Kurumsal dayanıklılık; riskleri önceden belirlemek, krizlere hazırlanmak, kriz anında doğru karar almak ve operasyonları sürdürülebilir biçimde devam ettirmektir. Yalnızca afet planı hazırlamak değil; insan, süreç, teknoloji ve yönetim sistemlerini birlikte güçlendirmektir. Çalışma başlıkları Kurumsal risk analizi ve iş sürekliliği planlaması Afet, kriz ve acil durum yönetimi İş kazası kök neden analizi ve 3. göz denetimleri Bina performans analizi ve güvenlik kültürü Yönetici eğitimleri, masa başı ve saha tatbikatları İlk 72 saat operasyon planlaması Kurumsal dayanıklılık, kriz anında ne yapılacağını bilmekten önce krize hazırlıklı olmaktır. Süreç nasıl ilerler? 01 Kritik Süreç Analizi Kurumun kesintiye en hassas iş süreçleri ve bağımlılıkları belirlenir. 02 İlk 72 Saat Planı Kriz anı karar mekanizması, iletişim ve acil müdahale akışı kurulur. 03 Sistem Entegrasyonu İş sürekliliği (ISO 22301), İSG ve afet planları tek çatıya bağlanır. 04 Liderlik & Tatbikat Yönetim ekipleri gerçekçi kriz senaryolarıyla uygulamalı test edilir. Kurumsal değerlendirme talep edin WhatsApp ile görüşün ↗
 
-### Risk Analizi ve Kriz Yönetimi
+### risk-analizi-ve-kriz-yonetimi
 Kaynak: https://www.onurozbay.com.tr/hizmetler/risk-analizi-ve-kriz-yonetimi
 
-Hizmetler / Risk ve Kriz Riskleri önceden görün, krizleri etkin yönetin. Riskler doğru yönetilmediğinde iş kazalarına, operasyonel aksamalara, finansal kayıplara ve itibar zedelenmesine neden olabilir. Başarılı kurumlar kriz ortaya çıkmadan önce risklerini analiz eder. Risk analizi; tehlikelerin belirlenmesi, olasılık ve etkilerinin değerlendirilmesi ve kontrol önlemlerinin planlanmasıdır. Kriz yönetimi ise olağanüstü durumlarda koordineli, hızlı ve etkili karar alınmasını sağlar. Hizmet kapsamı Kurumsal, stratejik ve operasyonel risk değerlendirmeleri Afet ve acil durum risk analizleri Kriz senaryoları, kriz yönetim planı ve ekip organizasyonu İş sürekliliği planları ve olay yönetim sistemi Yönetici eğitimleri, masa başı simülasyonlar ve tatbikatlar Üretim tesisleri, enerji ve petrokimya, inşaat, lojistik, finans, hastaneler, AVM’ler, oteller ve kamu kurumları için kritik öneme sahiptir. Risk çalışması talep edin
+Hizmetler / Risk ve Kriz Riskleri önceden görün, krizleri etkin yönetin. Kısaca Risk analizi ve kriz yönetimi hizmeti; tehlikeleri gerçekleşmeden önce olasılık ve etki bakımından sıralar, olağanüstü durumlarda ise koordineli, hızlı ve net karar alınmasını sağlar. Kriz öncesi risk değerlendirmesi ile kriz anı koordineli karar mekanizmasının entegrasyonu. Riskler doğru yönetilmediğinde iş kazalarına, operasyonel aksamalara, finansal kayıplara ve itibar zedelenmesine neden olabilir. Başarılı kurumlar kriz ortaya çıkmadan önce risklerini analiz eder. Risk analizi; tehlikelerin belirlenmesi, olasılık ve etkilerinin değerlendirilmesi ve kontrol önlemlerinin planlanmasıdır. Kriz yönetimi ise olağanüstü durumlarda koordineli, hızlı ve etkili karar alınmasını sağlar. Hizmet kapsamı Kurumsal, stratejik ve operasyonel risk değerlendirmeleri Afet ve acil durum risk analizleri Kriz senaryoları, kriz yönetim planı ve ekip organizasyonu İş sürekliliği planları ve olay yönetim sistemi Yönetici eğitimleri, masa başı simülasyonlar ve tatbikatlar Üretim tesisleri, enerji ve petrokimya, inşaat, lojistik, finans, hastaneler, AVM’ler, oteller ve kamu kurumları için kritik öneme sahiptir. Süreç nasıl ilerler? 01 Tehlike Tespiti İç ve dış kaynaklı stratejik, operasyonel ve afet riskleri listelenir. 02 Etki & Olasılık Riskler önceliklendirilerek kontrol stratejileri ve sorumlular atanır. 03 Kriz Planı Senaryo bazlı müdahale akışı, kriz ekibi ve iletişim kuralları yazılır. 04 Simülasyon Masa başı tatbikatlarla ekiplerin karar alma refleksleri sınanır. Risk çalışması talep edin WhatsApp ile görüşün ↗
 
-### Patlamadan Korunma Dokümanı
+### patlamadan-korunma-dokumani
 Kaynak: https://www.onurozbay.com.tr/hizmetler/patlamadan-korunma-dokumani
 
-Hizmetler / PKD Patlayıcı ortam risklerini işyerine göre planlayın. Yanıcı gaz, buhar, sis veya tozların bulunduğu proseslerde patlayıcı ortam riski; çalışan güvenliğini ve işletme faaliyetlerini etkileyebilir. ONOVA, prosesleri ve çalışma koşullarını değerlendirerek Patlamadan Korunma Dokümanı’nın hazırlanmasına destek olur. PKD; işyerinde patlayıcı ortam oluşma ihtimalinin, bu ortamın doğurabileceği risklerin ve alınması gereken teknik ve organizasyonel önlemlerin değerlendirildiği işyeri özelinde bir dokümandır. Dayanak: Çalışanların Patlayıcı Ortamların Tehlikelerinden Korunması Hakkında Yönetmelik, Sayı 28633. Çalışma süreci Ön değerlendirme: faaliyetler ve mevcut dokümanlar Saha ve proses incelemesi Risk değerlendirmesi İşyerine özgü dokümantasyon ve iyileştirme başlıkları Kimya, boya, gıda, tarım ürünleri işleme, ahşap ve enerji gibi sektörlerde konu özellikle önem taşıyabilir. İhtiyaç, sektör adına bakılarak değil; maddeler, prosesler ve çalışma koşulları incelenerek belirlenir. PKD için teklif alın
+Hizmetler / PKD Patlayıcı ortam risklerini işyerine göre planlayın. Kısaca Patlamadan Korunma Dokümanı (PKD), yanıcı gaz, buhar, sis veya tozların bulunduğu işyerlerinde patlayıcı ortam risklerini ve teknik/organizasyonel önlemleri 28633 sayılı Yönetmelik kapsamında işyerine özgü olarak planlar. Yanıcı gaz, buhar, sis veya tozların bulunduğu proseslerde patlayıcı ortam riski; çalışan güvenliğini ve işletme faaliyetlerini etkileyebilir. ONOVA, prosesleri ve çalışma koşullarını değerlendirerek Patlamadan Korunma Dokümanı’nın hazırlanmasına destek olur. PKD; işyerinde patlayıcı ortam oluşma ihtimalinin, bu ortamın doğurabileceği risklerin ve alınması gereken teknik ve organizasyonel önlemlerin değerlendirildiği işyeri özelinde bir dokümandır. Dayanak: Çalışanların Patlayıcı Ortamların Tehlikelerinden Korunması Hakkında Yönetmelik, Sayı 28633. Çalışma süreci Ön değerlendirme: faaliyetler ve mevcut dokümanlar Saha ve proses incelemesi Risk değerlendirmesi İşyerine özgü dokümantasyon ve iyileştirme başlıkları Kimya, boya, gıda, tarım ürünleri işleme, ahşap ve enerji gibi sektörlerde konu özellikle önem taşıyabilir. İhtiyaç, sektör adına bakılarak değil; maddeler, prosesler ve çalışma koşulları incelenerek belirlenir. Süreç nasıl ilerler? 01 Ön Değerlendirme Kullanılan maddeler, faaliyetler ve mevcut teknik belgeler incelenir. 02 Saha & Proses İnceleme Boşalma kaynakları, havalandırma ve çalışma koşulları yerinde değerlendirilir. 03 Risk Değerlendirmesi Patlayıcı ortam oluşma ihtimali ve tehlikeli bölge riskleri analiz edilir. 04 PKD Dokümantasyonu İşyerine özgü önlemler ve iyileştirme başlıkları rapor haline getirilir. PKD için teklif alın WhatsApp ile görüşün ↗
 
 
 ## Eğitim ve Tatbikat Programları
@@ -132,175 +132,93 @@ Teknik ekipler için ramak kala analizi, iş kazası önleme ve bağımsız dene
 
 
 ## Kitap Detayları
-### Afet Sonrası İlk 72 Saat
-Kategori: Afet & Acil Durum
-Kaynak: https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat
-
-Bireyler, aileler ve kurumlar için afet anı ve sonrasındaki kritik ilk 72 saatte hayat kurtaran hazırlık, koordinasyon ve hayatta kalma ilkelerini ele alır.
-
-Ele alınan başlıca konular:
-- İlk 72 saat hazırlık planı
-- Afet çantası ve temel ihtiyaç yönetimi
-- İletişim ve toplanma organizasyonu
-- Kriz sonrası hızlı durum değerlendirmesi
-
-### Acil Durum Yönetim Sistemi
-Kategori: Afet & Acil Durum
-Kaynak: https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi
-
-İşletmelerde ve kamu kurumlarında acil durum ekiplerinin kurulması, eylem planlarının hazırlanması ve tatbikat süreçlerinin yönetilmesini sistemli bir yaklaşımla anlatır.
-
-Ele alınan başlıca konular:
-- Acil durum eylem planı mimarisi
-- Ekip görev tanımları ve komuta zinciri
-- Tahliye ve toplanma yönetimi
-- Tatbikat ve sürekli iyileştirme döngüsü
-
-### 60 Dakikalık Kriz Simülasyonu
-Kategori: Kriz & Liderlik
+### 60-dakikalik-kriz-simulasyonu
 Kaynak: https://www.onurozbay.com.tr/yayinlar/60-dakikalik-kriz-simulasyonu
 
-Yönetim ekiplerinin gerçekçi kriz senaryoları üzerinde zaman baskısı altında karar alma, koordinasyon ve kriz iletişimi reflekslerini geliştirmeye odaklanır.
+Kitap 03 / 10 Kriz & Liderlik 60 Dakikalık Kriz Simülasyonu Yönetim ekiplerinin gerçekçi kriz senaryoları üzerinde zaman baskısı altında karar alma, koordinasyon ve kriz iletişimi reflekslerini geliştirmeye odaklanır. Kitapta ele alınan başlıca konular Senaryo tasarımı ve zaman yönetimi Karar alma masası uygulaması Kurum içi ve dışı kriz iletişimi Simülasyon sonrası performans analizi Sipariş / Kurumsal Talep Tüm Kitaplar
 
-Ele alınan başlıca konular:
-- Senaryo tasarımı ve zaman yönetimi
-- Karar alma masası uygulaması
-- Kurum içi ve dışı kriz iletişimi
-- Simülasyon sonrası performans analizi
+### acil-durum-yonetim-sistemi
+Kaynak: https://www.onurozbay.com.tr/yayinlar/acil-durum-yonetim-sistemi
 
-### Kurumsal Afet Risk Yönetimi Masterclass
-Kategori: Afet & Acil Durum
-Kaynak: https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi
+Kitap 02 / 10 Afet & Acil Durum Acil Durum Yönetim Sistemi İşletmelerde ve kamu kurumlarında acil durum ekiplerinin kurulması, eylem planlarının hazırlanması ve tatbikat süreçlerinin yönetilmesini sistemli bir yaklaşımla anlatır. Kitapta ele alınan başlıca konular Acil durum eylem planı mimarisi Ekip görev tanımları ve komuta zinciri Tahliye ve toplanma yönetimi Tatbikat ve sürekli iyileştirme döngüsü Sipariş / Kurumsal Talep Tüm Kitaplar
 
-Sanayi kuruluşları, holdingler ve büyük ölçekli kurumlarda afet risklerinin belirlenmesi, iş sürekliliği ve kurumsal dayanıklılık stratejilerinin kurulmasını kapsar.
+### afet-sonrasi-ilk-72-saat
+Kaynak: https://www.onurozbay.com.tr/yayinlar/afet-sonrasi-ilk-72-saat
 
-Ele alınan başlıca konular:
-- Kurumsal risk haritalama
-- İş etki analizi ve süreklilik
-- Tedarik zinciri dayanıklılığı
-- Yönetim kurulu seviyesinde raporlama
+Kitap 01 / 10 Afet & Acil Durum Afet Sonrası İlk 72 Saat Bireyler, aileler ve kurumlar için afet anı ve sonrasındaki kritik ilk 72 saatte hayat kurtaran hazırlık, koordinasyon ve hayatta kalma ilkelerini ele alır. Kitapta ele alınan başlıca konular İlk 72 saat hazırlık planı Afet çantası ve temel ihtiyaç yönetimi İletişim ve toplanma organizasyonu Kriz sonrası hızlı durum değerlendirmesi Sipariş / Kurumsal Talep Tüm Kitaplar
 
-### Eğitim Kurumları İçin Risk Analizi
-Kategori: İSG, Okul & Hukuk
+### afet-yonetim-rehberi
+Kaynak: https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi
+
+Kitap 10 / 10 Afet & Acil Durum Ücretsiz PDF Afet Yönetim Rehberi Afet yönetimi süreçlerini kapsamlı biçimde ele alan, uygulanabilir politikalar ve saha uygulamaları sunan temel başvuru kitabıdır. Kitapta ele alınan başlıca konular Afet öncesi risk azaltma Hazırlık ve müdahale aşamaları Kentsel dayanıklılık ilkeleri İyileştirme ve yeniden yapılanma PDF İndir ↗ Sipariş / Kurumsal Talep Tüm Kitaplar
+
+### balans
+Kaynak: https://www.onurozbay.com.tr/yayinlar/balans
+
+Kitap 08 / 10 İSG, Okul & Hukuk Ücretsiz PDF Balans Yapısal kusurlar, iş sözleşmeleri ve sorumluluk dengelerini hukuki ve teknik perspektiften inceleyen başvuru kaynağıdır. Kitapta ele alınan başlıca konular Yapısal kusurlar ve sorumluluk İş sözleşmelerinde risk paylaşımı Teknik tespit ve raporlama Önleyici yönetim yaklaşımı PDF İndir ↗ Sipariş / Kurumsal Talep Tüm Kitaplar
+
+### egitim-kurumlari-icin-risk-analizi
 Kaynak: https://www.onurozbay.com.tr/yayinlar/egitim-kurumlari-icin-risk-analizi
 
-Okullar, üniversiteler ve eğitim yerleşkeleri için öğrenci/personel güvenliği, tahliye planlaması ve yapısal olmayan tehlikelerin yönetimine yönelik rehber niteliğindedir.
+Kitap 05 / 10 İSG, Okul & Hukuk Eğitim Kurumları İçin Risk Analizi Okullar, üniversiteler ve eğitim yerleşkeleri için öğrenci/personel güvenliği, tahliye planlaması ve yapısal olmayan tehlikelerin yönetimine yönelik rehber niteliğindedir. Kitapta ele alınan başlıca konular Okul ve kampüs risk taraması Yapısal olmayan tehlikelerin azaltılması Güvenli tahliye ve toplanma planı Eğitim kadrosu ve öğrenci farkındalığı Sipariş / Kurumsal Talep Tüm Kitaplar
 
-Ele alınan başlıca konular:
-- Okul ve kampüs risk taraması
-- Yapısal olmayan tehlikelerin azaltılması
-- Güvenli tahliye ve toplanma planı
-- Eğitim kadrosu ve öğrenci farkındalığı
-
-### War-Gaming
-Kategori: Kriz & Liderlik
-Kaynak: https://www.onurozbay.com.tr/yayinlar/war-gaming
-
-Belirsiz ve yüksek riskli ortamlarda stratejik düşünme, alternatif senaryo testleri ve kriz liderliği kararlarını masa başı simülasyonlarla sınama yöntemlerini sunar.
-
-Ele alınan başlıca konular:
-- Stratejik senaryo kurgulama
-- Çok paydaşlı kriz oyunlaştırması
-- Karar ağacı ve risk matrisi
-- Kriz sonrası öğrenilen dersler
-
-### Kriz Yönetimi ve Liderliği
-Kategori: Kriz & Liderlik
-Kaynak: https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi
-
-Kriz dönemlerinde liderlik duruşu, hızlı ve doğru karar alma, ekip koordinasyonu ve güven temelli iletişim ilkelerini akademik ve saha örnekleriyle ele alır.
-
-Ele alınan başlıca konular:
-- Krizde liderlik yetkinlikleri
-- Stres altında karar verme
-- Güven veren kriz iletişimi
-- Kurum kültürünü krizden güçlenerek çıkarmak
-
-### Balans
-Kategori: İSG, Okul & Hukuk
-Kaynak: https://www.onurozbay.com.tr/yayinlar/balans
-Doğrudan PDF: https://onurozbay.com/wp-content/uploads/2025/02/Kitap-2-Balans.pdf
-
-Yapısal kusurlar, iş sözleşmeleri ve sorumluluk dengelerini hukuki ve teknik perspektiften inceleyen başvuru kaynağıdır.
-
-Ele alınan başlıca konular:
-- Yapısal kusurlar ve sorumluluk
-- İş sözleşmelerinde risk paylaşımı
-- Teknik tespit ve raporlama
-- Önleyici yönetim yaklaşımı
-
-### İş Sağlığı ve Güvenliği Başarı Rehberi
-Kategori: İSG, Okul & Hukuk
+### isg-basari-rehberi
 Kaynak: https://www.onurozbay.com.tr/yayinlar/isg-basari-rehberi
 
-İşletmelerde yalnızca mevzuata uyum değil, sürdürülebilir güvenlik kültürü oluşturmayı hedefleyen uygulamalı iş sağlığı ve güvenliği rehberidir.
+Kitap 09 / 10 İSG, Okul & Hukuk İş Sağlığı ve Güvenliği Başarı Rehberi İşletmelerde yalnızca mevzuata uyum değil, sürdürülebilir güvenlik kültürü oluşturmayı hedefleyen uygulamalı iş sağlığı ve güvenliği rehberidir. Kitapta ele alınan başlıca konular Sürdürülebilir İSG kültürü 6331 sayılı Kanun kapsamındaki yükümlülükler Risk değerlendirmesi ve saha denetimleri İş kazalarını önleme stratejileri Sipariş / Kurumsal Talep Tüm Kitaplar
 
-Ele alınan başlıca konular:
-- Sürdürülebilir İSG kültürü
-- 6331 sayılı Kanun kapsamındaki yükümlülükler
-- Risk değerlendirmesi ve saha denetimleri
-- İş kazalarını önleme stratejileri
+### kriz-yonetimi-ve-liderligi
+Kaynak: https://www.onurozbay.com.tr/yayinlar/kriz-yonetimi-ve-liderligi
 
-### Afet Yönetim Rehberi
-Kategori: Afet & Acil Durum
-Kaynak: https://www.onurozbay.com.tr/yayinlar/afet-yonetim-rehberi
-Doğrudan PDF: https://onurozbay.com/wp-content/uploads/2025/02/Kitap-3-AFET-YONETIM-REHBERI_compressed.pdf
+Kitap 07 / 10 Kriz & Liderlik Kriz Yönetimi ve Liderliği Kriz dönemlerinde liderlik duruşu, hızlı ve doğru karar alma, ekip koordinasyonu ve güven temelli iletişim ilkelerini akademik ve saha örnekleriyle ele alır. Kitapta ele alınan başlıca konular Krizde liderlik yetkinlikleri Stres altında karar verme Güven veren kriz iletişimi Kurum kültürünü krizden güçlenerek çıkarmak Sipariş / Kurumsal Talep Tüm Kitaplar
 
-Afet yönetimi süreçlerini kapsamlı biçimde ele alan, uygulanabilir politikalar ve saha uygulamaları sunan temel başvuru kitabıdır.
+### kurumsal-afet-risk-yonetimi
+Kaynak: https://www.onurozbay.com.tr/yayinlar/kurumsal-afet-risk-yonetimi
 
-Ele alınan başlıca konular:
-- Afet öncesi risk azaltma
-- Hazırlık ve müdahale aşamaları
-- Kentsel dayanıklılık ilkeleri
-- İyileştirme ve yeniden yapılanma
+Kitap 04 / 10 Afet & Acil Durum Kurumsal Afet Risk Yönetimi Masterclass Sanayi kuruluşları, holdingler ve büyük ölçekli kurumlarda afet risklerinin belirlenmesi, iş sürekliliği ve kurumsal dayanıklılık stratejilerinin kurulmasını kapsar. Kitapta ele alınan başlıca konular Kurumsal risk haritalama İş etki analizi ve süreklilik Tedarik zinciri dayanıklılığı Yönetim kurulu seviyesinde raporlama Sipariş / Kurumsal Talep Tüm Kitaplar
 
+### war-gaming
+Kaynak: https://www.onurozbay.com.tr/yayinlar/war-gaming
 
-## Açık Erişim Makale PDF'leri
-### İş Sağlığı ve Güvenliği Yönetim Planı
-PDF: https://onurozbay.com/wp-content/uploads/2025/02/Makale-1-is-sagligi-ve-guvenligi-yonetim-plani.pdf
-İSG yönetim planına dair akademik makale.
-
-### Beklenen Marmara Depreminin Olumsuz Etkileri
-PDF: https://onurozbay.com/wp-content/uploads/2025/02/Makale-3-BEKLENEN-MARMARA-DEPREMININ-OLUMSUZ-ETKILERI.pdf
-Riskler, hazırlıklar ve olası etkiler üzerine çalışma.
+Kitap 06 / 10 Kriz & Liderlik War-Gaming Belirsiz ve yüksek riskli ortamlarda stratejik düşünme, alternatif senaryo testleri ve kriz liderliği kararlarını masa başı simülasyonlarla sınama yöntemlerini sunar. Kitapta ele alınan başlıca konular Stratejik senaryo kurgulama Çok paydaşlı kriz oyunlaştırması Karar ağacı ve risk matrisi Kriz sonrası öğrenilen dersler Sipariş / Kurumsal Talep Tüm Kitaplar
 
 
 ## Teknik Yazılar
-### Kısa Kolon Etkisi Nedir?
-Yayın Tarihi: 2026-07-22 | Güncelleme: 2026-12-25
+### kisa-kolon-etkisi-nedir
+Yayın: 2026-07-22 | Güncelleme: 2026-12-26
 Kaynak: https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir
 
-22 Temmuz 2026 Kısa kolon etkisi nedir? Deprem sonrasında ağır hasar gören yapılarda sık karşılaşılan sorunlardan biri kısa kolon etkisidir. Dışarıdan sağlam görünen bir kolon, deprem sırasında beklenenden çok daha fazla zorlanabilir. Nasıl oluşur? Kolonun bir kısmının hareketi; pencere altındaki dolgu duvarlar, kısmi duvarlar, eğimli arazi düzenlemeleri veya farklı kot uygulamaları nedeniyle kısıtlanabilir. Bu durumda kolonun serbest çalışan bölümü kısalır ve daha büyük kesme kuvvetlerine maruz kalabilir. Neden tehlikelidir? Kısa kolonlarda oluşan yüksek kesme kuvvetleri ani çatlaklara, beton ezilmelerine, donatı hasarına ve taşıma kapasitesinin azalmasına neden olabilir. Nasıl tespit edilir? Saha incelemeleri, mimari değerlendirmeler, taşıyıcı sistem analizi ve bina performans analizi kapsamında uzman mühendisler tarafından belirlenebilir. Tüm yazılar
+22 Temmuz 2026 Kısa kolon etkisi nedir? Kısa Yanıt Kısa kolon etkisi; bir kolonun serbest boyunun bant pencere altı dolgu duvarı, yarım perde veya farklı kot gibi engellerle kısalması sonucu depremde çok yüksek kesme kuvvetlerine maruz kalarak ani ve gevrek hasar görmesi riskidir. Deprem sonrasında ağır hasar gören yapılarda sık karşılaşılan sorunlardan biri kısa kolon etkisidir. Dışarıdan sağlam görünen bir kolon, deprem sırasında beklenenden çok daha fazla zorlanabilir. Nasıl oluşur? Kolonun bir kısmının hareketi; pencere altındaki dolgu duvarlar, kısmi duvarlar, eğimli arazi düzenlemeleri veya farklı kot uygulamaları nedeniyle kısıtlanabilir. Bu durumda kolonun serbest çalışan bölümü kısalır ve daha büyük kesme kuvvetlerine maruz kalabilir. Neden tehlikelidir? Kısa kolonlarda oluşan yüksek kesme kuvvetleri ani çatlaklara, beton ezilmelerine, donatı hasarına ve taşıma kapasitesinin azalmasına neden olabilir. Nasıl tespit edilir? Saha incelemeleri, mimari değerlendirmeler, taşıyıcı sistem analizi ve bina performans analizi kapsamında uzman mühendisler tarafından belirlenebilir. Saha kontrolünde dikkat edilecek belirtiler Bodrum veya yarı bodrum katlarda yüksekliği kısıtlayan bant pencereler Kolon yüzüne bitişik inşa edilmiş yarım yükseklikte dolgu duvarlar Eğimli arazide farklı kotlardan dolayı serbest boyu kısalan düşey elemanlar Kolonlarda çapraz (X biçimli) kesme çatlakları veya beton kabuk dökülmeleri Karşılaştırma Normal Kolon Kısa Kolon Serbest boy Kat yüksekliği boyunca çalışır Kısmi duvar/kot nedeniyle daralır Dominant zorlanma Eğilme ağırlıklı sünek davranış Yüksek kesme kuvveti ve gevrek hasar riski Değerlendirme yolu Standart statik kontrol Yerinde tespit ve TBDY 2018 performans analizi İlgili kaynaklar: Detaylı mühendislik değerlendirmesi için Bina Performans Analizi hizmet sayfasını ve Yumuşak Kat Düzensizliği yazısını inceleyebilirsiniz. Analiz talebi oluşturun Tüm yazılar
 
-### Yumuşak Kat Düzensizliği Nedir?
-Yayın Tarihi: 2026-07-22 | Güncelleme: 2026-12-25
+### yumusak-kat-duzensizligi-nedir
+Yayın: 2026-07-22 | Güncelleme: 2026-12-26
 Kaynak: https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir
 
-22 Temmuz 2026 Yumuşak kat düzensizliği nedir? Depremde ağır hasar gören birçok yapının ortak özelliklerinden biri yumuşak kat düzensizliğidir. Bu durum özellikle zemin katı dükkân, otopark veya geniş giriş olarak kullanılan binalarda görülebilir. Tanım Yumuşak kat, bir binanın belirli bir katının üst katlara göre çok daha düşük yatay rijitliğe sahip olmasıdır. Deprem sırasında deformasyonun büyük bölümü bu katta meydana gelir. Sık görülen örnekler Zemin katın dükkân yapılması Kolon aralarının tamamen açılması Dolgu duvarların kaldırılması Açık otopark düzenlemeleri Neden tehlikelidir? Yüklerin önemli bir kısmı yumuşak katta toplanabilir. Bu durum kolon hasarlarına, büyük kat ötelenmelerine ve göçme mekanizmalarına neden olabilir. Kesin değerlendirme, bina performans analizi kapsamındaki mühendislik hesaplarıyla yapılır. Tüm yazılar
+22 Temmuz 2026 Yumuşak kat düzensizliği nedir? Kısa Yanıt Yumuşak kat düzensizliği; genellikle dükkân, otopark veya geniş giriş nedeniyle bir katın üst katlara göre belirgin biçimde daha düşük yatay rijitliğe sahip olması ve depremde ötelenmenin o katta yoğunlaşmasıdır. Depremde ağır hasar gören birçok yapının ortak özelliklerinden biri yumuşak kat düzensizliğidir. Bu durum özellikle zemin katı dükkân, otopark veya geniş giriş olarak kullanılan binalarda görülebilir. Tanım Yumuşak kat, bir binanın belirli bir katının üst katlara göre çok daha düşük yatay rijitliğe sahip olmasıdır. Deprem sırasında deformasyonun büyük bölümü bu katta meydana gelir. Sık görülen örnekler Zemin katın dükkân yapılması Kolon aralarının tamamen açılması Dolgu duvarların kaldırılması Açık otopark düzenlemeleri Neden tehlikelidir? Yüklerin önemli bir kısmı yumuşak katta toplanabilir. Bu durum kolon hasarlarına, büyük kat ötelenmelerine ve göçme mekanizmalarına neden olabilir. Kesin değerlendirme, bina performans analizi kapsamındaki mühendislik hesaplarıyla yapılır. Yumuşak kat riskini artıran durumlar Üst katlarda dolgu duvarlar varken zemin katın tamamen camekân/dükkân bırakılması Zemin kat yüksekliğinin normal katlara göre belirgin şekilde fazla olması Otopark veya showroom alanı açmak için taşıyıcı/dolgu sürekliliğinin bozulması Kolon birleşim bölgelerinde deprem sonrası yatay çatlak veya kalıcı deformasyon Aşama İnceleme Odak Noktası Amaç Mimari tespit Kat yükseklikleri ve dolgu duvar dağılımı Düzensizliğin yerini ve oranını görmek Taşıyıcı doğrulama Kolon/perde boyutları ve donatı durumu Hesap modelinin saha ile uyumunu sağlamak Sayısal analiz TBDY 2018 göreli kat ötelemesi ve performans Güçlendirme gereksinimini netleştirmek İlgili kaynaklar: Zemin kat müdahaleleri hakkında Dükkânlarda Kolon Kesilmesi yazısına ve Bina Performans Analizi sayfasına göz atabilirsiniz. Teknik değerlendirme isteyin Tüm yazılar
 
-### Bina Performans Analizi Kaç Gün Sürer?
-Yayın Tarihi: 2026-07-22 | Güncelleme: 2026-12-25
+### bina-performans-analizi-kac-gun-surer
+Yayın: 2026-07-22 | Güncelleme: 2026-12-26
 Kaynak: https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer
 
-22 Temmuz 2026 Bina performans analizi kaç gün sürer? Bu sorunun tek bir cevabı yoktur. Her yapının büyüklüğü, kullanım amacı ve teknik özellikleri farklıdır. Süreyi etkileyen faktörler Kat sayısı ve yapının büyüklüğü Bağımsız bölüm sayısı Mevcut projelerin bulunup bulunmaması Laboratuvar çalışmalarının kapsamı Kullanım amacı: apartman, fabrika, AVM Süreç aşamaları Yerinde inceleme, karot ve donatı tespit çalışmaları, laboratuvar deneyleri, bilgisayar modellemesi, mühendislik hesapları ve rapor hazırlanması. Fabrikalarda saha çalışmaları mümkün olduğunca üretim planına uygun organize edilir. Önemli olan işlemin hızlı tamamlanması değil; güvenilir mühendislik verileriyle doğru sonuca ulaşılmasıdır. Tüm yazılar
+22 Temmuz 2026 Bina performans analizi kaç gün sürer? Kısa Yanıt Bina performans analizinin süresi sabit değildir; yapının kat sayısı, toplam alanı, statik projelerin mevcudiyeti, laboratuvar test kapsamı ve tesisin kullanım planına göre saha ve modelleme aşamalarının toplamı olarak belirlenir. Bu sorunun tek bir cevabı yoktur. Her yapının büyüklüğü, kullanım amacı ve teknik özellikleri farklıdır. Süreyi etkileyen faktörler Kat sayısı ve yapının büyüklüğü Bağımsız bölüm sayısı Mevcut projelerin bulunup bulunmaması Laboratuvar çalışmalarının kapsamı Kullanım amacı: apartman, fabrika, AVM Süreç aşamaları Yerinde inceleme, karot ve donatı tespit çalışmaları, laboratuvar deneyleri, bilgisayar modellemesi, mühendislik hesapları ve rapor hazırlanması. Fabrikalarda saha çalışmaları mümkün olduğunca üretim planına uygun organize edilir. Önemli olan işlemin hızlı tamamlanması değil; güvenilir mühendislik verileriyle doğru sonuca ulaşılmasıdır. Süreç Aşaması Yapılan Çalışma Süreyi Etkileyen Unsur 1. Ön İnceleme & Rölöve Mevcut projelerin incelenmesi ve taşıyıcı sistem ölçümü Arşiv proje eksikliği ve bina büyüklüğü 2. Saha Testleri Karot alımı, donatı sıyırma/tarama ve zemin verileri Bağımsız bölüm sayısı ve erişim koşulları 3. Laboratuvar Beton basınç dayanımı ve malzeme testleri Numune adedi ve laboratuvar programı 4. Modelleme & Rapor TBDY 2018 hesabı, performans düzeyi ve güçlendirme önerisi Taşıyıcı sistem düzensizliklerinin karmaşıklığı Süreci hızlandırmak için önceden hazırlanabilecek belgeler Belediye veya yapı arşivinden temin edilmiş mimari ve statik projeler Varsa daha önce yapılmış zemin etüt raporu ve tadilat ruhsatları Yapı yönetim kararı ve ortak alanlara / bodrum kata erişim izni Fabrikalarda vardiya veya üretim duruş takvimi bilgisi İlgili kaynaklar: Kapsam ve teklif için Bina Performans Analizi sayfasını veya Analiz Riskli Çıkarsa Ne Olur? yazısını okuyabilirsiniz. Süreç ve teklif bilgisi alın Tüm yazılar
 
-### Performans Analizi Riskli Çıkarsa Ne Olur?
-Yayın Tarihi: 2026-07-22 | Güncelleme: 2026-12-25
+### performans-analizi-riskli-cikarsa-ne-olur
+Yayın: 2026-07-22 | Güncelleme: 2026-12-26
 Kaynak: https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur
 
-22 Temmuz 2026 Performans analizi riskli çıkarsa ne olur? Birçok kişi “ya binamız riskli çıkarsa” endişesiyle analizi erteler. Oysa asıl risk, binanın durumunu hiç bilmeden kullanmaya devam etmektir. Riskli sonuç ne anlama gelir? Yapının olası bir depremde beklenen performansı sağlayamayabileceğini gösteren teknik bir değerlendirmedir. Beton dayanımı, taşıyıcı sistem düzensizlikleri, donatı eksiklikleri veya projeye aykırı müdahaleler buna yol açabilir. Her riskli yapı aynı seviyede risk taşımaz. Bina hemen boşaltılır mı? Hayır. İzlenecek süreç yapının teknik durumuna, ilgili mevzuata ve yetkili kurumların değerlendirmelerine bağlıdır. Bazı yapılarda kullanım sürebilir, bazılarında güçlendirme önerilebilir. Performans analizinin riskli çıkması bir son değil, riskleri yönetebilmek için önemli bir başlangıçtır. Tüm yazılar
+22 Temmuz 2026 Performans analizi riskli çıkarsa ne olur? Kısa Yanıt Riskli performans sonucu binanın otomatik ve anında boşaltılacağı anlamına gelmez; yapısal zayıflığın kaynağını sayısal olarak görmeyi, mevzuat çerçevesinde güçlendirme veya yenileme seçeneklerini bilinçli biçimde değerlendirmeyi sağlar. Birçok kişi “ya binamız riskli çıkarsa” endişesiyle analizi erteler. Oysa asıl risk, binanın durumunu hiç bilmeden kullanmaya devam etmektir. Riskli sonuç ne anlama gelir? Yapının olası bir depremde beklenen performansı sağlayamayabileceğini gösteren teknik bir değerlendirmedir. Beton dayanımı, taşıyıcı sistem düzensizlikleri, donatı eksiklikleri veya projeye aykırı müdahaleler buna yol açabilir. Her riskli yapı aynı seviyede risk taşımaz. Bina hemen boşaltılır mı? Hayır. İzlenecek süreç yapının teknik durumuna, ilgili mevzuata ve yetkili kurumların değerlendirmelerine bağlıdır. Bazı yapılarda kullanım sürebilir, bazılarında güçlendirme önerilebilir. Performans analizinin riskli çıkması bir son değil, riskleri yönetebilmek için önemli bir başlangıçtır. Seçenek Ne Zaman Değerlendirilir? Sonraki Adım Yerel / Genel Güçlendirme Taşıyıcı sistem güçlendirmeye teknik ve ekonomik olarak uygunsa Güçlendirme projesi ve uygulama planı Yenileme / Yıkım-Yapım Güçlendirme maliyeti veya yapısal kayıp çok yüksekse İlgili mevzuat kapsamında karar ve tahliye planı İyileştirme & Kullanım Tedbiri Geçici veya kısmi müdahale gerektiren alanlar varsa Yetkili mühendis ve kurum yönlendirmesi Sonuç raporunu incelerken sorulması gereken sorular Sorun beton dayanımından mı, donatıdan mı, yoksa proje dışı tadilattan mı kaynaklanıyor? Belirli bir katta veya elemanda yoğunlaşan bölgesel düzensizlik var mı? Güçlendirme tekniği kullanım alanını ve iş sürekliliğini nasıl etkiler? İlgili kaynaklar: Kurumsal risk ve süreklilik yönetimi için Afet Yönetim Sistemi ve Afet Yönetim Rehberi sayfasını inceleyebilirsiniz. Rapor ve yol haritası için görüşün Tüm yazılar
 
-### Fabrikamız Depreme Dayanıklı mı?
-Yayın Tarihi: 2026-07-22 | Güncelleme: 2026-12-25
+### fabrikamiz-depreme-dayanikli-mi
+Yayın: 2026-07-22 | Güncelleme: 2026-12-26
 Kaynak: https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi
 
-22 Temmuz 2026 Fabrikamız depreme dayanıklı mı? Bir fabrikanın ayakta kalması, yalnızca binanın sağlam görünmesine bağlı değildir. Dışarıdan yeni boyanmış, çatlağı olmayan bir yapı deprem açısından güvenli olduğu anlamına gelmez. Neden fabrikalar daha kritik? Fabrikalar üretim hatları, ağır makineler, raf sistemleri ve kritik ekipman barındırır. Olası bir depremde can güvenliği, üretim sürekliliği ve ekonomik kayıplar birlikte etkilenir. Güvenlik nasıl belirlenir? Mimari ve statik projeler incelenir. Taşıyıcı sistem yerinde değerlendirilir. Beton dayanımı laboratuvar testleriyle belirlenir. Donatı bilgileri tespit edilir. Gerektiğinde zemin verileri değerlendirilir. TBDY 2018 esas alınarak analiz yapılır. Risk tespit edilmesi, binanın hemen boşaltılacağı anlamına gelmez. Önce performans seviyesi belirlenir, riskin kaynağı tespit edilir ve gerekirse güçlendirme seçenekleri değerlendirilir. Tüm yazılar
+22 Temmuz 2026 Fabrikamız depreme dayanıklı mı? Kısa Yanıt Bir fabrikanın yeni boyanmış veya çatlaksız görünmesi depreme dayanıklı olduğunu göstermez; can güvenliğiyle birlikte ağır makineler, raf sistemleri ve üretim sürekliliğini korumak için TBDY 2018 esaslı teknik analiz gerekir. Bir fabrikanın ayakta kalması, yalnızca binanın sağlam görünmesine bağlı değildir. Dışarıdan yeni boyanmış, çatlağı olmayan bir yapı deprem açısından güvenli olduğu anlamına gelmez. Neden fabrikalar daha kritik? Fabrikalar üretim hatları, ağır makineler, raf sistemleri ve kritik ekipman barındırır. Olası bir depremde can güvenliği, üretim sürekliliği ve ekonomik kayıplar birlikte etkilenir. Güvenlik nasıl belirlenir? Mimari ve statik projeler incelenir. Taşıyıcı sistem yerinde değerlendirilir. Beton dayanımı laboratuvar testleriyle belirlenir. Donatı bilgileri tespit edilir. Gerektiğinde zemin verileri değerlendirilir. TBDY 2018 esas alınarak analiz yapılır. Risk tespit edilmesi, binanın hemen boşaltılacağı anlamına gelmez. Önce performans seviyesi belirlenir, riskin kaynağı tespit edilir ve gerekirse güçlendirme seçenekleri değerlendirilir. Sanayi tesislerinde yapısal ve yapısal olmayan kontrol listesi Geniş açıklıklı hangar/depo kolon, kiriş ve bağlantı noktalarının yerinde kontrolü Ağır makine, boru hatları ve yüksek raf sistemlerinin ankraj ve devrilme güvenliği Tavan vinçleri, çatı makasları ve sonradan eklenen asma kat yüklerinin hesaba dahil edilmesi Deprem sonrası üretim duruşunu azaltacak ilk 72 saat acil durum ve tahliye planı İlgili kaynaklar: Hem yapı güvenliği hem iş sürekliliği için Bina Performans Analizi , Kurumsal Dayanıklılık ve Kurumsal Afet Risk Yönetimi Masterclass sayfalarını inceleyebilirsiniz. Fabrikanız için analiz talep edin Tüm yazılar
 
-### Dükkânlarda Kolon Kesilmesi
-Yayın Tarihi: 2026-07-22 | Güncelleme: 2026-12-25
+### dukkanlarda-kolon-kesilmesi
+Yayın: 2026-07-22 | Güncelleme: 2026-12-26
 Kaynak: https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi
 
-22 Temmuz 2026 Dükkânlarda kolon kesilmesi tespit edilirse ne yapılmalıdır? Zemin kattaki dükkânlarda daha geniş kullanım alanı için kolonların tamamen veya kısmen kaldırılması, yalnızca dükkânı değil binanın tamamını etkileyen hayati bir güvenlik sorunudur. Neden tehlikelidir? Bir kolon kaldırıldığında yükler diğer kolonlara aktarılır, taşıyıcı sistemde düzensizlik oluşur ve deprem sırasında beklenmeyen göçme mekanizmaları gelişebilir. İzlenecek yol Taşıyıcı sisteme yeni müdahale yapılmamalıdır. Uzman mühendisler yerinde teknik inceleme yapmalıdır. Statik proje ile mevcut durum karşılaştırılmalıdır. Gerekirse bina performans analizi yaptırılmalıdır. Sonuçlara göre güçlendirme veya diğer teknik çözümler değerlendirilmelidir. Yetkili kurumlar ve ilgili mevzuat çerçevesinde işlem yürütülmelidir. Deprem güvenliği varsayımlarla değil; mühendislik hesapları ve bilimsel verilerle değerlendirilmelidir. Tüm yazılar
+22 Temmuz 2026 Dükkânlarda kolon kesilmesi tespit edilirse ne yapılmalıdır? Kısa Yanıt Zemin kat dükkânlarda bir kolonun tamamen veya kısmen kesilmesi yalnızca o işyerini değil binanın tamamını etkileyen kritik bir taşıyıcı sistem kusurudur; yeni müdahale durdurularak derhal mühendislik tespiti yapılmalıdır. Zemin kattaki dükkânlarda daha geniş kullanım alanı için kolonların tamamen veya kısmen kaldırılması, yalnızca dükkânı değil binanın tamamını etkileyen hayati bir güvenlik sorunudur. Neden tehlikelidir? Bir kolon kaldırıldığında yükler diğer kolonlara aktarılır, taşıyıcı sistemde düzensizlik oluşur ve deprem sırasında beklenmeyen göçme mekanizmaları gelişebilir. İzlenecek yol Taşıyıcı sisteme yeni müdahale yapılmamalıdır. Uzman mühendisler yerinde teknik inceleme yapmalıdır. Statik proje ile mevcut durum karşılaştırılmalıdır. Gerekirse bina performans analizi yaptırılmalıdır. Sonuçlara göre güçlendirme veya diğer teknik çözümler değerlendirilmelidir. Yetkili kurumlar ve ilgili mevzuat çerçevesinde işlem yürütülmelidir. Deprem güvenliği varsayımlarla değil; mühendislik hesapları ve bilimsel verilerle değerlendirilmelidir. Yapılmaması gerekenler Tespit edilen kesik/hasarlı kolonu sıvayıp boyayarak gizlemeye çalışmak Statik proje ve mühendislik hesabı olmadan rastgele çelik profil veya destek koymak "Yalnızca tek kolon" veya "bina sağlam görünüyor" varsayımıyla incelemeyi ertelemek İlgili kaynaklar: Zemin kat düzensizlikleri için Yumuşak Kat Düzensizliği yazısına ve hukuki/teknik sorumluluk perspektifi için ücretsiz PDF olarak sunulan Balans kitabına göz atabilirsiniz. Yerinde teknik inceleme isteyin Tüm yazılar
 
 
 ## Sık Sorulan Sorular (SSS)

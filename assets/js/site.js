@@ -175,6 +175,32 @@ const form = document.querySelector("[data-contact-form]");
 if (form) {
   const statusEl = form.querySelector("[data-form-status]");
   const submitBtn = form.querySelector('button[type="submit"]');
+  const subjectSelect = form.querySelector('select[name="konu"]');
+
+  if (subjectSelect) {
+    const konuMap = {
+      "bina-performans-analizi": "Bina performans analizi",
+      "afet-yonetim-sistemi": "Afet yönetim sistemi",
+      "3-goz-denetimleri": "3. göz denetimi",
+      "is-kazasi-kok-neden-analizi": "İş kazası kök neden analizi",
+      "kurumsal-dayaniklilik": "Kurumsal dayanıklılık",
+      "risk-analizi-ve-kriz-yonetimi": "Risk analizi ve kriz yönetimi",
+      "egitim": "Kurumsal eğitim / tatbikat",
+      "egitimler": "Kurumsal eğitim / tatbikat",
+      "patlamadan-korunma-dokumani": "PKD",
+      "pkd": "PKD",
+      "kitap": "Kitap siparişi",
+      "yayin": "Kitap siparişi",
+    };
+    const param = new URLSearchParams(window.location.search).get("konu");
+    const mapped = param ? konuMap[param.toLowerCase()] : "";
+    if (mapped) {
+      const opt = Array.from(subjectSelect.options).find(
+        (o) => o.value === mapped || o.textContent.trim() === mapped
+      );
+      if (opt) subjectSelect.value = opt.value;
+    }
+  }
 
   const showStatus = (text, isError) => {
     if (!statusEl) return;
@@ -192,6 +218,7 @@ if (form) {
       email: String(data.get("email") || "").trim(),
       courseTitle: String(data.get("konu") || "").trim(),
       message: String(data.get("mesaj") || "").trim(),
+      website: String(data.get("website") || "").trim(),
       kvkkConsent: data.get("kvkk") === "on",
     };
 

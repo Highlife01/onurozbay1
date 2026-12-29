@@ -1,0 +1,27 @@
+{
+  "name": "Doç. Dr. Onur Özbay",
+  "short_name": "Onur Özbay",
+  "description": "Afet ve acil durum yönetimi, kriz liderliği, risk analizi, TBDY 2018 bina performans analizi ve kurumsal dayanıklılık danışmanlığı.",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

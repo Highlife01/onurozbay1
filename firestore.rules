@@ -47,6 +47,18 @@ service cloud.firestore {
       return request.resource.data.tenantId in ['onurozbay', 'onovaakademi'];
     }
 
+    function privilegedProfileKeys() {
+      return [
+        'role',
+        'roles',
+        'onurozbayRole',
+        'onovaAkademiRole',
+        'isAdmin',
+        'isSuperAdmin',
+        'permissions'
+      ];
+    }
+
     match /settings/{docId} {
       allow read: if true;
       allow write: if isAdmin();
@@ -59,7 +71,10 @@ service cloud.firestore {
 
     match /profiles/{userId} {
       allow read: if isOwner(userId) || isAdmin();
-      allow create, update: if isAdmin() || isOwner(userId);
+      allow create: if isAdmin()
+        || (isOwner(userId) && !request.resource.data.keys().hasAny(privilegedProfileKeys()));
+      allow update: if isAdmin()
+        || (isOwner(userId) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(privilegedProfileKeys()));
       allow delete: if isSuperAdmin();
     }
 
@@ -105,8 +120,15 @@ service cloud.firestore {
         && request.resource.data.fullName is string
         && request.resource.data.fullName.size() >= 2
         && request.resource.data.fullName.size() <= 140
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 32
+        && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 160))
+        && (!('courseTitle' in request.resource.data) || (request.resource.data.courseTitle is string && request.resource.data.courseTitle.size() <= 140))
+        && (!('message' in request.resource.data) || (request.resource.data.message is string && request.resource.data.message.size() <= 4000))
         && request.resource.data.status == 'new'
         && request.resource.data.isRead == false
+        && (!('isArchived' in request.resource.data) || request.resource.data.isArchived == false)
       ) || (
         request.resource.data.tenantId == 'onovaakademi'
         && request.resource.data.kvkkConsent == true
