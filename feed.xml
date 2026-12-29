@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Doç. Dr. Onur Özbay — Yazılar ve Yayınlar</title>
+    <link>https://www.onurozbay.com.tr/</link>
+    <description>Afet yönetimi, risk analizi, bina performans analizi (TBDY 2018) ve kurumsal dayanıklılık üzerine yazılar ve yayınlar.</description>
+    <language>tr-TR</language>
+    <managingEditor>info@onurozbay.com.tr (Doç. Dr. Onur Özbay)</managingEditor>
+    <lastBuildDate>Thu, 24 Dec 2026 21:15:00 +0000</lastBuildDate>
+    <atom:link href="https://www.onurozbay.com.tr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Kısa Kolon Etkisi Nedir?</title>
+      <link>https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir</link>
+      <guid>https://www.onurozbay.com.tr/yazilar/kisa-kolon-etkisi-nedir</guid>
+      <pubDate>Wed, 22 Jul 2026 09:00:00 +0300</pubDate>
+      <description>Kısa kolon etkisi nasıl oluşur, depremde yüksek kesme kuvvetleri neden tehlike yaratır ve saha incelemesinde nasıl tespit edilir?</description>
+    </item>
+    <item>
+      <title>Yumuşak Kat Düzensizliği Nedir?</title>
+      <link>https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir</link>
+      <guid>https://www.onurozbay.com.tr/yazilar/yumusak-kat-duzensizligi-nedir</guid>
+      <pubDate>Wed, 22 Jul 2026 09:00:00 +0300</pubDate>
+      <description>Yumuşak kat düzensizliği nedir, zemin kat dükkân ve açık otoparklı yapılarda neden oluşur ve deprem davranışını nasıl etkiler?</description>
+    </item>
+    <item>
+      <title>Bina Performans Analizi Kaç Gün Sürer?</title>
+      <link>https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer</link>
+      <guid>https://www.onurozbay.com.tr/yazilar/bina-performans-analizi-kac-gun-surer</guid>
+      <pubDate>Wed, 22 Jul 2026 09:00:00 +0300</pubDate>
+      <description>Bina performans analizi süresini etkileyen yapı özellikleri ile yerinde inceleme, karot, laboratuvar, modelleme ve raporlama aşamaları.</description>
+    </item>
+    <item>
+      <title>Performans Analizi Riskli Çıkarsa Ne Olur?</title>
+      <link>https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur</link>
+      <guid>https://www.onurozbay.com.tr/yazilar/performans-analizi-riskli-cikarsa-ne-olur</guid>
+      <pubDate>Wed, 22 Jul 2026 09:00:00 +0300</pubDate>
+      <description>Bina performans analizi riskli çıkarsa bina hemen boşaltılır mı? Riskli sonucun teknik anlamı, kullanım durumu ve güçlendirme süreci.</description>
+    </item>
+    <item>
+      <title>Fabrikamız Depreme Dayanıklı mı?</title>
+      <link>https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi</link>
+      <guid>https://www.onurozbay.com.tr/yazilar/fabrikamiz-depreme-dayanikli-mi</guid>
+      <pubDate>Wed, 22 Jul 2026 09:00:00 +0300</pubDate>
+      <description>Fabrikalarda deprem güvenliği nasıl belirlenir? Proje inceleme, beton dayanımı, donatı tespiti, zemin verisi ve TBDY 2018 analiz süreci.</description>
+    </item>
+    <item>
+      <title>Dükkânlarda Kolon Kesilmesi</title>
+      <link>https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi</link>
+      <guid>https://www.onurozbay.com.tr/yazilar/dukkanlarda-kolon-kesilmesi</guid>
+      <pubDate>Wed, 22 Jul 2026 09:00:00 +0300</pubDate>
+      <description>Zemin kat dükkânlarda kolon kesilmesi neden tehlikelidir? Tespit edilirse izlenmesi gereken teknik inceleme, statik proje ve analiz adımları.</description>
+    </item>
+  </channel>
+</rss>

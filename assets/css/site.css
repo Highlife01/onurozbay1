@@ -1,26 +1,26 @@
 :root {
   --bg: #ffffff;
-  --bg-soft: #f8fafc;
-  --bg-tint: #f1f5f9;
+  --bg-soft: #f1f5f9;
+  --bg-tint: #e2e8f0;
   --surface: #ffffff;
-  --ink: #0f172a;
-  --ink-2: #1e293b;
-  --muted: #475569;
-  --subtle: #64748b;
-  --primary: #1d4ed8;
-  --primary-hover: #1e40af;
-  --primary-soft: #eff6ff;
-  --teal: #0f766e;
-  --teal-soft: #f0fdfa;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --ink: #020617;
+  --ink-2: #0f172a;
+  --muted: #1e293b;
+  --subtle: #334155;
+  --primary: #1e40af;
+  --primary-hover: #1e3a8a;
+  --primary-soft: #dbeafe;
+  --teal: #115e59;
+  --teal-soft: #ccfbf1;
+  --border: #cbd5e1;
+  --border-strong: #64748b;
   --radius-sm: 12px;
   --radius: 18px;
   --radius-lg: 26px;
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 8px 24px -12px rgba(15, 23, 42, 0.1);
-  --shadow-md: 0 20px 50px -22px rgba(15, 23, 42, 0.14);
-  --shadow-glow: 0 16px 40px -16px rgba(29, 78, 216, 0.24);
+  --shadow-xs: 0 1px 3px rgba(2, 6, 23, 0.08);
+  --shadow-sm: 0 8px 24px -10px rgba(2, 6, 23, 0.16);
+  --shadow-md: 0 20px 50px -18px rgba(2, 6, 23, 0.22);
+  --shadow-glow: 0 16px 36px -14px rgba(30, 64, 175, 0.36);
   --display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --wrap: 1200px;
@@ -31,6 +31,10 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -98,10 +102,10 @@ select {
   top: 0;
   z-index: 50;
   height: var(--header);
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  border-bottom: 1.5px solid var(--border);
 }
 
 .header-inner {
@@ -214,11 +218,11 @@ select {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(2, 6, 23, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 6, 23, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 90%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 90%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 90%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 90%);
   pointer-events: none;
 }
 
@@ -250,7 +254,7 @@ select {
   text-transform: uppercase;
   color: var(--primary);
   background: var(--primary-soft);
-  border: 1px solid rgba(29, 78, 216, 0.16);
+  border: 1px solid rgba(30, 64, 175, 0.32);
   padding: 7px 14px;
   border-radius: 999px;
   margin: 0 0 22px;
@@ -323,6 +327,13 @@ select {
 
 .btn:hover {
   transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .btn-copper {
@@ -550,14 +561,14 @@ select {
   align-items: center;
   padding: 24px 26px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: 18px;
   box-shadow: var(--shadow-xs);
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .service-row:hover {
-  border-color: #93c5fd;
+  border-color: var(--primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
@@ -624,7 +635,7 @@ select {
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: 20px;
   padding: 28px;
   min-height: 180px;
@@ -634,7 +645,7 @@ select {
 
 .card:hover {
   transform: translateY(-2px);
-  border-color: #cbd5e1;
+  border-color: var(--border-strong);
   box-shadow: var(--shadow-sm);
 }
 
@@ -803,7 +814,7 @@ select {
   text-transform: uppercase;
   color: var(--teal);
   background: var(--teal-soft);
-  border: 1px solid rgba(15, 118, 110, 0.14);
+  border: 1px solid rgba(17, 94, 89, 0.35);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -1116,13 +1127,19 @@ select {
 .form textarea,
 .form select {
   width: 100%;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-soft);
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
   color: var(--ink);
   border-radius: 12px;
   padding: 12px 14px;
-  font-weight: 400;
+  font-weight: 500;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: #475569;
+  opacity: 1;
 }
 
 .form input:focus,
@@ -1131,7 +1148,7 @@ select {
   outline: none;
   background: #ffffff;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.22);
 }
 
 .form textarea {
@@ -1158,19 +1175,19 @@ select {
 
 .form-status {
   margin: 0;
-  padding: 10px 14px;
+  padding: 12px 15px;
   border-radius: 12px;
   background: var(--teal-soft);
-  border: 1px solid rgba(15, 118, 110, 0.2);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--teal);
+  border: 1.5px solid #0f766e;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #042f2e;
 }
 
 .form-status.is-error {
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #b91c1c;
+  background: #fee2e2;
+  border-color: #b91c1c;
+  color: #7f1d1d;
 }
 
 .mobile-call {
@@ -1341,6 +1358,7 @@ select {
 
 .breadcrumb .sep {
   color: var(--border-strong);
+  font-weight: 600;
 }
 
 .book-detail {
@@ -1829,11 +1847,35 @@ select {
 
 .footer-links a {
   color: var(--muted);
+  font-weight: 500;
   transition: color 0.16s ease;
 }
 
 .footer-links a:hover {
   color: var(--primary);
+}
+
+.footer-onova {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 16px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.footer-onova:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.footer-onova img {
+  height: 30px;
+  width: auto;
+  display: block;
 }
 
 .training-grid {

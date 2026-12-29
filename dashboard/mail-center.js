@@ -8,12 +8,12 @@ const TENANT_ID = "onurozbay";
 const SITE_URL = "https://www.onurozbay.com.tr";
 const MAX_ATTACH_BYTES = 12 * 1024 * 1024;
 const MAX_ATTACH_COUNT = 10;
-const AUTO_POLL_MS = 60_000;
+const AUTO_POLL_MS = 0; // Hourly backend scanner updates summary; manual Refresh fetches immediately.
 const LOCAL_CACHE_KEY = "oz_safirmail_state_v2";
 
 const DEFAULT_ACCOUNTS = [
   {
-    id: "onurozbay_info",
+    id: "onurozbay",
     email: "info@onurozbay.com.tr",
     displayName: "Doç. Dr. Onur Özbay",
     department: "Ana İletişim & Danışmanlık",
@@ -31,10 +31,10 @@ const DEFAULT_ACCOUNTS = [
     credentialSource: "Henüz bağlanmadı (Cloud Functions gerekli)",
     allowedRoles: ["super_admin", "admin"],
     signatureEnabled: true,
-    signatureText: "Doç. Dr. Onur Özbay\nAfet Yönetimi, Risk Analizi & Bina Performansı\nT: 0532 514 70 63 | E: info@onurozbay.com.tr\nW: https://www.onurozbay.com.tr",
-    signatureReplyText: "Doç. Dr. Onur Özbay · 0532 514 70 63 · info@onurozbay.com.tr",
-    signatureHtml: "",
-    signatureReplyHtml: "",
+    signatureText: "Doç. Dr. Onur Özbay\nAfet Yönetimi, Risk Analizi & Bina Performansı\nAkademisyen · Jeoloji Mühendisi · A Sınıfı İSG Uzmanı\nBCU Bölüm Başkanı · ADAFED Başkanı · ONOVA Kurucusu\nT: 0532 514 70 63 | WhatsApp: https://wa.me/905325147063\nE: info@onurozbay.com.tr\nW: https://www.onurozbay.com.tr · https://www.onovaakademi.com.tr\nAdana: Turgut Özal Blv. 102/3, 01170 Çukurova\nİstanbul: Global Plaza No:69/1-2-3, Ümraniye",
+    signatureReplyText: "Doç. Dr. Onur Özbay · Afet Yönetimi & Bina Performansı\n0532 514 70 63 | info@onurozbay.com.tr | https://www.onurozbay.com.tr",
+    signatureHtml: "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"580\" bgcolor=\"#FFFFFF\" style=\"max-width:580px;width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;border:1px solid #CBD5E1;border-radius:12px;\"><tr><td colspan=\"3\" style=\"padding:0;font-size:0;line-height:0;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;\"><tr><td width=\"42%\" height=\"4\" bgcolor=\"#0B2239\" style=\"height:4px;background-color:#0B2239;font-size:0;line-height:0;border-top-left-radius:11px;\">&nbsp;</td><td width=\"34%\" height=\"4\" bgcolor=\"#1E40AF\" style=\"height:4px;background-color:#1E40AF;font-size:0;line-height:0;\">&nbsp;</td><td width=\"24%\" height=\"4\" bgcolor=\"#0F766E\" style=\"height:4px;background-color:#0F766E;font-size:0;line-height:0;border-top-right-radius:11px;\">&nbsp;</td></tr></table></td></tr><tr><td valign=\"top\" width=\"114\" style=\"width:114px;padding:18px 10px 14px 18px;\"><a href=\"https://www.onurozbay.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;display:block;\"><img src=\"https://www.onurozbay.com.tr/assets/img/onur-ozbay-avatar.jpg\" alt=\"Doç. Dr. Onur Özbay\" width=\"94\" height=\"94\" style=\"display:block;width:94px;height:94px;border-radius:14px;border:2px solid #E2E8F0;outline:none;text-decoration:none;\"></a></td><td width=\"2\" bgcolor=\"#1E40AF\" style=\"width:2px;background-color:#1E40AF;font-size:0;line-height:0;padding:0;\">&nbsp;</td><td valign=\"top\" style=\"padding:16px 18px 14px 16px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;\"><tr><td valign=\"top\"><div style=\"font-size:18px;font-weight:700;color:#0B2239;line-height:1.2;letter-spacing:-0.01em;\">Doç. Dr. Onur Özbay</div><div style=\"font-size:12px;font-weight:700;color:#1E40AF;line-height:1.35;margin-top:3px;\">Afet Yönetimi, Risk Analizi &amp; Bina Performansı</div><div style=\"font-size:11px;color:#334155;line-height:1.4;margin-top:3px;\">Akademisyen &middot; Jeoloji Mühendisi &middot; A Sınıfı İSG Uzmanı</div><div style=\"font-size:10.5px;color:#0F766E;font-weight:600;line-height:1.4;margin-top:2px;\">BCU Bölüm Başkanı &middot; ADAFED Başkanı &middot; ONOVA Kurucusu</div></td><td valign=\"top\" align=\"right\" width=\"96\" style=\"width:96px;padding-left:8px;\"><a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;display:inline-block;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:6px;padding:4px 6px;\"><img src=\"https://www.onurozbay.com.tr/assets/img/onova-akademi-logo.png\" alt=\"ONOVA Akademi\" width=\"84\" height=\"20\" style=\"display:block;width:84px;height:20px;border:0;outline:none;text-decoration:none;\"></a></td></tr></table><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;margin-top:10px;border-top:1px solid #E2E8F0;\"><tr><td style=\"padding:8px 0 0 0;font-size:11.5px;line-height:1.68;color:#1E293B;\"><strong style=\"color:#0B2239;\">T:</strong>&nbsp;<a href=\"tel:+905325147063\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">0532 514 70 63</a>&nbsp;&nbsp;<span style=\"color:#94A3B8;\">|</span>&nbsp;&nbsp;<a href=\"https://wa.me/905325147063\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F766E;text-decoration:none;font-weight:700;\">WhatsApp</a><br><strong style=\"color:#0B2239;\">E:</strong>&nbsp;<a href=\"mailto:info@onurozbay.com.tr\" style=\"color:#1E40AF;text-decoration:none;font-weight:600;\">info@onurozbay.com.tr</a><br><strong style=\"color:#0B2239;\">W:</strong>&nbsp;<a href=\"https://www.onurozbay.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">www.onurozbay.com.tr</a>&nbsp;&nbsp;<span style=\"color:#94A3B8;\">&middot;</span>&nbsp;&nbsp;<a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#334155;text-decoration:none;\">www.onovaakademi.com.tr</a><br><strong style=\"color:#0B2239;\">Adana:</strong>&nbsp;<span style=\"color:#334155;\">Turgut Özal Blv. 102/3, 01170 Çukurova</span><br><strong style=\"color:#0B2239;\">İstanbul:</strong>&nbsp;<span style=\"color:#334155;\">Global Plaza No:69/1-2-3, Ümraniye</span></td></tr></table><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;margin-top:11px;\"><tr><td bgcolor=\"#1E40AF\" style=\"background-color:#1E40AF;border-radius:6px;padding:6px 12px;\"><a href=\"https://www.onurozbay.com.tr/iletisim\" target=\"_blank\" rel=\"noopener\" style=\"font-size:11px;font-weight:700;color:#FFFFFF;text-decoration:none;display:inline-block;\">Görüşme Planla &rarr;</a></td><td width=\"8\" style=\"width:8px;font-size:0;\">&nbsp;</td><td bgcolor=\"#F1F5F9\" style=\"background-color:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:5px 12px;\"><a href=\"https://www.onurozbay.com.tr/yayinlar\" target=\"_blank\" rel=\"noopener\" style=\"font-size:11px;font-weight:700;color:#0B2239;text-decoration:none;display:inline-block;\">Yayınlar &amp; PDF Kütüphanesi</a></td></tr></table></td></tr><tr><td colspan=\"3\" bgcolor=\"#F8FAFC\" style=\"background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:8px 18px;font-size:9.5px;line-height:1.45;color:#475569;border-bottom-left-radius:11px;border-bottom-right-radius:11px;\">Bu e-posta ve ekleri gizli olup yalnızca belirtilen alıcıya özeldir. Hatalı ulaştıysa lütfen göndereni bilgilendirip iletiyi siliniz. &middot; <a href=\"https://www.onurozbay.com.tr/kvkk\" target=\"_blank\" rel=\"noopener\" style=\"color:#1E40AF;text-decoration:none;\">KVKK Aydınlatma Metni</a></td></tr></table>",
+    signatureReplyHtml: "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"520\" bgcolor=\"#FFFFFF\" style=\"max-width:520px;width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;\"><tr><td width=\"3\" bgcolor=\"#1E40AF\" style=\"width:3px;background-color:#1E40AF;font-size:0;line-height:0;\">&nbsp;</td><td style=\"padding:2px 0 2px 12px;font-size:11.5px;line-height:1.5;color:#1E293B;\"><strong style=\"font-size:13px;color:#0B2239;\">Doç. Dr. Onur Özbay</strong> <span style=\"color:#475569;\">&middot; Afet Yönetimi &amp; Bina Performansı</span><br><a href=\"tel:+905325147063\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">0532 514 70 63</a> &nbsp;|&nbsp; <a href=\"mailto:info@onurozbay.com.tr\" style=\"color:#1E40AF;text-decoration:none;font-weight:600;\">info@onurozbay.com.tr</a> &nbsp;|&nbsp; <a href=\"https://www.onurozbay.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F766E;text-decoration:none;font-weight:600;\">www.onurozbay.com.tr</a></td></tr></table>",
     autoReplyEnabled: false,
     autoReplySubject: "Talebiniz Alındı — Doç. Dr. Onur Özbay",
     autoReplyBody: "Merhaba,\n\nE-postanız tarafımıza ulaşmıştır. En kısa sürede dönüş yapılacaktır.\n\nSaygılarımızla,\nDoç. Dr. Onur Özbay\nhttps://www.onurozbay.com.tr",
@@ -42,7 +42,7 @@ const DEFAULT_ACCOUNTS = [
     summary: { ok: false, inboxTotal: 0, inboxUnseen: 0, usedMb: 0 },
   },
   {
-    id: "onova_info",
+    id: "info",
     email: "info@onovaakademi.com.tr",
     displayName: "ONOVA Akademi",
     department: "Eğitim & Kurumsal Akademi",
@@ -60,10 +60,10 @@ const DEFAULT_ACCOUNTS = [
     credentialSource: "Henüz bağlanmadı (Cloud Functions gerekli)",
     allowedRoles: ["super_admin", "admin"],
     signatureEnabled: true,
-    signatureText: "ONOVA Afet ve Risk Akademisi\nT: 0532 514 70 63 | E: info@onovaakademi.com.tr\nW: https://www.onurozbay.com.tr · https://www.onova.com.tr",
-    signatureReplyText: "ONOVA Akademi · 0532 514 70 63 · info@onovaakademi.com.tr",
-    signatureHtml: "",
-    signatureReplyHtml: "",
+    signatureText: "ONOVA Afet ve Risk Akademisi\nHer An Hazır, Her Durumda Güvende!\nKurumsal Eğitim, Tatbikat & Risk Danışmanlığı\nT: 0532 514 70 63 | WhatsApp: https://wa.me/905325147063\nE: info@onovaakademi.com.tr\nW: https://www.onovaakademi.com.tr · https://www.onurozbay.com.tr\nAdana: Turgut Özal Blv. 102/3, Çukurova\nİstanbul: Global Plaza No:69/1-2-3, Ümraniye",
+    signatureReplyText: "ONOVA Afet ve Risk Akademisi · Her An Hazır, Her Durumda Güvende!\n0532 514 70 63 | info@onovaakademi.com.tr | https://www.onovaakademi.com.tr",
+    signatureHtml: "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"580\" bgcolor=\"#FFFFFF\" style=\"max-width:580px;width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;border:1px solid #CBD5E1;border-radius:12px;\"><tr><td colspan=\"3\" style=\"padding:0;font-size:0;line-height:0;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;\"><tr><td width=\"40%\" height=\"4\" bgcolor=\"#0F172A\" style=\"height:4px;background-color:#0F172A;font-size:0;line-height:0;border-top-left-radius:11px;\">&nbsp;</td><td width=\"30%\" height=\"4\" bgcolor=\"#F59E0B\" style=\"height:4px;background-color:#F59E0B;font-size:0;line-height:0;\">&nbsp;</td><td width=\"30%\" height=\"4\" bgcolor=\"#0F766E\" style=\"height:4px;background-color:#0F766E;font-size:0;line-height:0;border-top-right-radius:11px;\">&nbsp;</td></tr></table></td></tr><tr><td valign=\"middle\" align=\"center\" width=\"184\" bgcolor=\"#FFFFFF\" style=\"width:184px;background-color:#FFFFFF;padding:18px 14px 14px 18px;\"><a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;display:inline-block;\"><img src=\"https://www.onurozbay.com.tr/assets/img/onova-akademi-logo.png\" alt=\"ONOVA Akademi\" width=\"152\" height=\"36\" style=\"display:block;width:152px;height:36px;border:0;outline:none;text-decoration:none;margin:0 auto;\"></a><div style=\"margin-top:10px;background-color:#FFFBEB;border:1px solid #FDE68A;border-radius:999px;padding:4px 9px;font-size:9.5px;font-weight:700;color:#92400E;line-height:1.25;text-align:center;\">Her An Hazır,<br>Her Durumda Güvende!</div></td><td width=\"3\" bgcolor=\"#F59E0B\" style=\"width:3px;background-color:#F59E0B;font-size:0;line-height:0;padding:0;\">&nbsp;</td><td valign=\"top\" style=\"padding:16px 18px 14px 16px;\"><div style=\"font-size:17px;font-weight:700;color:#0F172A;line-height:1.2;letter-spacing:-0.01em;\">ONOVA Afet ve Risk Akademisi</div><div style=\"font-size:12px;font-weight:700;color:#0F766E;line-height:1.35;margin-top:3px;\">Kurumsal Eğitim, Tatbikat &amp; Risk Danışmanlığı</div><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;margin-top:10px;border-top:1px solid #E2E8F0;\"><tr><td style=\"padding:8px 0 0 0;font-size:11.5px;line-height:1.68;color:#1E293B;\"><strong style=\"color:#0F172A;\">T:</strong>&nbsp;<a href=\"tel:+905325147063\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">0532 514 70 63</a>&nbsp;&nbsp;<span style=\"color:#94A3B8;\">|</span>&nbsp;&nbsp;<a href=\"https://wa.me/905325147063\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F766E;text-decoration:none;font-weight:700;\">WhatsApp Destek</a><br><strong style=\"color:#0F172A;\">E:</strong>&nbsp;<a href=\"mailto:info@onovaakademi.com.tr\" style=\"color:#1E40AF;text-decoration:none;font-weight:600;\">info@onovaakademi.com.tr</a><br><strong style=\"color:#0F172A;\">W:</strong>&nbsp;<a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">www.onovaakademi.com.tr</a>&nbsp;&nbsp;<span style=\"color:#94A3B8;\">&middot;</span>&nbsp;&nbsp;<a href=\"https://www.onurozbay.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#334155;text-decoration:none;\">www.onurozbay.com.tr</a><br><strong style=\"color:#0F172A;\">Adana:</strong>&nbsp;<span style=\"color:#334155;\">Turgut Özal Blv. 102/3, Çukurova</span><br><strong style=\"color:#0F172A;\">İstanbul:</strong>&nbsp;<span style=\"color:#334155;\">Global Plaza No:69/1-2-3, Ümraniye</span></td></tr></table><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;margin-top:11px;\"><tr><td bgcolor=\"#0F172A\" style=\"background-color:#0F172A;border-radius:6px;padding:6px 12px;\"><a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"font-size:11px;font-weight:700;color:#FFFFFF;text-decoration:none;display:inline-block;\">Kurumsal Eğitim &amp; Teklif &rarr;</a></td><td width=\"8\" style=\"width:8px;font-size:0;\">&nbsp;</td><td bgcolor=\"#CCFBF1\" style=\"background-color:#CCFBF1;border:1px solid #0F766E;border-radius:6px;padding:5px 12px;\"><a href=\"https://wa.me/905325147063\" target=\"_blank\" rel=\"noopener\" style=\"font-size:11px;font-weight:700;color:#115E59;text-decoration:none;display:inline-block;\">WhatsApp Hattı</a></td></tr></table></td></tr><tr><td colspan=\"3\" bgcolor=\"#F8FAFC\" style=\"background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:8px 18px;font-size:9.5px;line-height:1.45;color:#475569;border-bottom-left-radius:11px;border-bottom-right-radius:11px;\"><strong style=\"color:#0F172A;\">Uzmanlıklar:</strong> Afet Yönetim Sistemi &middot; Bina Performans Analizi (TBDY 2018) &middot; İSG &middot; Kriz Simülasyonu<br>Bu e-posta gizlidir ve yalnızca muhatabına gönderilmiştir. Hatalı ulaştıysa lütfen bildirip siliniz.</td></tr></table>",
+    signatureReplyHtml: "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"520\" bgcolor=\"#FFFFFF\" style=\"max-width:520px;width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;\"><tr><td width=\"3\" bgcolor=\"#F59E0B\" style=\"width:3px;background-color:#F59E0B;font-size:0;line-height:0;\">&nbsp;</td><td style=\"padding:2px 0 2px 12px;font-size:11.5px;line-height:1.5;color:#1E293B;\"><strong style=\"font-size:13px;color:#0F172A;\">ONOVA Afet ve Risk Akademisi</strong> <span style=\"color:#0F766E;font-weight:600;\">&middot; Her An Hazır, Her Durumda Güvende!</span><br><a href=\"tel:+905325147063\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">0532 514 70 63</a> &nbsp;|&nbsp; <a href=\"mailto:info@onovaakademi.com.tr\" style=\"color:#1E40AF;text-decoration:none;font-weight:600;\">info@onovaakademi.com.tr</a> &nbsp;|&nbsp; <a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F766E;text-decoration:none;font-weight:600;\">www.onovaakademi.com.tr</a></td></tr></table>",
     autoReplyEnabled: false,
     autoReplySubject: "Talebiniz Alındı — ONOVA Akademi",
     autoReplyBody: "Merhaba,\n\nONOVA Akademi'ye ulaştığınız için teşekkür ederiz. Ekibimiz en kısa sürede yanıt verecektir.\n\nİyi çalışmalar dileriz.",
@@ -140,7 +140,7 @@ const DEFAULT_AI_PROFILES = [
     rules: "Kesin fiyat veya yapısal dayanıklılık garantisi verilmez; saha incelemesi ve proje bilgisi istenir. Profesyonel, sade ve bilimsel ton kullanılır.",
     approvedCatalog: "Bina Performans Analizi, İş Kazası Kök Neden Analizi, Afet Yönetim Sistemi, 3. Göz Denetimleri, Kurumsal Dayanıklılık, Risk Analizi ve Kriz Yönetimi, Patlamadan Korunma Dokümanı",
     signature: "Saygılarımızla,\nDoç. Dr. Onur Özbay\ninfo@onurozbay.com.tr · 0532 514 70 63",
-    boundAccountIds: ["onurozbay_info"],
+    boundAccountIds: ["onurozbay"],
   },
   {
     id: "onova-akademi",
@@ -149,7 +149,7 @@ const DEFAULT_AI_PROFILES = [
     rules: "Katılımcı sayısı, kurum sektörü ve tarih aralığı sorulur; onaylanmamış kesin ücret taahhüdü verilmez.",
     approvedCatalog: "Afet farkındalık eğitimleri, tatbikatlar, kriz simülasyonu, yangın/ilk yardım organizasyonu, kitap ve yayınlar",
     signature: "Saygılarımızla,\nONOVA Afet ve Risk Akademisi\ninfo@onovaakademi.com.tr · 0532 514 70 63",
-    boundAccountIds: ["onova_info"],
+    boundAccountIds: ["info"],
   },
 ];
 
@@ -157,12 +157,16 @@ const CONTACT_GROUPS = ["Müşteriler", "Kurumsal", "Akademi", "İş Ortakları"
 
 const SIG_PRESETS = {
   onur: {
-    text: "Doç. Dr. Onur Özbay\nAfet Yönetimi, Risk Analizi & Bina Performansı\nT: 0532 514 70 63 | WhatsApp: https://wa.me/905325147063\nE: info@onurozbay.com.tr\nW: https://www.onurozbay.com.tr · https://www.onova.com.tr\nAdana & İstanbul, Türkiye",
-    html: `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;border-collapse:collapse;font-family:Inter,Arial,sans-serif;color:#0F172A;background:#FFFFFF;"><tr><td colspan="2" style="padding:0 0 12px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td width="34%" height="3" bgcolor="#0F172A" style="height:3px;font-size:0;">&nbsp;</td><td width="33%" height="3" bgcolor="#1D4ED8" style="height:3px;font-size:0;">&nbsp;</td><td width="33%" height="3" bgcolor="#0F766E" style="height:3px;font-size:0;">&nbsp;</td></tr></table></td></tr><tr><td valign="top" style="border-left:3px solid #1D4ED8;padding:2px 0 4px 14px;"><div style="font-size:16px;font-weight:800;color:#0F172A;margin:0 0 2px 0;">Doç. Dr. Onur Özbay</div><div style="font-size:12px;font-weight:700;color:#1D4ED8;margin:0 0 4px 0;">Afet Yönetimi, Risk Analizi &amp; Bina Performansı</div><div style="font-size:11px;color:#64748B;margin:0 0 10px 0;">Jeoloji Mühendisi · A Sınıfı İş Güvenliği Uzmanı · ONOVA Akademi Kurucusu</div><div style="font-size:12px;line-height:1.7;color:#334155;"><strong>T:</strong> <a href="tel:+905325147063" style="color:#0F172A;text-decoration:none;font-weight:700;">0532 514 70 63</a> &nbsp;|&nbsp; <a href="https://wa.me/905325147063" style="color:#0F766E;text-decoration:none;font-weight:700;">WhatsApp</a><br><strong>E:</strong> <a href="mailto:info@onurozbay.com.tr" style="color:#1D4ED8;text-decoration:none;">info@onurozbay.com.tr</a><br><strong>W:</strong> <a href="https://www.onurozbay.com.tr" style="color:#0F172A;text-decoration:none;font-weight:700;">www.onurozbay.com.tr</a> &nbsp;·&nbsp; <a href="https://www.onova.com.tr" style="color:#475569;text-decoration:none;">www.onova.com.tr</a><br><strong>K:</strong> Çukurova / Adana · Ümraniye / İstanbul</div></td></tr></table>`,
+    text: "Doç. Dr. Onur Özbay\nAfet Yönetimi, Risk Analizi & Bina Performansı\nAkademisyen · Jeoloji Mühendisi · A Sınıfı İSG Uzmanı\nBCU Bölüm Başkanı · ADAFED Başkanı · ONOVA Kurucusu\nT: 0532 514 70 63 | WhatsApp: https://wa.me/905325147063\nE: info@onurozbay.com.tr\nW: https://www.onurozbay.com.tr · https://www.onovaakademi.com.tr\nAdana: Turgut Özal Blv. 102/3, 01170 Çukurova\nİstanbul: Global Plaza No:69/1-2-3, Ümraniye",
+    html: "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"580\" bgcolor=\"#FFFFFF\" style=\"max-width:580px;width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;border:1px solid #CBD5E1;border-radius:12px;\"><tr><td colspan=\"3\" style=\"padding:0;font-size:0;line-height:0;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;\"><tr><td width=\"42%\" height=\"4\" bgcolor=\"#0B2239\" style=\"height:4px;background-color:#0B2239;font-size:0;line-height:0;border-top-left-radius:11px;\">&nbsp;</td><td width=\"34%\" height=\"4\" bgcolor=\"#1E40AF\" style=\"height:4px;background-color:#1E40AF;font-size:0;line-height:0;\">&nbsp;</td><td width=\"24%\" height=\"4\" bgcolor=\"#0F766E\" style=\"height:4px;background-color:#0F766E;font-size:0;line-height:0;border-top-right-radius:11px;\">&nbsp;</td></tr></table></td></tr><tr><td valign=\"top\" width=\"114\" style=\"width:114px;padding:18px 10px 14px 18px;\"><a href=\"https://www.onurozbay.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;display:block;\"><img src=\"https://www.onurozbay.com.tr/assets/img/onur-ozbay-avatar.jpg\" alt=\"Doç. Dr. Onur Özbay\" width=\"94\" height=\"94\" style=\"display:block;width:94px;height:94px;border-radius:14px;border:2px solid #E2E8F0;outline:none;text-decoration:none;\"></a></td><td width=\"2\" bgcolor=\"#1E40AF\" style=\"width:2px;background-color:#1E40AF;font-size:0;line-height:0;padding:0;\">&nbsp;</td><td valign=\"top\" style=\"padding:16px 18px 14px 16px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;\"><tr><td valign=\"top\"><div style=\"font-size:18px;font-weight:700;color:#0B2239;line-height:1.2;letter-spacing:-0.01em;\">Doç. Dr. Onur Özbay</div><div style=\"font-size:12px;font-weight:700;color:#1E40AF;line-height:1.35;margin-top:3px;\">Afet Yönetimi, Risk Analizi &amp; Bina Performansı</div><div style=\"font-size:11px;color:#334155;line-height:1.4;margin-top:3px;\">Akademisyen &middot; Jeoloji Mühendisi &middot; A Sınıfı İSG Uzmanı</div><div style=\"font-size:10.5px;color:#0F766E;font-weight:600;line-height:1.4;margin-top:2px;\">BCU Bölüm Başkanı &middot; ADAFED Başkanı &middot; ONOVA Kurucusu</div></td><td valign=\"top\" align=\"right\" width=\"96\" style=\"width:96px;padding-left:8px;\"><a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;display:inline-block;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:6px;padding:4px 6px;\"><img src=\"https://www.onurozbay.com.tr/assets/img/onova-akademi-logo.png\" alt=\"ONOVA Akademi\" width=\"84\" height=\"20\" style=\"display:block;width:84px;height:20px;border:0;outline:none;text-decoration:none;\"></a></td></tr></table><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;margin-top:10px;border-top:1px solid #E2E8F0;\"><tr><td style=\"padding:8px 0 0 0;font-size:11.5px;line-height:1.68;color:#1E293B;\"><strong style=\"color:#0B2239;\">T:</strong>&nbsp;<a href=\"tel:+905325147063\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">0532 514 70 63</a>&nbsp;&nbsp;<span style=\"color:#94A3B8;\">|</span>&nbsp;&nbsp;<a href=\"https://wa.me/905325147063\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F766E;text-decoration:none;font-weight:700;\">WhatsApp</a><br><strong style=\"color:#0B2239;\">E:</strong>&nbsp;<a href=\"mailto:info@onurozbay.com.tr\" style=\"color:#1E40AF;text-decoration:none;font-weight:600;\">info@onurozbay.com.tr</a><br><strong style=\"color:#0B2239;\">W:</strong>&nbsp;<a href=\"https://www.onurozbay.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">www.onurozbay.com.tr</a>&nbsp;&nbsp;<span style=\"color:#94A3B8;\">&middot;</span>&nbsp;&nbsp;<a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#334155;text-decoration:none;\">www.onovaakademi.com.tr</a><br><strong style=\"color:#0B2239;\">Adana:</strong>&nbsp;<span style=\"color:#334155;\">Turgut Özal Blv. 102/3, 01170 Çukurova</span><br><strong style=\"color:#0B2239;\">İstanbul:</strong>&nbsp;<span style=\"color:#334155;\">Global Plaza No:69/1-2-3, Ümraniye</span></td></tr></table><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;margin-top:11px;\"><tr><td bgcolor=\"#1E40AF\" style=\"background-color:#1E40AF;border-radius:6px;padding:6px 12px;\"><a href=\"https://www.onurozbay.com.tr/iletisim\" target=\"_blank\" rel=\"noopener\" style=\"font-size:11px;font-weight:700;color:#FFFFFF;text-decoration:none;display:inline-block;\">Görüşme Planla &rarr;</a></td><td width=\"8\" style=\"width:8px;font-size:0;\">&nbsp;</td><td bgcolor=\"#F1F5F9\" style=\"background-color:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:5px 12px;\"><a href=\"https://www.onurozbay.com.tr/yayinlar\" target=\"_blank\" rel=\"noopener\" style=\"font-size:11px;font-weight:700;color:#0B2239;text-decoration:none;display:inline-block;\">Yayınlar &amp; PDF Kütüphanesi</a></td></tr></table></td></tr><tr><td colspan=\"3\" bgcolor=\"#F8FAFC\" style=\"background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:8px 18px;font-size:9.5px;line-height:1.45;color:#475569;border-bottom-left-radius:11px;border-bottom-right-radius:11px;\">Bu e-posta ve ekleri gizli olup yalnızca belirtilen alıcıya özeldir. Hatalı ulaştıysa lütfen göndereni bilgilendirip iletiyi siliniz. &middot; <a href=\"https://www.onurozbay.com.tr/kvkk\" target=\"_blank\" rel=\"noopener\" style=\"color:#1E40AF;text-decoration:none;\">KVKK Aydınlatma Metni</a></td></tr></table>",
+    replyText: "Doç. Dr. Onur Özbay · Afet Yönetimi & Bina Performansı\n0532 514 70 63 | info@onurozbay.com.tr | https://www.onurozbay.com.tr",
+    replyHtml: "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"520\" bgcolor=\"#FFFFFF\" style=\"max-width:520px;width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;\"><tr><td width=\"3\" bgcolor=\"#1E40AF\" style=\"width:3px;background-color:#1E40AF;font-size:0;line-height:0;\">&nbsp;</td><td style=\"padding:2px 0 2px 12px;font-size:11.5px;line-height:1.5;color:#1E293B;\"><strong style=\"font-size:13px;color:#0B2239;\">Doç. Dr. Onur Özbay</strong> <span style=\"color:#475569;\">&middot; Afet Yönetimi &amp; Bina Performansı</span><br><a href=\"tel:+905325147063\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">0532 514 70 63</a> &nbsp;|&nbsp; <a href=\"mailto:info@onurozbay.com.tr\" style=\"color:#1E40AF;text-decoration:none;font-weight:600;\">info@onurozbay.com.tr</a> &nbsp;|&nbsp; <a href=\"https://www.onurozbay.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F766E;text-decoration:none;font-weight:600;\">www.onurozbay.com.tr</a></td></tr></table>",
   },
   onova: {
-    text: "ONOVA Afet ve Risk Akademisi\nEğitim, Danışmanlık & Kurumsal Dayanıklılık\nT: 0532 514 70 63 | WhatsApp: https://wa.me/905325147063\nE: info@onovaakademi.com.tr\nW: https://www.onova.com.tr · https://www.onurozbay.com.tr\nAdana & İstanbul, Türkiye",
-    html: `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;border-collapse:collapse;font-family:Inter,Arial,sans-serif;color:#0F172A;background:#FFFFFF;"><tr><td colspan="2" style="padding:0 0 12px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td width="50%" height="3" bgcolor="#0F766E" style="height:3px;font-size:0;">&nbsp;</td><td width="50%" height="3" bgcolor="#1D4ED8" style="height:3px;font-size:0;">&nbsp;</td></tr></table></td></tr><tr><td valign="top" style="border-left:3px solid #0F766E;padding:2px 0 4px 14px;"><div style="font-size:16px;font-weight:800;color:#0F172A;margin:0 0 2px 0;">ONOVA Afet ve Risk Akademisi</div><div style="font-size:12px;font-weight:700;color:#0F766E;margin:0 0 8px 0;">Her An Hazır, Her Durumda Güvende!</div><div style="font-size:12px;line-height:1.7;color:#334155;"><strong>T:</strong> <a href="tel:+905325147063" style="color:#0F172A;text-decoration:none;font-weight:700;">0532 514 70 63</a> &nbsp;|&nbsp; <a href="https://wa.me/905325147063" style="color:#0F766E;text-decoration:none;font-weight:700;">WhatsApp</a><br><strong>E:</strong> <a href="mailto:info@onovaakademi.com.tr" style="color:#1D4ED8;text-decoration:none;">info@onovaakademi.com.tr</a><br><strong>W:</strong> <a href="https://www.onova.com.tr" style="color:#0F172A;text-decoration:none;font-weight:700;">www.onova.com.tr</a> &nbsp;·&nbsp; <a href="https://www.onurozbay.com.tr" style="color:#475569;text-decoration:none;">www.onurozbay.com.tr</a><br><strong>K:</strong> Adana &amp; İstanbul, Türkiye</div></td></tr></table>`,
+    text: "ONOVA Afet ve Risk Akademisi\nHer An Hazır, Her Durumda Güvende!\nKurumsal Eğitim, Tatbikat & Risk Danışmanlığı\nT: 0532 514 70 63 | WhatsApp: https://wa.me/905325147063\nE: info@onovaakademi.com.tr\nW: https://www.onovaakademi.com.tr · https://www.onurozbay.com.tr\nAdana: Turgut Özal Blv. 102/3, Çukurova\nİstanbul: Global Plaza No:69/1-2-3, Ümraniye",
+    html: "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"580\" bgcolor=\"#FFFFFF\" style=\"max-width:580px;width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;border:1px solid #CBD5E1;border-radius:12px;\"><tr><td colspan=\"3\" style=\"padding:0;font-size:0;line-height:0;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;\"><tr><td width=\"40%\" height=\"4\" bgcolor=\"#0F172A\" style=\"height:4px;background-color:#0F172A;font-size:0;line-height:0;border-top-left-radius:11px;\">&nbsp;</td><td width=\"30%\" height=\"4\" bgcolor=\"#F59E0B\" style=\"height:4px;background-color:#F59E0B;font-size:0;line-height:0;\">&nbsp;</td><td width=\"30%\" height=\"4\" bgcolor=\"#0F766E\" style=\"height:4px;background-color:#0F766E;font-size:0;line-height:0;border-top-right-radius:11px;\">&nbsp;</td></tr></table></td></tr><tr><td valign=\"middle\" align=\"center\" width=\"184\" bgcolor=\"#FFFFFF\" style=\"width:184px;background-color:#FFFFFF;padding:18px 14px 14px 18px;\"><a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;display:inline-block;\"><img src=\"https://www.onurozbay.com.tr/assets/img/onova-akademi-logo.png\" alt=\"ONOVA Akademi\" width=\"152\" height=\"36\" style=\"display:block;width:152px;height:36px;border:0;outline:none;text-decoration:none;margin:0 auto;\"></a><div style=\"margin-top:10px;background-color:#FFFBEB;border:1px solid #FDE68A;border-radius:999px;padding:4px 9px;font-size:9.5px;font-weight:700;color:#92400E;line-height:1.25;text-align:center;\">Her An Hazır,<br>Her Durumda Güvende!</div></td><td width=\"3\" bgcolor=\"#F59E0B\" style=\"width:3px;background-color:#F59E0B;font-size:0;line-height:0;padding:0;\">&nbsp;</td><td valign=\"top\" style=\"padding:16px 18px 14px 16px;\"><div style=\"font-size:17px;font-weight:700;color:#0F172A;line-height:1.2;letter-spacing:-0.01em;\">ONOVA Afet ve Risk Akademisi</div><div style=\"font-size:12px;font-weight:700;color:#0F766E;line-height:1.35;margin-top:3px;\">Kurumsal Eğitim, Tatbikat &amp; Risk Danışmanlığı</div><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;margin-top:10px;border-top:1px solid #E2E8F0;\"><tr><td style=\"padding:8px 0 0 0;font-size:11.5px;line-height:1.68;color:#1E293B;\"><strong style=\"color:#0F172A;\">T:</strong>&nbsp;<a href=\"tel:+905325147063\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">0532 514 70 63</a>&nbsp;&nbsp;<span style=\"color:#94A3B8;\">|</span>&nbsp;&nbsp;<a href=\"https://wa.me/905325147063\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F766E;text-decoration:none;font-weight:700;\">WhatsApp Destek</a><br><strong style=\"color:#0F172A;\">E:</strong>&nbsp;<a href=\"mailto:info@onovaakademi.com.tr\" style=\"color:#1E40AF;text-decoration:none;font-weight:600;\">info@onovaakademi.com.tr</a><br><strong style=\"color:#0F172A;\">W:</strong>&nbsp;<a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">www.onovaakademi.com.tr</a>&nbsp;&nbsp;<span style=\"color:#94A3B8;\">&middot;</span>&nbsp;&nbsp;<a href=\"https://www.onurozbay.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#334155;text-decoration:none;\">www.onurozbay.com.tr</a><br><strong style=\"color:#0F172A;\">Adana:</strong>&nbsp;<span style=\"color:#334155;\">Turgut Özal Blv. 102/3, Çukurova</span><br><strong style=\"color:#0F172A;\">İstanbul:</strong>&nbsp;<span style=\"color:#334155;\">Global Plaza No:69/1-2-3, Ümraniye</span></td></tr></table><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;margin-top:11px;\"><tr><td bgcolor=\"#0F172A\" style=\"background-color:#0F172A;border-radius:6px;padding:6px 12px;\"><a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"font-size:11px;font-weight:700;color:#FFFFFF;text-decoration:none;display:inline-block;\">Kurumsal Eğitim &amp; Teklif &rarr;</a></td><td width=\"8\" style=\"width:8px;font-size:0;\">&nbsp;</td><td bgcolor=\"#CCFBF1\" style=\"background-color:#CCFBF1;border:1px solid #0F766E;border-radius:6px;padding:5px 12px;\"><a href=\"https://wa.me/905325147063\" target=\"_blank\" rel=\"noopener\" style=\"font-size:11px;font-weight:700;color:#115E59;text-decoration:none;display:inline-block;\">WhatsApp Hattı</a></td></tr></table></td></tr><tr><td colspan=\"3\" bgcolor=\"#F8FAFC\" style=\"background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:8px 18px;font-size:9.5px;line-height:1.45;color:#475569;border-bottom-left-radius:11px;border-bottom-right-radius:11px;\"><strong style=\"color:#0F172A;\">Uzmanlıklar:</strong> Afet Yönetim Sistemi &middot; Bina Performans Analizi (TBDY 2018) &middot; İSG &middot; Kriz Simülasyonu<br>Bu e-posta gizlidir ve yalnızca muhatabına gönderilmiştir. Hatalı ulaştıysa lütfen bildirip siliniz.</td></tr></table>",
+    replyText: "ONOVA Afet ve Risk Akademisi · Her An Hazır, Her Durumda Güvende!\n0532 514 70 63 | info@onovaakademi.com.tr | https://www.onovaakademi.com.tr",
+    replyHtml: "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"520\" bgcolor=\"#FFFFFF\" style=\"max-width:520px;width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;\"><tr><td width=\"3\" bgcolor=\"#F59E0B\" style=\"width:3px;background-color:#F59E0B;font-size:0;line-height:0;\">&nbsp;</td><td style=\"padding:2px 0 2px 12px;font-size:11.5px;line-height:1.5;color:#1E293B;\"><strong style=\"font-size:13px;color:#0F172A;\">ONOVA Afet ve Risk Akademisi</strong> <span style=\"color:#0F766E;font-weight:600;\">&middot; Her An Hazır, Her Durumda Güvende!</span><br><a href=\"tel:+905325147063\" style=\"color:#0F172A;text-decoration:none;font-weight:600;\">0532 514 70 63</a> &nbsp;|&nbsp; <a href=\"mailto:info@onovaakademi.com.tr\" style=\"color:#1E40AF;text-decoration:none;font-weight:600;\">info@onovaakademi.com.tr</a> &nbsp;|&nbsp; <a href=\"https://www.onovaakademi.com.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:#0F766E;text-decoration:none;font-weight:600;\">www.onovaakademi.com.tr</a></td></tr></table>",
   },
 };
 
@@ -234,34 +238,86 @@ function downloadText(filename, text, type = "text/plain;charset=utf-8") {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
-function stripRemoteImages(html) {
-  let blockedCount = 0;
-  const cleaned = String(html || "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<img\b([^>]*?)src=(["'])(https?:\/\/[^"']+)\2([^>]*)>/gi, () => {
-      blockedCount += 1;
-      return `<span style="display:inline-block;padding:2px 8px;margin:2px 0;background:#F1F5F9;border:1px dashed #CBD5E1;border-radius:6px;font-size:11px;color:#475569;">[Görsel engellendi]</span>`;
-    });
-  return { html: cleaned, blockedCount };
+function isSafeInlineUrl(rawUrl, attrName, blockRemote = false) {
+  const s = String(rawUrl || "").trim();
+  if (!s) return false;
+  if (s.startsWith("#")) return true;
+  if (s.startsWith("/") && !s.startsWith("//")) return true;
+  if (attrName === "src" && /^data:image\/(?:png|jpeg|jpg|gif|webp);base64,/i.test(s)) return true;
+  if (blockRemote && (attrName === "src") && /^(?:https?:)?\/\//i.test(s)) return false;
+  if (/^(?:https?:|mailto:|tel:|cid:)/i.test(s)) return true;
+  return false;
 }
 
-function renderShadowBody(hostEl, message, mode = "html", allowRemote = false, dark = false) {
+function sanitizeRichHtml(rawHtml, { blockRemote = false } = {}) {
+  let blockedCount = 0;
+  const docParsed = new DOMParser().parseFromString(String(rawHtml || ""), "text/html");
+  docParsed.querySelectorAll("script,iframe,frame,frameset,object,embed,form,input,button,textarea,select,option,link,meta,base,style,svg,math,template,noscript,applet").forEach((el) => el.remove());
+
+  const walker = docParsed.createTreeWalker(docParsed.body, NodeFilter.SHOW_ELEMENT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  for (const el of nodes) {
+    if (!el.parentNode) continue;
+    const tag = el.tagName.toLowerCase();
+    for (const attr of [...el.attributes]) {
+      const name = attr.name.toLowerCase();
+      const val = attr.value || "";
+      if (name.startsWith("on") || name === "srcdoc" || name === "formaction" || name === "action" || name === "xlink:href" || name === "background") {
+        if (name === "background" && blockRemote && /^(?:https?:)?\/\//i.test(val.trim())) blockedCount += 1;
+        el.removeAttribute(attr.name);
+        continue;
+      }
+      if (name === "href" || name === "src" || name === "cite") {
+        if (tag === "img" && name === "src" && blockRemote && /^(?:https?:)?\/\//i.test(val.trim())) {
+          blockedCount += 1;
+          const badge = docParsed.createElement("span");
+          badge.setAttribute("style", "display:inline-block;padding:2px 8px;margin:2px 0;background:#F1F5F9;border:1px dashed #CBD5E1;border-radius:6px;font-size:11px;color:#475569;");
+          badge.textContent = "[Görsel engellendi]";
+          el.replaceWith(badge);
+          break;
+        }
+        if (!isSafeInlineUrl(val, name, blockRemote)) {
+          el.removeAttribute(attr.name);
+        } else if (tag === "a" && name === "href" && /^https?:/i.test(val.trim())) {
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener noreferrer");
+        }
+      }
+      if (name === "style") {
+        let css = val.replace(/expression\s*\(|javascript:|vbscript:|@import/gi, "");
+        if (blockRemote) {
+          css = css.replace(/url\s*\(\s*(['"]?)(?:https?:)?\/\/[^)]*\1\s*\)/gi, () => {
+            blockedCount += 1;
+            return "none";
+          });
+        }
+        el.setAttribute("style", css);
+      }
+    }
+  }
+  return { html: docParsed.body.innerHTML, blockedCount };
+}
+
+function stripRemoteImages(html) {
+  return sanitizeRichHtml(html, { blockRemote: true });
+}
+
+function renderShadowBody(hostEl, message, mode = "html", allowRemote = false, dark = false, fontScale = 100) {
   if (!hostEl) return { blockedCount: 0 };
   const shadow = hostEl.shadowRoot || hostEl.attachShadow({ mode: "open" });
+  const px = Math.round((13.5 * Math.min(150, Math.max(85, Number(fontScale || 100)))) / 100 * 10) / 10;
   let blockedCount = 0;
   let content = "";
   if (mode === "text" || !message.html) {
-    content = `<pre style="white-space:pre-wrap;font-family:inherit;margin:0;color:${dark ? "#E2E8F0" : "#1E293B"};font-size:13.5px;line-height:1.65;">${esc(message.text || "(İçerik metni bulunmuyor)")}</pre>`;
+    content = `<pre style="white-space:pre-wrap;font-family:inherit;margin:0;color:${dark ? "#E2E8F0" : "#1E293B"};font-size:${px}px;line-height:1.68;">${esc(message.text || "(İçerik metni bulunmuyor)")}</pre>`;
   } else {
-    if (!allowRemote) {
-      const stripped = stripRemoteImages(message.html);
-      content = stripped.html;
-      blockedCount = stripped.blockedCount;
-    } else {
-      content = String(message.html).replace(/<script[\s\S]*?<\/script>/gi, "");
-    }
+    const sanitized = sanitizeRichHtml(message.html, { blockRemote: !allowRemote });
+    content = sanitized.html;
+    blockedCount = sanitized.blockedCount;
   }
-  shadow.innerHTML = `<style>:host{display:block;width:100%;overflow-x:auto;}*{box-sizing:border-box;max-width:100%;}img{max-width:100%;height:auto;}table{max-width:100%;border-collapse:collapse;}a{color:${dark ? "#60A5FA" : "#1D4ED8"};}blockquote{border-left:3px solid #94A3B8;margin:8px 0;padding:4px 12px;color:${dark ? "#CBD5E1" : "#475569"};}</style><div style="font-family:Inter,system-ui,sans-serif;font-size:13.5px;line-height:1.65;color:${dark ? "#E2E8F0" : "#1E293B"};">${content}</div>`;
+  shadow.innerHTML = `<style>:host{display:block;width:100%;overflow-x:auto;}*{box-sizing:border-box;max-width:100%;}img{max-width:100%;height:auto;}table{max-width:100%;border-collapse:collapse;}a{color:${dark ? "#60A5FA" : "#1D4ED8"};}blockquote{border-left:3px solid #94A3B8;margin:8px 0;padding:4px 12px;color:${dark ? "#CBD5E1" : "#475569"};}</style><div style="font-family:Inter,system-ui,sans-serif;font-size:${px}px;line-height:1.68;color:${dark ? "#E2E8F0" : "#1E293B"};">${content}</div>`;
   return { blockedCount };
 }
 
@@ -428,6 +484,7 @@ export function createMailCenter({
   app,
   db,
   toast,
+  initialAccounts = [],
   getSubmissions,
   getCurrentUser,
   getIsAdmin,
@@ -436,12 +493,23 @@ export function createMailCenter({
   onUnreadChange,
   onNewMail,
 }) {
-  const callable = httpsCallable(getFunctions(app, "europe-west1"), "onurozbayMail");
+  const callable = httpsCallable(getFunctions(app, "europe-west1"), "onovaakademiMail");
   const canManage = () => {
     if (typeof getIsSuperAdmin === "function" && getIsSuperAdmin()) return true;
     if (typeof getIsAdmin === "function" && getIsAdmin()) return true;
     return true;
   };
+  const mergeAccounts = (rows = []) => {
+    const accMap = new Map();
+    DEFAULT_ACCOUNTS.forEach((a) => accMap.set(a.id, { ...a }));
+    rows.forEach((row) => {
+      if (!row?.id) return;
+      const prev = accMap.get(row.id) || { summary: { ok: false, inboxTotal: 0, inboxUnseen: 0, usedMb: 0 }, allowedRoles: ["super_admin", "admin"], hasCredentials: false };
+      accMap.set(row.id, { ...prev, ...row, id: row.id });
+    });
+    return [...accMap.values()];
+  };
+  let preseededAccounts = Array.isArray(initialAccounts) && initialAccounts.length > 0;
 
   const state = {
     initialized: false,
@@ -453,7 +521,7 @@ export function createMailCenter({
     accountErrors: [],
     masterKeyConfigured: false,
     wsTab: "mailbox", // mailbox | forms | drafts | contacts | templates | rules | forwarding | archive | tracking | ai | automation | settings
-    accounts: DEFAULT_ACCOUNTS.map((a) => ({ ...a })),
+    accounts: mergeAccounts(initialAccounts),
     activeAccountId: "all",
     activeFolder: "INBOX",
     folders: [],
@@ -470,7 +538,12 @@ export function createMailCenter({
     advBefore: "",
     page: 1,
     total: 0,
+    totalPages: 1,
+    hasMore: false,
     unseen: 0,
+    fullscreenReader: false,
+    quickReplyText: "",
+    sortBy: "newest", // newest | oldest | unread | attachments
     messages: [],
     selectedKeys: new Set(),
     activeMessageKey: "",
@@ -507,6 +580,9 @@ export function createMailCenter({
       pinnedKeys: [],
       snoozedMap: {}, // key -> epoch ms
       customFolders: {}, // accountId -> string[]
+      layout: "3col", // 3col | split | focus
+      hideFolders: false,
+      fontScale: 100,
     },
     editingAccountId: DEFAULT_ACCOUNTS[0].id,
     showAddAccount: false,
@@ -530,9 +606,9 @@ export function createMailCenter({
       return data;
     } catch (err) {
       const msg = String(err?.message || "E-posta sunucusuna ulaşılamadı.");
-      if (/not-found|unavailable|internal|CORS|Failed to fetch|network/i.test(msg + " " + (err?.code || ""))) {
+      if (/not-found|unavailable|CORS|Failed to fetch|network/i.test(msg + " " + (err?.code || ""))) {
         state.backendStatus = "offline";
-        state.backendMessage = "Canlı IMAP/SMTP köprüsü (`onurozbayMail` Cloud Function) henüz yayınlanmamış. Firebase `onova-9bf07` projesi Blaze planına alınıp `functions-mail/` yayınlandığında ve `.com.tr` DNS/MX kayıtları aktif olduğunda canlı posta kutusu anında bağlanır.";
+        state.backendMessage = "Ortak IMAP/SMTP köprüsü (`onovaakademiMail` Cloud Function) şu anda ulaşılamaz durumda. Lütfen bağlantınızı kontrol edip Yenile'ye basın.";
       }
       throw new Error(msg.replace(/^FirebaseError:\s*/i, ""));
     }
@@ -595,61 +671,88 @@ export function createMailCenter({
     if (typeof onUnreadChange === "function") onUnreadChange(total);
   }
 
-  async function loadExtras() {
+  let extrasLoaded = false;
+  let extrasPromise = null;
+
+  async function loadExtras(onlyKeys = null, { force = false } = {}) {
     hydrateLocalCache();
     const uid = getCurrentUser()?.uid || "shared";
-    try {
-      const [tplSnap, conSnap, metaSnap, ruleSnap, lblSnap, drfSnap, schSnap, blkSnap, fwdSnap, arcSnap, trkSnap, profSnap, accMetaSnap, prefSnap] = await Promise.all([
-        getDocs(collection(db, "mailTemplates")),
-        getDocs(collection(db, "mailContacts")),
-        getDocs(collection(db, "mailMeta")),
-        getDocs(collection(db, "mailRules")),
-        getDocs(collection(db, "mailLabels")),
-        getDocs(collection(db, "mailDrafts")),
-        getDocs(collection(db, "mailScheduled")),
-        getDocs(collection(db, "mailSpamBlocklist")),
-        getDocs(collection(db, "mailForwardingRules")),
-        getDocs(collection(db, "mailArchive")),
-        getDocs(collection(db, "mailTracking")),
-        getDocs(collection(db, "mailAiProfiles")),
-        getDocs(collection(db, "mailAccountMeta")),
-        getDoc(doc(db, "mailUserSettings", `${TENANT_ID}_${uid}`)),
-      ]);
-      state.templates = tplSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      state.contacts = conSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name || a.email).localeCompare(String(b.name || b.email), "tr"));
-      state.meta = {};
-      metaSnap.docs.forEach((d) => { state.meta[d.id] = d.data(); });
-      state.rules = ruleSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      const loadedLabels = lblSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      state.labels = loadedLabels.length ? loadedLabels : DEFAULT_LABELS.map((l) => ({ ...l }));
-      state.drafts = drfSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.updatedAtIso || "").localeCompare(String(a.updatedAtIso || "")));
-      state.scheduled = schSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => Number(a.scheduledAt || 0) - Number(b.scheduledAt || 0));
-      state.blocklist = blkSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      state.forwardingRules = fwdSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      state.archiveItems = arcSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.archivedAtIso || "").localeCompare(String(a.archivedAtIso || "")));
-      state.tracking = trkSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.sentAtIso || "").localeCompare(String(a.sentAtIso || "")));
-      const loadedProfiles = profSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      state.aiProfiles = loadedProfiles.length ? loadedProfiles : DEFAULT_AI_PROFILES.map((p) => ({ ...p }));
-      if (prefSnap.exists()) {
-        const pd = prefSnap.data();
-        state.prefs = { ...state.prefs, ...pd };
-      }
-      // Merge Firestore account metadata with DEFAULT_ACCOUNTS
-      const accMap = new Map();
-      DEFAULT_ACCOUNTS.forEach((a) => accMap.set(a.id, { ...a }));
-      accMetaSnap.docs.forEach((d) => {
-        const row = { id: d.id, ...d.data() };
-        const prev = accMap.get(d.id) || { summary: { ok: false, inboxTotal: 0, inboxUnseen: 0, usedMb: 0 }, allowedRoles: ["super_admin", "admin"], hasCredentials: false };
-        accMap.set(d.id, { ...prev, ...row, id: d.id });
-      });
-      state.accounts = [...accMap.values()];
-      if (!state.accounts.some((a) => a.id === state.editingAccountId) && state.accounts.length) {
-        state.editingAccountId = state.accounts[0].id;
-      }
-      persistLocalCache();
-    } catch {
-      // Non-blocking fallback
+    const wantsAll = !Array.isArray(onlyKeys) || !onlyKeys.length;
+    if (wantsAll && !force) {
+      if (extrasLoaded) return;
+      if (extrasPromise) return extrasPromise;
     }
+    const want = (k) => wantsAll || onlyKeys.includes(k);
+    const run = (async () => {
+      try {
+        const tasks = [];
+        const add = (key, promise, apply) => {
+          if (!want(key)) return;
+          tasks.push(promise.then(apply).catch(() => {}));
+        };
+        add("templates", getDocs(collection(db, "mailTemplates")), (snap) => {
+          state.templates = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        });
+        add("contacts", getDocs(collection(db, "mailContacts")), (snap) => {
+          state.contacts = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name || a.email).localeCompare(String(b.name || b.email), "tr"));
+        });
+        add("meta", getDocs(collection(db, "mailMeta")), (snap) => {
+          state.meta = {};
+          snap.docs.forEach((d) => {
+            if (!d.id.startsWith("hourly_scan_")) state.meta[d.id] = d.data();
+          });
+        });
+        add("rules", getDocs(collection(db, "mailRules")), (snap) => {
+          state.rules = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        });
+        add("labels", getDocs(collection(db, "mailLabels")), (snap) => {
+          const loaded = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          state.labels = loaded.length ? loaded : DEFAULT_LABELS.map((l) => ({ ...l }));
+        });
+        add("drafts", getDocs(collection(db, "mailDrafts")), (snap) => {
+          state.drafts = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.updatedAtIso || "").localeCompare(String(a.updatedAtIso || "")));
+        });
+        add("scheduled", getDocs(collection(db, "mailScheduled")), (snap) => {
+          state.scheduled = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => Number(a.scheduledAt || 0) - Number(b.scheduledAt || 0));
+        });
+        add("blocklist", getDocs(collection(db, "mailSpamBlocklist")), (snap) => {
+          state.blocklist = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        });
+        add("forwarding", getDocs(collection(db, "mailForwardingRules")), (snap) => {
+          state.forwardingRules = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        });
+        add("archive", getDocs(collection(db, "mailArchive")), (snap) => {
+          state.archiveItems = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.archivedAtIso || "").localeCompare(String(a.archivedAtIso || "")));
+        });
+        add("tracking", getDocs(collection(db, "mailTracking")), (snap) => {
+          state.tracking = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.sentAtIso || "").localeCompare(String(a.sentAtIso || "")));
+        });
+        add("aiProfiles", getDocs(collection(db, "mailAiProfiles")), (snap) => {
+          const loaded = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          state.aiProfiles = loaded.length ? loaded : DEFAULT_AI_PROFILES.map((p) => ({ ...p }));
+        });
+        add("accounts", (preseededAccounts && !force) ? Promise.resolve(null) : getDocs(collection(db, "mailAccountSettings")), (snap) => {
+          if (!snap) return;
+          preseededAccounts = false;
+          state.accounts = mergeAccounts(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+          if (!state.accounts.some((a) => a.id === state.editingAccountId) && state.accounts.length) {
+            state.editingAccountId = state.accounts[0].id;
+          }
+        });
+        add("prefs", getDoc(doc(db, "mailUserSettings", `${TENANT_ID}_${uid}`)), (prefSnap) => {
+          if (prefSnap.exists()) state.prefs = { ...state.prefs, ...prefSnap.data() };
+        });
+        await Promise.all(tasks);
+        if (wantsAll) extrasLoaded = true;
+        persistLocalCache();
+      } catch {
+        // Non-blocking fallback
+      } finally {
+        if (wantsAll) extrasPromise = null;
+      }
+    })();
+    if (wantsAll) extrasPromise = run;
+    return run;
   }
 
   async function rememberContact(email, name = "") {
@@ -721,6 +824,11 @@ export function createMailCenter({
         filter: state.filter === "pinned" ? "all" : state.filter,
         search: state.search,
         includeFolders,
+        from: state.advFrom,
+        to: state.advTo,
+        subject: state.advSubject,
+        since: state.advSince,
+        before: state.advBefore,
         advanced: {
           from: state.advFrom,
           to: state.advTo,
@@ -732,9 +840,11 @@ export function createMailCenter({
       const res = await call("listMessages", params);
       state.messages = res.messages || [];
       state.total = Number(res.total || 0);
+      state.totalPages = Math.max(1, Number(res.totalPages || Math.ceil(state.total / 30) || 1));
+      state.hasMore = Boolean(res.hasMore);
       state.unseen = Number(res.unseen || 0);
       state.accountErrors = res.errors || [];
-      if (Array.isArray(res.folders)) state.folders = res.folders;
+      if (Array.isArray(res.folders) && res.folders.length) state.folders = res.folders;
       if (res.quota !== undefined) state.quota = res.quota;
       state.lastSyncIso = new Date().toISOString();
     } catch (err) {
@@ -758,6 +868,7 @@ export function createMailCenter({
         accountId: item.accountId,
         folder: item.folder,
         uid: item.uid,
+        markRead: true,
         markSeen: true,
         allowRemoteImages,
       });
@@ -778,7 +889,7 @@ export function createMailCenter({
   }
 
   function startAutoPoll() {
-    if (pollTimer) return;
+    if (AUTO_POLL_MS <= 0 || pollTimer) return;
     pollTimer = setInterval(async () => {
       if (!state.prefs.autoPoll || document.hidden || state.backendStatus === "offline") return;
       try {
@@ -833,8 +944,15 @@ export function createMailCenter({
     if (!/junk|spam/i.test(state.activeFolder)) {
       list = list.filter((m) => !isBlocked(m));
     }
-    // Float pinned messages to top
-    list.sort((a, b) => Number(pinnedSet.has(msgKeyOf(b))) - Number(pinnedSet.has(msgKeyOf(a))));
+    // Float pinned messages to top, then apply user sort choice
+    list.sort((a, b) => {
+      const pinDiff = Number(pinnedSet.has(msgKeyOf(b))) - Number(pinnedSet.has(msgKeyOf(a)));
+      if (pinDiff !== 0) return pinDiff;
+      if (state.sortBy === "oldest") return Date.parse(a.date || 0) - Date.parse(b.date || 0);
+      if (state.sortBy === "unread") return Number(a.seen) - Number(b.seen) || (Date.parse(b.date || 0) - Date.parse(a.date || 0));
+      if (state.sortBy === "attachments") return Number(b.hasAttachments) - Number(a.hasAttachments) || (Date.parse(b.date || 0) - Date.parse(a.date || 0));
+      return Date.parse(b.date || 0) - Date.parse(a.date || 0);
+    });
     return list;
   }
 
@@ -897,7 +1015,7 @@ export function createMailCenter({
       try {
         await call("sendMessage", { ...payload, trackingId });
         toast("E-posta gönderildi.");
-        await loadExtras();
+        await loadExtras(["tracking", "contacts"]);
         await loadMessages({ includeFolders: false });
         return;
       } catch (err) {
@@ -1036,7 +1154,7 @@ export function createMailCenter({
     div.id = "mcComposeModal";
     div.innerHTML = `<div class="modal-box" style="max-width:860px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;color:#0F172A;" id="mcCmpTitle">Yeni E-posta (SafirMail Editör)</h3>
+        <h3 style="margin:0;color:#0F172A;" id="mcCmpTitle">Yeni E-posta</h3>
         <button type="button" class="btn btn-outline btn-sm" id="mcCmpClose">Kapat</button>
       </div>
       <form id="mcCmpForm" style="display:grid;gap:10px;">
@@ -1050,7 +1168,7 @@ export function createMailCenter({
             </select>
           </div>
         </div>
-        <div class="field"><label>Alıcı (To) * <span style="font-weight:400;color:#64748B;">(virgülle birden fazla)</span></label>
+        <div class="field"><label>Alıcı (To) * <span style="font-weight:400;color:#334155;">(virgülle birden fazla)</span></label>
           <input id="mcCmpTo" list="mcContactsList" class="input" required placeholder="ornek@kurum.com" />
           <datalist id="mcContactsList"></datalist>
         </div>
@@ -1205,7 +1323,7 @@ export function createMailCenter({
           updatedAtIso: new Date().toISOString(),
           updatedAt: serverTimestamp(),
         }, { merge: true });
-        await loadExtras();
+        await loadExtras(["drafts"]);
         toast("Taslak Firestore'a kaydedildi.");
         div.classList.remove("open");
         render();
@@ -1237,7 +1355,7 @@ export function createMailCenter({
           createdAtIso: new Date().toISOString(),
           createdAt: serverTimestamp(),
         });
-        await loadExtras();
+        await loadExtras(["scheduled"]);
         toast(`E-posta zamanlandı: ${new Date(ts).toLocaleString("tr-TR")}`);
         div.classList.remove("open");
         state.wsTab = "drafts";
@@ -1247,13 +1365,43 @@ export function createMailCenter({
 
     div.querySelector("#mcCmpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const p = await buildPayload();
-      div.classList.remove("open");
-      if (div.__seed?.draftId) {
-        deleteDoc(doc(db, "mailDrafts", div.__seed.draftId)).catch(() => {});
+      const sendBtn = div.querySelector("#mcCmpSendBtn");
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Gönderiliyor..."; }
+      try {
+        const p = await buildPayload();
+        div.classList.remove("open");
+        if (div.__seed?.draftId) {
+          deleteDoc(doc(db, "mailDrafts", div.__seed.draftId)).catch(() => {});
+        }
+        queueSendWithUndo(p, p.accountEmail);
+      } catch (err) {
+        toast(err?.message || "İleti hazırlanamadı.", true);
+      } finally {
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Gönder"; }
       }
-      queueSendWithUndo(p, p.accountEmail);
     });
+
+    const swapComposeSignature = () => {
+      const fromId = div.querySelector("#mcCmpFrom")?.value;
+      const acc = state.accounts.find((a) => a.id === fromId);
+      const ed = div.querySelector("#mcCmpEditor");
+      if (!ed) return;
+      const oldWrap = ed.querySelector("[data-mc-sig-wrap]");
+      const mode = div.__seed?.mode || "new";
+      const rawSigHtml = acc?.signatureEnabled !== false
+        ? (mode === "reply" || mode === "replyAll"
+            ? (acc?.signatureReplyHtml || esc(acc?.signatureReplyText || acc?.signatureText || "").replace(/\n/g, "<br>"))
+            : (acc?.signatureHtml || esc(acc?.signatureText || "").replace(/\n/g, "<br>")))
+        : "";
+      const sigHtml = rawSigHtml ? sanitizeRichHtml(rawSigHtml, { blockRemote: false }).html : "";
+      if (oldWrap) {
+        if (sigHtml) oldWrap.innerHTML = sigHtml;
+        else oldWrap.remove();
+      } else if (sigHtml) {
+        ed.insertAdjacentHTML("beforeend", `<br><br><div data-mc-sig-wrap="1" style="border-top:1px solid #E2E8F0;padding-top:10px;">${sigHtml}</div>`);
+      }
+    };
+    div.querySelector("#mcCmpFrom")?.addEventListener("change", swapComposeSignature);
 
     div.querySelector("#mcCmpClose").onclick = () => div.classList.remove("open");
     div.onclick = (e) => { if (e.target === div) div.classList.remove("open"); };
@@ -1283,13 +1431,14 @@ export function createMailCenter({
     div.querySelector("#mcCmpPrio").value = seed.priority;
     div.querySelector("#mcCmpTrack").checked = Boolean(seed.requestReadReceipt);
     const acc = state.accounts.find((a) => a.id === fromSel.value);
-    const sigHtml = acc?.signatureEnabled !== false
+    const rawSigHtml = acc?.signatureEnabled !== false
       ? (seed.mode === "reply" || seed.mode === "replyAll"
           ? (acc?.signatureReplyHtml || esc(acc?.signatureReplyText || acc?.signatureText || "").replace(/\n/g, "<br>"))
           : (acc?.signatureHtml || esc(acc?.signatureText || "").replace(/\n/g, "<br>")))
       : "";
-    div.querySelector("#mcCmpEditor").innerHTML = `${esc(seed.body).replace(/\n/g, "<br>")}${sigHtml ? `<br><br><div style="border-top:1px solid #E2E8F0;padding-top:10px;">${sigHtml}</div>` : ""}`;
-    div.querySelector("#mcCmpTitle").textContent = seed.mode === "reply" ? "Yanıtla" : seed.mode === "replyAll" ? "Tümünü Yanıtla" : seed.mode === "forward" ? "İlet" : "Yeni E-posta (SafirMail Editör)";
+    const sigHtml = rawSigHtml ? sanitizeRichHtml(rawSigHtml, { blockRemote: false }).html : "";
+    div.querySelector("#mcCmpEditor").innerHTML = `${esc(seed.body).replace(/\n/g, "<br>")}${sigHtml ? `<br><br><div data-mc-sig-wrap="1" style="border-top:1px solid #E2E8F0;padding-top:10px;">${sigHtml}</div>` : ""}`;
+    div.querySelector("#mcCmpTitle").textContent = seed.mode === "reply" ? "Yanıtla" : seed.mode === "replyAll" ? "Tümünü Yanıtla" : seed.mode === "forward" ? "İlet" : "Yeni E-posta";
     div.classList.add("open");
     setTimeout(() => div.querySelector(seed.to ? "#mcCmpEditor" : "#mcCmpTo").focus(), 40);
   }
@@ -1307,7 +1456,7 @@ export function createMailCenter({
       { label: "Otomatik Yönlendirme", hint: "", run: () => { state.wsTab = "forwarding"; render(); } },
       { label: "Kota & Arşiv", hint: "", run: () => { state.wsTab = "archive"; render(); } },
       { label: "Takip, Okundu & Cevapsız Teklifler", hint: "", run: () => { state.wsTab = "tracking"; render(); } },
-      { label: "SafirMail AI & Yönetici Raporu", hint: "", run: () => { state.wsTab = "ai"; render(); } },
+      { label: "Akıllı Özet & Yönetici Raporu", hint: "", run: () => { state.wsTab = "ai"; render(); } },
       { label: "Otomasyon, Telegram & MCP", hint: "", run: () => { state.wsTab = "automation"; render(); } },
       { label: "Hesaplar & İmzalar", hint: "", run: () => { state.wsTab = "settings"; render(); } },
       { label: state.prefs.theme === "dark" ? "Açık Temaya Geç" : "Koyu Temaya Geç", hint: "Tema", run: () => { state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark"; savePrefs(); render(); } },
@@ -1321,7 +1470,7 @@ export function createMailCenter({
     const listEl = ov.querySelector("#mcPalList");
     const renderItems = (q = "") => {
       const f = cmds.filter((c) => c.label.toLocaleLowerCase("tr-TR").includes(q.toLocaleLowerCase("tr-TR")));
-      listEl.innerHTML = f.map((c, i) => `<button type="button" data-pi="${i}" class="btn btn-outline" style="justify-content:space-between;width:100%;font-weight:500;"><span>${esc(c.label)}</span><span style="font-size:11px;color:#64748B;">${esc(c.hint)}</span></button>`).join("") || `<div class="empty-state">Eşleşme yok.</div>`;
+      listEl.innerHTML = f.map((c, i) => `<button type="button" data-pi="${i}" class="btn btn-outline" style="justify-content:space-between;width:100%;font-weight:500;"><span>${esc(c.label)}</span><span style="font-size:11px;color:#334155;">${esc(c.hint)}</span></button>`).join("") || `<div class="empty-state">Eşleşme yok.</div>`;
       listEl.querySelectorAll("[data-pi]").forEach((b) => b.onclick = () => { const cmd = f[Number(b.dataset.pi)]; ov.remove(); paletteEl = null; cmd?.run(); });
     };
     renderItems();
@@ -1332,26 +1481,82 @@ export function createMailCenter({
     setTimeout(() => ov.querySelector("#mcPalQ")?.focus(), 20);
   }
 
+  function showShortcutsModal() {
+    const existing = document.getElementById("mcShortcutsModal");
+    if (existing) { existing.remove(); return; }
+    const rows = [
+      ["j / k", "Sonraki / Önceki e-postayı aç"],
+      ["c", "Yeni e-posta yaz"],
+      ["r / a / f", "Yanıtla / Tümünü Yanıtla / İlet"],
+      ["e", "Seçili iletiyi arşivle"],
+      ["s / u", "Yıldızla / Okunmadı işaretle"],
+      ["# / Delete", "Seçili iletiyi sil"],
+      ["x", "Okuma alanını büyüt / daralt (Odak)"],
+      ["z", "Klasör sütununu gizle / göster"],
+      ["/", "Arama kutusuna odaklan"],
+      ["Ctrl+K", "Komut paleti"],
+      ["Esc", "Tam ekran / odak / modal kapat"],
+    ];
+    const ov = document.createElement("div");
+    ov.id = "mcShortcutsModal";
+    ov.className = "modal-bg open";
+    ov.innerHTML = `<div class="modal-box" style="max-width:460px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Klavye Kısayolları</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="mcScClose">Kapat</button>
+      </div>
+      <div style="display:grid;gap:6px;font-size:13px;">
+        ${rows.map(([k, v]) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 8px;border-bottom:1px solid #E2E8F0;"><span>${esc(v)}</span><kbd style="background:#F1F5F9;border:1px solid #94A3B8;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:700;">${esc(k)}</kbd></div>`).join("")}
+      </div>
+    </div>`;
+    ov.querySelector("#mcScClose").onclick = () => ov.remove();
+    ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov);
+  }
+
+  function stepMessage(dir) {
+    const list = getFilteredMessages();
+    if (!list.length) return;
+    const idx = list.findIndex((it) => msgKeyOf(it) === state.activeMessageKey);
+    const nextIdx = idx < 0 ? 0 : Math.min(list.length - 1, Math.max(0, idx + dir));
+    if (nextIdx !== idx || idx < 0) openMessage(list[nextIdx]);
+  }
+
   function bindGlobalShortcuts() {
     if (keydownBound) return;
     keydownBound = true;
     document.addEventListener("keydown", (e) => {
-      if (!containerEl || !containerEl.isConnected) return;
+      if (!containerEl || !containerEl.isConnected || !containerEl.offsetParent) return;
+      if (!containerEl.querySelector(".mc-shell")) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         openCommandPalette();
         return;
       }
       if (e.key === "Escape") {
+        if (document.getElementById("mcShortcutsModal")) { document.getElementById("mcShortcutsModal").remove(); return; }
         if (paletteEl) { paletteEl.remove(); paletteEl = null; return; }
         if (composeModalEl?.classList.contains("open")) { composeModalEl.classList.remove("open"); return; }
+        if (state.fullscreenReader) { state.fullscreenReader = false; render(); return; }
+        if (state.prefs.layout === "focus") { state.prefs.layout = "3col"; savePrefs(); render(); return; }
       }
       const tag = (e.target?.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable) return;
-      if (e.key === "c") openCompose({});
-      else if (e.key === "r" && state.activeMessage) openCompose({ mode: "reply", message: state.activeMessage, accountId: state.activeMessage.accountId });
-      else if (e.key === "f" && state.activeMessage) openCompose({ mode: "forward", message: state.activeMessage, accountId: state.activeMessage.accountId });
-      else if (e.key === "/") { e.preventDefault(); containerEl?.querySelector("#mcSearchInput")?.focus(); }
+      const k = e.key;
+      if (k === "c") openCompose({});
+      else if (k === "r" && state.activeMessage) openCompose({ mode: "reply", message: state.activeMessage, accountId: state.activeMessage.accountId });
+      else if (k === "a" && state.activeMessage) openCompose({ mode: "replyAll", message: state.activeMessage, accountId: state.activeMessage.accountId });
+      else if (k === "f" && state.activeMessage) openCompose({ mode: "forward", message: state.activeMessage, accountId: state.activeMessage.accountId });
+      else if (k === "j") stepMessage(1);
+      else if (k === "k") stepMessage(-1);
+      else if (k === "x") { state.prefs.layout = state.prefs.layout === "focus" ? "3col" : "focus"; savePrefs(); render(); }
+      else if (k === "z") { state.prefs.hideFolders = !state.prefs.hideFolders; savePrefs(); render(); }
+      else if (k === "e" && state.activeMessage) containerEl.querySelector("#mcArchiveBtn")?.click();
+      else if (k === "s" && state.activeMessage) containerEl.querySelector("#mcStarBtn")?.click();
+      else if (k === "u" && state.activeMessage) containerEl.querySelector("#mcMarkUnreadBtn")?.click();
+      else if ((k === "#" || k === "Delete") && state.activeMessage) containerEl.querySelector("#mcDeleteBtn")?.click();
+      else if (k === "?") showShortcutsModal();
+      else if (k === "/") { e.preventDefault(); containerEl?.querySelector("#mcSearchInput")?.focus(); }
     });
   }
 
@@ -1360,7 +1565,7 @@ export function createMailCenter({
     return `
       <div class="card card-pad" style="margin-bottom:14px;border-color:#BFDBFE;background:#EFF6FF;color:#1E3A8A;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <div>
-          <strong>SafirMail Çalışma Alanı Aktif (Canlı IMAP/SMTP Köprüsü Bekliyor):</strong>
+          <strong>E-posta Çalışma Alanı Aktif (Canlı IMAP/SMTP Köprüsü Bekliyor):</strong>
           Kişiler, şablonlar, etiketler, kurallar, spam kalkanı, yönlendirme, taslaklar, zamanlanmış kuyruk, imzalar, AI yerel analiz, CRM formları, komut paleti (<code>Ctrl+K</code>) ve tema ayarları <strong>şu anda Firestore üzerinden çalışıyor</strong>.
           Canlı gelen/giden IMAP/SMTP kutuları için Firebase <code>onova-9bf07</code> projesinin Blaze planına yükseltilmesi, <code>functions-mail/</code> dağıtılması ve <code>onurozbay.com.tr</code> / <code>onovaakademi.com.tr</code> MX kayıtlarının aktif edilmesi gerekir.
         </div>
@@ -1399,27 +1604,51 @@ export function createMailCenter({
     ];
     const m = state.activeMessage;
     const mKey = m ? msgKeyOf(m) : "";
+    const mIdx = list.findIndex((it) => msgKeyOf(it) === mKey);
     const mMeta = m ? (state.meta[metaId(m.accountId, m.folder, m.uid)] || {}) : {};
     const mTags = new Set(Array.isArray(mMeta.tags) ? mMeta.tags : []);
     const customFolders = state.prefs.customFolders?.[state.activeAccountId] || [];
+    const layout = state.prefs.layout || "3col";
+    const hideFolders = Boolean(state.prefs.hideFolders) || layout === "focus";
+    const fontScale = Math.min(150, Math.max(85, Number(state.prefs.fontScale || 100)));
+    const gridCls = `mc-grid layout-${layout}${hideFolders ? " no-folders" : ""}`;
 
     return `
       ${renderAccountStrip()}
-      <div class="mc-grid" style="display:grid;grid-template-columns:230px 360px 1fr;gap:14px;align-items:start;">
+      ${(state.error || (state.accountErrors && state.accountErrors.length)) ? `<div class="card card-pad" style="margin-bottom:12px;border-color:#DC2626;background:#FEF2F2;color:#7F1D1D;font-size:12.5px;">
+        <strong>Posta sunucusu uyarısı:</strong> ${esc(state.error || state.accountErrors.map((e) => `${e.accountId}: ${e.error}`).join(" · "))}
+      </div>` : ""}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;background:var(--mc-surface,#fff);border:1.5px solid var(--mc-border,#94A3B8);border-radius:12px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="mcToggleFoldersBtn" class="btn btn-sm ${hideFolders ? "btn-outline" : "btn-navy"}" title="Klasörleri gizle/göster (Z)">☰ Klasörler</button>
+          <button type="button" class="btn btn-sm ${layout === "3col" ? "btn-primary" : "btn-outline"}" data-mc-layout="3col" title="3 Sütun görünüm">◫ 3 Sütun</button>
+          <button type="button" class="btn btn-sm ${layout === "split" ? "btn-primary" : "btn-outline"}" data-mc-layout="split" title="Üstte liste, altta geniş okuma">▤ Üst/Alt Geniş</button>
+          <button type="button" class="btn btn-sm ${layout === "focus" ? "btn-primary" : "btn-outline"}" data-mc-layout="focus" title="Okuma alanını büyüt (X)">⤢ Odak Okuma</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;">
+          <span style="color:var(--mc-muted,#334155);font-weight:600;">${state.total ? `${state.total} ileti` : "Hazır"}</span>
+          <button type="button" id="mcShortcutsBtn" class="btn btn-outline btn-sm" title="Klavye kısayolları (?)">? Kısayollar</button>
+        </div>
+      </div>
+      <div class="${gridCls}">
         <!-- Folder & Label Pane -->
-        <aside class="card card-pad" style="padding:12px;display:grid;gap:10px;">
+        <aside class="card card-pad mc-pane-folders" style="padding:12px;display:grid;gap:10px;">
           <button type="button" id="mcSideComposeBtn" class="btn btn-primary" style="width:100%;">+ Yeni E-posta</button>
           <div style="display:grid;gap:3px;">
             <button type="button" class="btn btn-sm ${state.activeAccountId === "all" && state.activeFolder === "INBOX" ? "btn-navy" : "btn-outline"}" style="justify-content:space-between;" data-mc-acc="all"><span>Tüm Hesaplar</span><span>${totalUnseenAll()}</span></button>
             ${folders.map((f) => `<button type="button" class="btn btn-sm ${state.activeFolder === f.path ? "btn-navy" : "btn-outline"}" style="justify-content:space-between;" data-mc-folder="${esc(f.path)}"><span>${esc(folderTitle(f))}</span>${f.unseen ? `<span>${f.unseen}</span>` : ""}</button>`).join("")}
             <button type="button" class="btn btn-sm ${state.activeFolder === "PINNED" ? "btn-navy" : "btn-outline"}" style="justify-content:space-between;" data-mc-folder="PINNED"><span>📌 Sabitlenenler</span><span>${pinnedSet.size}</span></button>
             <button type="button" class="btn btn-sm ${state.activeFolder === "SNOOZED" ? "btn-navy" : "btn-outline"}" style="justify-content:space-between;" data-mc-folder="SNOOZED"><span>⏰ Ertelenenler</span><span>${Object.values(state.prefs.snoozedMap || {}).filter((t) => t > Date.now()).length}</span></button>
-            ${customFolders.map((cf) => `<button type="button" class="btn btn-sm ${state.activeFolder === cf ? "btn-navy" : "btn-outline"}" style="justify-content:space-between;" data-mc-folder="${esc(cf)}"><span>📁 ${esc(cf)}</span></button>`).join("")}
+            ${customFolders.map((cf) => `<div style="display:flex;gap:3px;align-items:center;">
+              <button type="button" class="btn btn-sm ${state.activeFolder === cf ? "btn-navy" : "btn-outline"}" style="justify-content:space-between;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;" data-mc-folder="${esc(cf)}"><span>📁 ${esc(cf)}</span></button>
+              <button type="button" class="btn btn-outline btn-sm" style="min-height:30px;padding:0 6px;font-size:11px;" title="Klasörü yeniden adlandır" data-mc-renfolder="${esc(cf)}">✎</button>
+              <button type="button" class="btn btn-danger btn-sm" style="min-height:30px;padding:0 6px;font-size:11px;" title="Klasörü sil" data-mc-delfolder="${esc(cf)}">×</button>
+            </div>`).join("")}
           </div>
           <button type="button" id="mcNewFolderBtn" class="btn btn-outline btn-sm">+ Yeni Klasör</button>
           <div style="border-top:1px solid ${dark ? "#334155" : "#E2E8F0"};padding-top:10px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#64748B;">Etiketler</strong>
+              <strong style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#334155;">Etiketler</strong>
               <button type="button" id="mcAddLabelBtn" class="btn btn-outline btn-sm" style="min-height:24px;padding:0 7px;font-size:11px;">+</button>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;">
@@ -1430,14 +1659,20 @@ export function createMailCenter({
         </aside>
 
         <!-- Message List Pane -->
-        <section class="card" style="overflow:hidden;">
-          <div style="padding:10px;border-bottom:1px solid ${dark ? "#334155" : "#E2E8F0"};display:grid;gap:8px;">
+        <section class="card mc-pane-list" style="overflow:hidden;">
+          <div style="padding:10px;border-bottom:1px solid var(--mc-border,#CBD5E1);display:grid;gap:8px;">
             <div style="display:flex;gap:6px;">
-              <input id="mcSearchInput" class="input" placeholder="Ara... (/ odakla)" value="${esc(state.search)}" />
+              <input id="mcSearchInput" class="input" placeholder="Ara... (/ odakla, Enter ara)" value="${esc(state.search)}" />
+              <select id="mcSortSel" class="select" style="width:auto;min-height:36px;font-size:12px;" title="Sırala">
+                <option value="newest" ${state.sortBy === "newest" ? "selected" : ""}>En yeni</option>
+                <option value="oldest" ${state.sortBy === "oldest" ? "selected" : ""}>En eski</option>
+                <option value="unread" ${state.sortBy === "unread" ? "selected" : ""}>Okunmamış önce</option>
+                <option value="attachments" ${state.sortBy === "attachments" ? "selected" : ""}>Ekli önce</option>
+              </select>
               <button type="button" id="mcAdvToggleBtn" class="btn btn-outline btn-sm" title="Gelişmiş arama">Filtre</button>
             </div>
             ${state.searchOpen ? `
-              <div style="display:grid;gap:6px;padding:8px;background:#F8FAFC;border-radius:8px;font-size:12px;">
+              <div style="display:grid;gap:6px;padding:8px;background:var(--mc-surface-soft,#F8FAFC);border:1px solid var(--mc-border,#CBD5E1);border-radius:8px;font-size:12px;">
                 <input id="mcAdvFrom" class="input" placeholder="Gönderen" value="${esc(state.advFrom)}" />
                 <input id="mcAdvSubj" class="input" placeholder="Konu" value="${esc(state.advSubject)}" />
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -1453,25 +1688,45 @@ export function createMailCenter({
               ${[["all", "Tümü"], ["unread", "Okunmamış"], ["flagged", "Yıldızlı"], ["pinned", "Sabit"], ["attachments", "Ekli"]].map(([k, l]) => `<button type="button" class="r-pill ${state.filter === k ? "active" : ""}" style="padding:4px 9px;font-size:11px;" data-mc-flt="${k}">${l}</button>`).join("")}
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
+              <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:0 4px;cursor:pointer;">
+                <input type="checkbox" id="mcSelectAll" ${list.length && list.every((it) => state.selectedKeys.has(msgKeyOf(it))) ? "checked" : ""} />
+                Tümü${state.selectedKeys.size ? ` (${state.selectedKeys.size})` : ""}
+              </label>
               <button type="button" class="btn btn-outline btn-sm" data-mc-bulk="read">Okundu</button>
+              <button type="button" class="btn btn-outline btn-sm" data-mc-bulk="unread">Okunmadı</button>
               <button type="button" class="btn btn-outline btn-sm" data-mc-bulk="star">Yıldız</button>
+              <button type="button" class="btn btn-outline btn-sm" data-mc-bulk="unstar">Yıldız Kaldır</button>
               <button type="button" class="btn btn-outline btn-sm" data-mc-bulk="archive">Arşiv</button>
-              <button type="button" class="btn btn-danger btn-sm" data-mc-bulk="delete">Sil</button>
+              ${/junk|spam|gereksiz/i.test(state.activeFolder)
+                ? `<button type="button" class="btn btn-teal btn-sm" data-mc-bulk="notspam">Spam Değil</button>`
+                : `<button type="button" class="btn btn-outline btn-sm" data-mc-bulk="spam">Spam</button>`}
+              <button type="button" class="btn btn-danger btn-sm" data-mc-bulk="delete">${/trash|çöp|deleted|junk|spam|gereksiz/i.test(state.activeFolder) ? "Kalıcı Sil" : "Sil"}</button>
+              <select id="mcBulkMoveSel" class="select" style="width:auto;min-height:30px;font-size:11.5px;padding:2px 6px;">
+                <option value="">Taşı...</option>
+                ${folders.filter((f) => f.path !== state.activeFolder).map((f) => `<option value="${esc(f.role || f.path)}" data-path="${esc(f.path)}">${esc(folderTitle(f))}</option>`).join("")}
+                ${customFolders.filter((cf) => cf !== state.activeFolder).map((cf) => `<option value="${esc(cf)}">${esc(cf)}</option>`).join("")}
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="mcMarkAllReadBtn" title="Bu klasördeki tüm iletileri okundu yap">Tümünü Okundu</button>
+              ${/trash|junk|spam|çöp|gereksiz|deleted/i.test(state.activeFolder) ? `<button type="button" class="btn btn-danger btn-sm" id="mcEmptyFolderBtn" title="Klasördeki tüm iletileri kalıcı olarak sil">Klasörü Boşalt</button>` : ""}
               <button type="button" class="btn btn-outline btn-sm" id="mcRunRulesBtn" title="Kuralları bu klasöre uygula">Kuralları Çalıştır</button>
             </div>
           </div>
-          <div style="max-height:66dvh;overflow-y:auto;">
-            ${state.msgLoading ? `<div class="empty-state">İletiler yükleniyor...</div>` :
+          <div class="mc-list-scroll">
+            ${state.msgLoading ? `<div style="padding:14px;display:grid;gap:10px;">${[1,2,3,4,5].map(() => `<div class="mc-skel"></div>`).join("")}</div>` :
               list.length ? list.map((it) => {
                 const k = msgKeyOf(it);
                 const pinned = pinnedSet.has(k);
                 const im = state.meta[metaId(it.accountId, it.folder, it.uid)] || {};
                 return `<div class="inbox-item ${state.activeMessageKey === k ? "active" : ""} ${!it.seen ? "unread" : ""}" data-mc-open="${esc(k)}" style="display:flex;gap:8px;align-items:flex-start;">
-                  <input type="checkbox" data-mc-sel="${esc(k)}" ${state.selectedKeys.has(k) ? "checked" : ""} style="margin-top:4px;" />
+                  <input type="checkbox" data-mc-sel="${esc(k)}" ${state.selectedKeys.has(k) ? "checked" : ""} style="margin-top:4px;flex-shrink:0;" />
                   <div style="min-width:0;flex:1;">
-                    <div style="display:flex;justify-content:space-between;gap:6px;">
-                      <strong class="ii-name" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${pinned ? "📌 " : ""}${it.flagged ? "⭐ " : ""}${esc(fmtSender(it.from))}</strong>
-                      <span style="font-size:11px;color:#64748B;white-space:nowrap;">${fmtMailDate(it.date)}</span>
+                    <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
+                      <strong class="ii-name" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${pinned ? "📌 " : ""}${esc(fmtSender(it.from))}</strong>
+                      <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+                        <span style="font-size:11px;color:#334155;white-space:nowrap;">${fmtMailDate(it.date)}</span>
+                        <button type="button" data-mc-rowstar="${esc(k)}" title="${it.flagged ? "Yıldızı kaldır" : "Yıldızla"}" style="border:0;background:transparent;cursor:pointer;font-size:13px;line-height:1;padding:1px 3px;color:${it.flagged ? "#D97706" : "#64748B"};">${it.flagged ? "★" : "☆"}</button>
+                        <button type="button" data-mc-rowdel="${esc(k)}" title="Sil" style="border:0;background:transparent;cursor:pointer;font-size:12px;line-height:1;padding:1px 4px;color:#DC2626;font-weight:700;">×</button>
+                      </div>
                     </div>
                     <div style="font-size:12.5px;font-weight:${it.seen ? "500" : "700"};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(it.subject || "(Konusuz)")}</div>
                     <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;">
@@ -1483,27 +1738,50 @@ export function createMailCenter({
               }).join("") :
               `<div class="empty-state">
                 ${state.backendStatus === "offline"
-                  ? `<strong style="display:block;color:#0F172A;margin-bottom:6px;">Canlı IMAP bağlantısı henüz kurulmadı</strong>Gelen e-postalar <code>onurozbayMail</code> Cloud Function yayınlandığında burada anında listelenecektir.<br><br>Şu anda sol üstteki <strong>Yeni E-posta</strong>, <strong>Formlardan Gelenler</strong>, <strong>Kişiler</strong>, <strong>Şablonlar</strong>, <strong>Kurallar</strong>, <strong>Yönlendirme</strong>, <strong>Arşiv</strong> ve <strong>SafirMail AI</strong> modüllerini eksiksiz kullanabilirsiniz.`
+                  ? `<strong style="display:block;color:var(--mc-ink,#0F172A);margin-bottom:6px;">Ortak IMAP/SMTP köprüsüne bağlanılamadı</strong>Gelen e-postalar <code>onovaakademiMail</code> ortak servisine ulaşıldığında burada listelenecektir (her iki site tek kasa üzerinden paralel çalışır).<br><br>Şu anda sol üstteki <strong>Yeni E-posta</strong>, <strong>Formlardan Gelenler</strong>, <strong>Kişiler</strong>, <strong>Şablonlar</strong>, <strong>Kurallar</strong>, <strong>Yönlendirme</strong>, <strong>Arşiv</strong> ve <strong>Akıllı Rapor</strong> modüllerini kullanabilirsiniz.`
                   : "Bu görünümde ileti bulunamadı."}
               </div>`}
           </div>
+          ${state.total > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--mc-border,#CBD5E1);background:var(--mc-surface-soft,#F8FAFC);font-size:12px;">
+            <button type="button" id="mcPagePrevBtn" class="btn btn-outline btn-sm" ${state.page <= 1 ? "disabled" : ""}>← Önceki</button>
+            <span style="font-weight:700;color:var(--mc-ink,#0F172A);">Sayfa ${state.page} / ${state.totalPages} (${state.total})</span>
+            <button type="button" id="mcPageNextBtn" class="btn btn-outline btn-sm" ${state.page >= state.totalPages ? "disabled" : ""}>Sonraki →</button>
+          </div>` : ""}
         </section>
 
         <!-- Reading Pane -->
-        <section class="card card-pad" style="min-height:460px;">
+        <section class="card card-pad mc-pane-reader${state.fullscreenReader ? " mc-reader-fullscreen" : ""}">
           ${!m ? `<div class="empty-state" style="padding:70px 20px;">
             <strong style="display:block;font-size:16px;color:var(--mc-ink,#0F172A);margin-bottom:6px;">Okuma Alanı</strong>
-            Bir ileti seçtiğinizde gövde, SPF/DKIM/DMARC güvenlik rozetleri, ek önizleme, takvim kartı, akıllı yanıtlar ve AI analizi burada görünür.
+            Bir ileti seçtiğinizde gövde, SPF/DKIM/DMARC güvenlik rozetleri, ek önizleme, takvim kartı, hızlı yanıt ve AI analizi burada görünür.
             <div style="margin-top:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm" id="mcEmptyComposeBtn">+ Yeni E-posta</button>
               <button type="button" class="btn btn-outline btn-sm" id="mcEmptyPaletteBtn">Komut Paleti (Ctrl+K)</button>
             </div>
           </div>` : `
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:1px solid #E2E8F0;padding-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin-bottom:12px;border-radius:10px;background:var(--mc-surface-soft,#F8FAFC);border:1px solid var(--mc-border,#CBD5E1);">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                ${(layout === "focus" || state.fullscreenReader) ? `<button type="button" id="mcBackToListBtn" class="btn btn-navy btn-sm">← Listeye Dön</button>` : ""}
+                <button type="button" id="mcPrevMsgBtn" class="btn btn-outline btn-sm" ${mIdx <= 0 ? "disabled" : ""} title="Önceki ileti (K)">←</button>
+                <button type="button" id="mcNextMsgBtn" class="btn btn-outline btn-sm" ${(mIdx < 0 || mIdx >= list.length - 1) ? "disabled" : ""} title="Sonraki ileti (J)">→</button>
+                <button type="button" id="mcZoomOutBtn" class="btn btn-outline btn-sm" title="Yazıyı küçült">A−</button>
+                <span style="font-size:11.5px;font-weight:700;min-width:38px;text-align:center;color:var(--mc-ink,#0F172A);">${fontScale}%</span>
+                <button type="button" id="mcZoomInBtn" class="btn btn-outline btn-sm" title="Yazıyı büyüt">A+</button>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                <button type="button" id="mcExpandReaderBtn" class="btn btn-sm ${layout === "focus" ? "btn-primary" : "btn-outline"}" title="Okuma alanını genişlet/daralt (X)">${layout === "focus" ? "⤡ Daralt" : "⤢ Büyüt"}</button>
+                <button type="button" id="mcFullscreenReaderBtn" class="btn btn-sm ${state.fullscreenReader ? "btn-navy" : "btn-outline"}" title="Tam ekran okuma (Esc çık)">${state.fullscreenReader ? "✕ Tam Ekrandan Çık" : "⛶ Tam Ekran"}</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--mc-border,#CBD5E1);padding-bottom:12px;">
               <div>
-                <h2 style="font-size:19px;margin:0 0 6px;">${esc(m.subject || "(Konusuz)")}</h2>
-                <div style="font-size:12.5px;color:#475569;"><strong>Kimden:</strong> ${esc(fmtAddrLine(m.from))} • <strong>Kime:</strong> ${esc(fmtRecipients(m.to))}</div>
-                <div style="font-size:12px;color:#64748B;margin-top:3px;">${fmtMailDate(m.date, true)}</div>
+                <h2 style="font-size:20px;margin:0 0 6px;color:var(--mc-ink,#0F172A);">${esc(m.subject || "(Konusuz)")}</h2>
+                <div style="font-size:12.5px;color:var(--mc-muted,#334155);line-height:1.6;">
+                  <strong>Kimden:</strong> ${esc(fmtAddrLine(m.from))}
+                  <button type="button" id="mcCopySenderBtn" class="btn btn-outline btn-sm" style="min-height:22px;padding:0 6px;font-size:10.5px;margin-left:4px;">Kopyala</button><br>
+                  <strong>Kime:</strong> ${esc(fmtRecipients(m.to))}${Array.isArray(m.cc) && m.cc.length ? ` · <strong>Cc:</strong> ${esc(fmtRecipients(m.cc))}` : ""}
+                </div>
+                <div style="font-size:12px;color:var(--mc-muted,#334155);margin-top:3px;">${fmtMailDate(m.date, true)}</div>
                 <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;">
                   <span class="pill ${m.authResults?.spfPass ? "pill-won" : "pill-muted"}">SPF ${m.authResults?.spfPass ? "✓" : "?"}</span>
                   <span class="pill ${m.authResults?.dkimPass ? "pill-won" : "pill-muted"}">DKIM ${m.authResults?.dkimPass ? "✓" : "?"}</span>
@@ -1515,6 +1793,20 @@ export function createMailCenter({
                 <button type="button" class="btn btn-primary btn-sm" id="mcReplyBtn">Yanıtla</button>
                 <button type="button" class="btn btn-outline btn-sm" id="mcReplyAllBtn">Tümünü</button>
                 <button type="button" class="btn btn-outline btn-sm" id="mcFwdBtn">İlet</button>
+                <button type="button" class="btn btn-outline btn-sm" id="mcMarkUnreadBtn">Okunmadı</button>
+                <button type="button" class="btn btn-outline btn-sm" id="mcStarBtn">${(state.messages.find((x) => msgKeyOf(x) === mKey)?.flagged) ? "★ Yıldızlı" : "☆ Yıldızla"}</button>
+                ${/archive|arşiv|trash|çöp|deleted/i.test(m.folder || "")
+                  ? `<button type="button" class="btn btn-outline btn-sm" id="mcArchiveBtn">Gelen Kutusuna</button>`
+                  : `<button type="button" class="btn btn-outline btn-sm" id="mcArchiveBtn">Arşivle</button>`}
+                ${/junk|spam|gereksiz/i.test(m.folder || "")
+                  ? `<button type="button" class="btn btn-teal btn-sm" id="mcSpamBtn">Spam Değil</button>`
+                  : `<button type="button" class="btn btn-outline btn-sm" id="mcSpamBtn">Spam</button>`}
+                <button type="button" class="btn btn-danger btn-sm" id="mcDeleteBtn">${/trash|çöp|deleted|junk|spam|gereksiz/i.test(m.folder || "") ? "Kalıcı Sil" : "Sil"}</button>
+                <select id="mcMoveSel" class="select" style="width:auto;min-height:34px;font-size:12px;">
+                  <option value="">Klasöre Taşı...</option>
+                  ${folders.filter((f) => f.path !== m.folder).map((f) => `<option value="${esc(f.role || f.path)}">${esc(folderTitle(f))}</option>`).join("")}
+                  ${customFolders.filter((cf) => cf !== m.folder).map((cf) => `<option value="${esc(cf)}">${esc(cf)}</option>`).join("")}
+                </select>
                 <button type="button" class="btn btn-outline btn-sm" id="mcPinBtn">${pinnedSet.has(mKey) ? "Sabiti Kaldır" : "📌 Sabitle"}</button>
                 <select id="mcSnoozeSel" class="select" style="width:auto;min-height:34px;font-size:12px;">
                   <option value="">⏰ Ertele...</option>
@@ -1525,11 +1817,12 @@ export function createMailCenter({
                 <button type="button" class="btn btn-outline btn-sm" id="mcAiAnalyzeBtn">✨ AI Özet</button>
                 <button type="button" class="btn btn-outline btn-sm" id="mcBlockSenderBtn">Engelle</button>
                 <button type="button" class="btn btn-outline btn-sm" id="mcToCrmBtn">CRM'e Ekle</button>
+                <button type="button" class="btn btn-outline btn-sm" id="mcPrintBtn">Yazdır</button>
                 <button type="button" class="btn btn-outline btn-sm" id="mcHeadersBtn">Başlıklar</button>
                 <button type="button" class="btn btn-outline btn-sm" id="mcRawBtn">.eml</button>
               </div>
             </div>
-            ${state.activeAnalysis ? `<div style="margin:12px 0;padding:12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:12.5px;">
+            ${state.activeAnalysis ? `<div style="margin:12px 0;padding:12px;border-radius:10px;background:var(--mc-accent-soft,#EFF6FF);border:1px solid #93C5FD;color:var(--mc-ink,#0F172A);font-size:12.5px;">
               <strong>AI Analiz (${esc(state.activeAnalysis.category)} · Öncelik: ${esc(state.activeAnalysis.urgency)} · Ton: ${esc(state.activeAnalysis.sentiment)})</strong>
               <p style="margin:6px 0;">${esc(state.activeAnalysis.summary)}</p>
               <ul style="margin:4px 0 8px;padding-left:18px;">${state.activeAnalysis.actionItems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -1548,10 +1841,19 @@ export function createMailCenter({
               <strong>📅 Takvim Daveti: ${esc(m.calendarEvent.summary)}</strong>
               <div>${esc(m.calendarEvent.dtstart || "")} ${m.calendarEvent.location ? " · " + esc(m.calendarEvent.location) : ""}</div>
             </div>` : ""}
-            <div id="mcBodyHost" style="padding:14px;border:1px solid #E2E8F0;border-radius:10px;background:${dark ? "#1E293B" : "#fff"};min-height:200px;"></div>
-            ${Array.isArray(m.attachments) && m.attachments.length ? `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+            <div id="mcBodyHost" style="padding:18px;border:1.5px solid var(--mc-border,#CBD5E1);border-radius:12px;background:${dark ? "#1E293B" : "#fff"};min-height:${(layout === "focus" || layout === "split" || state.fullscreenReader) ? "52dvh" : "300px"};"></div>
+            ${Array.isArray(m.attachments) && m.attachments.length ? `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               ${m.attachments.map((att, idx) => `<button type="button" class="btn btn-outline btn-sm" data-mc-att="${idx}">📎 ${esc(att.filename)} (${fmtSize(att.size)})</button>`).join("")}
+              ${m.attachments.length > 1 ? `<button type="button" id="mcDownloadAllAttBtn" class="btn btn-teal btn-sm">↓ Tümünü İndir (${m.attachments.length})</button>` : ""}
             </div>` : ""}
+            <form id="mcQuickReplyForm" style="margin-top:14px;padding:12px;border:1.5px solid var(--mc-border,#CBD5E1);border-radius:12px;background:var(--mc-surface-soft,#F8FAFC);display:grid;gap:8px;">
+              <div style="font-size:12px;font-weight:700;color:var(--mc-ink,#0F172A);">Hızlı Yanıt → ${esc(fmtSender(m.from))}</div>
+              <textarea id="mcQuickReplyText" class="textarea" style="min-height:76px;" placeholder="Yanıtınızı buraya yazın (kısa yanıt imzanız otomatik eklenir)...">${esc(state.quickReplyText || "")}</textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="mcQuickReplyFullBtn" class="btn btn-outline btn-sm">Tam Editörde Aç</button>
+                <button type="submit" id="mcQuickReplySendBtn" class="btn btn-primary btn-sm">Hemen Gönder</button>
+              </div>
+            </form>
           `}
         </section>
       </div>
@@ -1572,6 +1874,7 @@ export function createMailCenter({
           <td style="display:flex;gap:6px;">
             <button type="button" class="btn btn-primary btn-sm" data-mc-replyform="${esc(s.id)}">Yanıtla</button>
             <button type="button" class="btn btn-outline btn-sm" data-mc-openform="${esc(s.id)}">CRM</button>
+            <button type="button" class="btn btn-danger btn-sm" data-mc-delform="${esc(s.id)}">Sil</button>
           </td>
         </tr>`).join("") || `<tr><td colspan="6" class="empty-state">E-posta içeren form başvurusu yok.</td></tr>`}</tbody>
       </table>
@@ -1651,7 +1954,7 @@ export function createMailCenter({
         </div>
         <div class="table-wrap"><table>
           <thead><tr><th>Ad</th><th>E-posta</th><th>Telefon</th><th>Kurum</th><th>Grup</th><th>İşlem</th></tr></thead>
-          <tbody>${list.map((c) => `<tr>
+          <tbody id="mcConTbody">${list.map((c) => `<tr>
             <td><strong>${esc(c.name || "-")}</strong></td>
             <td>${esc(c.email)}</td>
             <td>${esc(c.phone || "-")}</td>
@@ -1687,7 +1990,7 @@ export function createMailCenter({
             <strong>${esc(t.name)}</strong>
             <span class="pill ${t.builtin ? "pill-muted" : "pill-teal"}">${t.builtin ? "Hazır" : "Özel"}</span>
           </div>
-          <div style="font-size:12px;color:#64748B;margin:6px 0;"><strong>Konu:</strong> ${esc(t.subject || "-")}</div>
+          <div style="font-size:12px;color:#334155;margin:6px 0;"><strong>Konu:</strong> ${esc(t.subject || "-")}</div>
           <p style="font-size:12.5px;white-space:pre-line;margin:0 0 10px;">${esc(t.body)}</p>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-primary btn-sm" data-mc-usetpl="${esc(t.id)}">Kullan</button>
@@ -1731,7 +2034,7 @@ export function createMailCenter({
           <button type="submit" class="btn btn-danger btn-sm">Engelle</button>
         </form>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          ${state.blocklist.map((b) => `<span class="pill pill-danger">${esc(b.pattern)} <button type="button" data-mc-unblock="${esc(b.id)}" style="border:0;background:transparent;cursor:pointer;font-weight:700;">×</button></span>`).join("") || `<span style="font-size:12.5px;color:#64748B;">Engellenen adres veya domain yok.</span>`}
+          ${state.blocklist.map((b) => `<span class="pill pill-danger">${esc(b.pattern)} <button type="button" data-mc-unblock="${esc(b.id)}" style="border:0;background:transparent;cursor:pointer;font-weight:700;">×</button></span>`).join("") || `<span style="font-size:12.5px;color:#334155;">Engellenen adres veya domain yok.</span>`}
         </div>
       </div>
     </div>`;
@@ -1741,7 +2044,7 @@ export function createMailCenter({
     return `<div style="display:grid;gap:14px;">
       <div class="card card-pad">
         <h3 style="margin-bottom:8px;">Otomatik E-posta Yönlendirme Kuralı Ekle</h3>
-        <p style="font-size:12.5px;color:#64748B;margin:0 0 12px;">Orijinal ileti posta kutusunda bırakılarak belirtilen adrese kopya yönlendirilir (canlı yürütme için Cloud Functions zamanlayıcı gerekir).</p>
+        <p style="font-size:12.5px;color:#334155;margin:0 0 12px;">Orijinal ileti posta kutusunda bırakılarak belirtilen adrese kopya yönlendirilir (canlı yürütme için Cloud Functions zamanlayıcı gerekir).</p>
         <form id="mcFwdForm" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:center;">
           <select id="mcFwdAcc" class="select">${state.accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.email)}</option>`).join("")}</select>
           <input id="mcFwdTo" type="email" class="input" required placeholder="hedef@domain.com" />
@@ -1788,14 +2091,15 @@ export function createMailCenter({
           <button type="button" class="btn btn-primary btn-sm" id="mcRunArchiveBtn">365 Günden Eskileri Arşivle</button>
         </div>
         <div class="table-wrap"><table>
-          <thead><tr><th>Hesap</th><th>Gönderen</th><th>Konu</th><th>Arşiv Tarihi</th><th>Boyut</th></tr></thead>
+          <thead><tr><th>Hesap</th><th>Gönderen</th><th>Konu</th><th>Arşiv Tarihi</th><th>Boyut</th><th>İşlem</th></tr></thead>
           <tbody>${state.archiveItems.map((a) => `<tr>
             <td>${esc(a.accountEmail || a.accountId)}</td>
             <td>${esc(a.from || "-")}</td>
             <td><strong>${esc(a.subject || "-")}</strong></td>
             <td>${fmtMailDate(a.archivedAtIso, true)}</td>
             <td>${fmtSize(a.size)}</td>
-          </tr>`).join("") || `<tr><td colspan="5" class="empty-state">Arşivlenmiş ileti yok.</td></tr>`}</tbody>
+            <td><button type="button" class="btn btn-danger btn-sm" data-mc-delarchive="${esc(a.id)}">Sil</button></td>
+          </tr>`).join("") || `<tr><td colspan="6" class="empty-state">Arşivlenmiş ileti yok.</td></tr>`}</tbody>
         </table></div>
       </div>
     </div>`;
@@ -1845,10 +2149,10 @@ export function createMailCenter({
       </div>
       <div class="card card-pad">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-          <h3>SafirMail AI Günlük Yönetici Raporu</h3>
+          <h3>Akıllı Özet &amp; Günlük Yönetici Raporu</h3>
           <button type="button" class="btn btn-primary btn-sm" id="mcGenReportBtn">Rapor Üret</button>
         </div>
-        ${state.aiReport ? `<pre style="margin:0;padding:12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;white-space:pre-wrap;font-family:inherit;font-size:13px;">${esc(state.aiReport)}</pre>` : `<p style="font-size:13px;color:#64748B;margin:0;">Açık talepler, takip bekleyen teklifler ve posta hesaplarının anlık özet raporunu üretmek için tıklayın.</p>`}
+        ${state.aiReport ? `<pre style="margin:0;padding:12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;white-space:pre-wrap;font-family:inherit;font-size:13px;">${esc(state.aiReport)}</pre>` : `<p style="font-size:13px;color:#334155;margin:0;">Açık talepler, takip bekleyen teklifler ve posta hesaplarının anlık özet raporunu üretmek için tıklayın.</p>`}
       </div>
       <div class="card card-pad">
         <h3 style="margin-bottom:10px;">AI Sağlayıcı &amp; Model Tercihi</h3>
@@ -1862,7 +2166,7 @@ export function createMailCenter({
             </select>
           </div>
           <div class="field"><label>Model</label><input id="mcAiModel" class="input" value="${esc(state.prefs.aiModel || "gpt-4o-mini")}" /></div>
-          <div class="field" style="grid-column:1/-1;"><button type="submit" class="btn btn-primary btn-sm">Tercihi Kaydet</button> <span style="font-size:12px;color:#64748B;margin-left:8px;">API anahtarları güvenlik nedeniyle tarayıcıda tutulmaz; Cloud Functions Secret Manager üzerinde tanımlanır.</span></div>
+          <div class="field" style="grid-column:1/-1;"><button type="submit" class="btn btn-primary btn-sm">Tercihi Kaydet</button> <span style="font-size:12px;color:#334155;margin-left:8px;">API anahtarları güvenlik nedeniyle tarayıcıda tutulmaz; Cloud Functions Secret Manager üzerinde tanımlanır.</span></div>
         </form>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;">
@@ -1893,7 +2197,7 @@ export function createMailCenter({
           <li><strong>Uzak Görsel / Takip Pikseli Kalkanı:</strong> Varsayılan olarak açık (ileti bazında izin verilir).</li>
           <li><strong>SPF / DKIM / DMARC Kontrolü:</strong> Okuma ekranında otomatik doğrulama rozetleri.</li>
           <li><strong>Geri Alınabilir Gönderim (Undo Send):</strong> ${state.prefs.undoSendSeconds || 0} sn gecikme aktif.</li>
-          <li><strong>Canlı Cloud Function (<code>onurozbayMail</code>):</strong> ${state.backendStatus === "online" ? "Çevrimiçi ✓" : "Blaze + deploy bekleniyor"}</li>
+          <li><strong>Ortak Canlı Servis (<code>onovaakademiMail</code>):</strong> ${state.backendStatus === "online" ? "Çevrimiçi ✓ (her iki site paralel)" : "Bağlantı bekleniyor"}</li>
         </ul>
       </div>
     </div>`;
@@ -1948,11 +2252,11 @@ export function createMailCenter({
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #E2E8F0;padding-bottom:12px;">
             <div>
               <strong style="font-size:15px;">${esc(acc.email)}</strong>
-              <div style="font-size:12px;color:#64748B;">IMAP: ${esc(acc.imapHost)}:${acc.imapPort} • SMTP: ${esc(acc.smtpHost)}:${acc.smtpPort}</div>
+              <div style="font-size:12px;color:#334155;">IMAP: ${esc(acc.imapHost)}:${acc.imapPort} • SMTP: ${esc(acc.smtpHost)}:${acc.smtpPort}</div>
             </div>
             <div style="display:flex;gap:6px;">
               <button type="button" id="mcTestCredsBtn" class="btn btn-teal btn-sm">Bağlantıyı Test Et</button>
-              ${!acc.isDefault && acc.id !== "onova_info" ? `<button type="button" id="mcRemoveAccBtn" class="btn btn-danger btn-sm">Kaldır</button>` : ""}
+              ${!acc.isDefault && acc.id !== "info" && acc.id !== "onurozbay" ? `<button type="button" id="mcRemoveAccBtn" class="btn btn-danger btn-sm">Kaldır</button>` : ""}
             </div>
           </div>
           <form id="mcAccSetForm" class="form-grid">
@@ -1975,20 +2279,73 @@ export function createMailCenter({
               <div style="display:flex;gap:6px;margin-top:6px;">
                 <button type="button" id="mcSigCopyRich" class="btn btn-outline btn-sm">Görsel İmzayı Kopyala</button>
                 <button type="button" id="mcSigCopyHtml" class="btn btn-outline btn-sm">HTML Kopyala</button>
+                <button type="button" id="mcSigDownloadHtml" class="btn btn-outline btn-sm">İndir (.html)</button>
+                <button type="button" id="mcSigDarkToggle" class="btn btn-outline btn-sm">Koyu Zemin Testi</button>
               </div>
               <div id="mcSigPreview" style="margin-top:8px;padding:12px;border:1px dashed #CBD5E1;border-radius:10px;background:#fff;overflow-x:auto;"></div>
             </div>
+            <div class="field" style="grid-column:1/-1;"><label>Kısa Yanıt İmzası (Re: / Fwd: — Düz Metin)</label><textarea id="mcAsSigReply" class="textarea" style="min-height:60px;">${esc(acc.signatureReplyText || "")}</textarea></div>
+            <div class="field" style="grid-column:1/-1;"><label>Kısa Yanıt İmzası (HTML)</label><textarea id="mcAsSigReplyHtml" class="textarea" style="min-height:70px;">${esc(acc.signatureReplyHtml || "")}</textarea></div>
             <div class="field" style="grid-column:1/-1;"><label style="display:flex;gap:6px;align-items:center;"><input id="mcAsAutoOn" type="checkbox" ${acc.autoReplyEnabled ? "checked" : ""} /> Otomatik Yanıtlayıcı Aktif</label></div>
             <div class="field" style="grid-column:1/-1;"><label>Otomatik Yanıt Konusu</label><input id="mcAsAutoSubj" class="input" value="${esc(acc.autoReplySubject || "")}" /></div>
             <div class="field" style="grid-column:1/-1;"><label>Otomatik Yanıt Metni</label><textarea id="mcAsAutoBody" class="textarea">${esc(acc.autoReplyBody || "")}</textarea></div>
             <div class="field" style="grid-column:1/-1;"><button type="submit" class="btn btn-primary btn-sm">Ayarları Kaydet</button></div>
           </form>
+          <form id="mcAccPwForm" class="form-grid" style="border-top:1px solid #E2E8F0;padding-top:14px;">
+            <div class="field"><label>IMAP Sunucu</label><input id="mcAsImapHost" class="input" value="${esc(acc.imapHost || "mail.kurumsaleposta.com")}" /></div>
+            <div class="field"><label>IMAP Port</label><input id="mcAsImapPort" type="number" class="input" value="${esc(acc.imapPort || 993)}" /></div>
+            <div class="field"><label>SMTP Sunucu</label><input id="mcAsSmtpHost" class="input" value="${esc(acc.smtpHost || "mail.kurumsaleposta.com")}" /></div>
+            <div class="field"><label>SMTP Port</label><input id="mcAsSmtpPort" type="number" class="input" value="${esc(acc.smtpPort || 465)}" /></div>
+            <div class="field" style="grid-column:1/-1;"><label>Posta Parolası (AES-256-GCM şifreli kasaya kaydedilir — önce IMAP+SMTP doğrulanır)</label><input id="mcAsPw" type="password" class="input" placeholder="Yeni posta parolası" required /></div>
+            <div class="field" style="grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-navy btn-sm">Doğrula &amp; Kasaya Kaydet</button>
+              <span style="font-size:12px;color:#334155;">Parola yalnızca Cloud Functions Secret Manager anahtarıyla şifrelenerek <code>mailVault</code> içine yazılır.</span>
+            </div>
+          </form>
         </div>` : ""}
     `;
   }
 
+  function ensureMailStyles() {
+    if (document.getElementById("mc-styles")) return;
+    const styleEl = document.createElement("style");
+    styleEl.id = "mc-styles";
+    styleEl.textContent = `
+      .mc-shell { --mc-surface:#FFFFFF; --mc-surface-soft:#F8FAFC; --mc-border:#CBD5E1; --mc-ink:#0F172A; --mc-muted:#334155; --mc-accent-soft:#EFF6FF; }
+      .mc-shell.mc-dark { --mc-surface:#0F172A; --mc-surface-soft:#1E293B; --mc-border:#475569; --mc-ink:#F8FAFC; --mc-muted:#CBD5E1; --mc-accent-soft:#172554; background:#020617; color:#F1F5F9; padding:16px; border-radius:16px; }
+      .mc-shell.mc-dark .card { background:#0F172A; border-color:#475569; color:#F1F5F9; }
+      .mc-shell.mc-dark .input, .mc-shell.mc-dark .select, .mc-shell.mc-dark .textarea { background:#020617; border-color:#475569; color:#F8FAFC; }
+      .mc-shell.mc-dark .inbox-item { background:#0F172A; border-color:#334155; color:#F1F5F9; }
+      .mc-shell.mc-dark .inbox-item.active { background:#1E3A8A; border-left:4px solid #60A5FA; }
+      .mc-shell.mc-dark .inbox-item.unread { background:#172554; }
+      .mc-shell.mc-dark .btn-outline { background:#1E293B; color:#F8FAFC; border-color:#475569; }
+      .mc-shell.mc-dark th { background:#1E293B; color:#F8FAFC; border-color:#475569; }
+      .mc-shell.mc-dark td { color:#F1F5F9; border-color:#334155; }
+      .mc-grid { display:grid; gap:14px; align-items:start; }
+      .mc-grid.layout-3col { grid-template-columns:220px 350px 1fr; }
+      .mc-grid.layout-3col.no-folders { grid-template-columns:360px 1fr; }
+      .mc-grid.no-folders .mc-pane-folders { display:none !important; }
+      .mc-grid.layout-split { grid-template-columns:220px 1fr; grid-template-areas:"folders list" "reader reader"; }
+      .mc-grid.layout-split.no-folders { grid-template-columns:1fr; grid-template-areas:"list" "reader"; }
+      .mc-grid.layout-split .mc-pane-folders { grid-area:folders; }
+      .mc-grid.layout-split .mc-pane-list { grid-area:list; }
+      .mc-grid.layout-split .mc-pane-reader { grid-area:reader; }
+      .mc-grid.layout-focus { grid-template-columns:1fr; }
+      .mc-grid.layout-focus .mc-pane-folders, .mc-grid.layout-focus .mc-pane-list { display:none !important; }
+      .mc-list-scroll { max-height:66dvh; overflow-y:auto; }
+      .mc-grid.layout-split .mc-list-scroll { max-height:34dvh; }
+      .mc-pane-reader { min-height:480px; }
+      .mc-reader-fullscreen { position:fixed !important; inset:12px !important; z-index:90 !important; overflow-y:auto !important; margin:0 !important; border-radius:16px !important; box-shadow:0 24px 64px -16px rgba(2,6,23,.55) !important; background:var(--mc-surface,#fff) !important; }
+      .mc-skel { height:56px; border-radius:10px; background:linear-gradient(90deg,var(--mc-surface-soft) 25%,var(--mc-border) 50%,var(--mc-surface-soft) 75%); background-size:200% 100%; animation:mcPulse 1.3s ease-in-out infinite; opacity:.45; }
+      @keyframes mcPulse { 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+      @media (max-width: 1220px) { .mc-grid, .mc-grid.layout-3col, .mc-grid.layout-3col.no-folders, .mc-grid.layout-split { grid-template-columns: 1fr !important; grid-template-areas: none !important; } .mc-grid.layout-split .mc-pane-folders, .mc-grid.layout-split .mc-pane-list, .mc-grid.layout-split .mc-pane-reader { grid-area: auto !important; } }
+    `;
+    document.head.appendChild(styleEl);
+  }
+
   function render() {
     if (!containerEl) return;
+    ensureMailStyles();
     bindGlobalShortcuts();
     const dark = state.prefs.theme === "dark";
     const tabs = [
@@ -2001,25 +2358,16 @@ export function createMailCenter({
       ["forwarding", `Yönlendirme (${state.forwardingRules.length})`],
       ["archive", "Kota & Arşiv"],
       ["tracking", `Takip (${unansweredQuotesList().length})`],
-      ["ai", "SafirMail AI"],
+      ["ai", "Akıllı Rapor"],
       ["automation", "Otomasyon & MCP"],
       ["settings", "Hesaplar & İmzalar"],
     ];
 
     containerEl.innerHTML = `
-      <style>
-        .mc-shell.mc-dark { --mc-ink:#F1F5F9; --mc-muted:#94A3B8; background:#0F172A; color:#E2E8F0; padding:16px; border-radius:16px; }
-        .mc-shell.mc-dark .card { background:#1E293B; border-color:#334155; color:#E2E8F0; }
-        .mc-shell.mc-dark .input, .mc-shell.mc-dark .select, .mc-shell.mc-dark .textarea { background:#0F172A; border-color:#334155; color:#F1F5F9; }
-        .mc-shell.mc-dark .inbox-item { background:#1E293B; border-color:#334155; color:#E2E8F0; }
-        .mc-shell.mc-dark .inbox-item.active { background:#1E3A8A; }
-        .mc-shell.mc-dark th { background:#0F172A; color:#CBD5E1; }
-        @media (max-width: 1220px) { .mc-grid { grid-template-columns: 1fr !important; } }
-      </style>
       <div class="mc-shell ${dark ? "mc-dark" : ""}">
         <div class="page-head">
           <div>
-            <h1>SafirMail E-posta Merkezi</h1>
+            <h1>Onur Özbay &amp; ONOVA E-posta Merkezi</h1>
             <p>info@onurozbay.com.tr &amp; info@onovaakademi.com.tr — tam özellikli çoklu hesap, şablon, kural, spam kalkanı, zamanlama, arşiv ve AI destekli posta çalışma alanı.</p>
           </div>
           <div class="head-actions">
@@ -2057,13 +2405,107 @@ export function createMailCenter({
 
     bindEvents();
     if (state.wsTab === "mailbox" && state.activeMessage) {
-      renderShadowBody(containerEl.querySelector("#mcBodyHost"), state.activeMessage, state.viewMode, state.allowRemoteImages, dark);
+      renderShadowBody(containerEl.querySelector("#mcBodyHost"), state.activeMessage, state.viewMode, state.allowRemoteImages, dark, state.prefs.fontScale || 100);
     }
   }
 
   function bindEvents() {
     containerEl.querySelector("#mcPaletteBtn")?.addEventListener("click", openCommandPalette);
     containerEl.querySelector("#mcEmptyPaletteBtn")?.addEventListener("click", openCommandPalette);
+    containerEl.querySelector("#mcShortcutsBtn")?.addEventListener("click", showShortcutsModal);
+    containerEl.querySelector("#mcToggleFoldersBtn")?.addEventListener("click", () => {
+      if (state.prefs.layout === "focus") { state.prefs.layout = "3col"; state.prefs.hideFolders = false; }
+      else state.prefs.hideFolders = !state.prefs.hideFolders;
+      savePrefs();
+      render();
+    });
+    containerEl.querySelectorAll("[data-mc-layout]").forEach((b) => b.onclick = () => {
+      state.prefs.layout = b.dataset.mcLayout;
+      if (state.prefs.layout === "3col" || state.prefs.layout === "split") state.fullscreenReader = false;
+      savePrefs();
+      render();
+    });
+    containerEl.querySelector("#mcSortSel")?.addEventListener("change", (e) => { state.sortBy = e.target.value; render(); });
+    containerEl.querySelector("#mcPagePrevBtn")?.addEventListener("click", () => { if (state.page > 1) { state.page -= 1; loadMessages(); } });
+    containerEl.querySelector("#mcPageNextBtn")?.addEventListener("click", () => { if (state.page < state.totalPages) { state.page += 1; loadMessages(); } });
+    containerEl.querySelector("#mcBackToListBtn")?.addEventListener("click", () => {
+      state.fullscreenReader = false;
+      if (state.prefs.layout === "focus") { state.prefs.layout = "3col"; savePrefs(); }
+      render();
+    });
+    containerEl.querySelector("#mcPrevMsgBtn")?.addEventListener("click", () => stepMessage(-1));
+    containerEl.querySelector("#mcNextMsgBtn")?.addEventListener("click", () => stepMessage(1));
+    containerEl.querySelector("#mcZoomOutBtn")?.addEventListener("click", () => {
+      state.prefs.fontScale = Math.max(85, Number(state.prefs.fontScale || 100) - 10);
+      savePrefs();
+      renderShadowBody(containerEl.querySelector("#mcBodyHost"), state.activeMessage, state.viewMode, state.allowRemoteImages, state.prefs.theme === "dark", state.prefs.fontScale);
+      const lbl = containerEl.querySelector("#mcZoomOutBtn")?.nextElementSibling;
+      if (lbl) lbl.textContent = `${state.prefs.fontScale}%`;
+    });
+    containerEl.querySelector("#mcZoomInBtn")?.addEventListener("click", () => {
+      state.prefs.fontScale = Math.min(150, Number(state.prefs.fontScale || 100) + 10);
+      savePrefs();
+      renderShadowBody(containerEl.querySelector("#mcBodyHost"), state.activeMessage, state.viewMode, state.allowRemoteImages, state.prefs.theme === "dark", state.prefs.fontScale);
+      const lbl = containerEl.querySelector("#mcZoomOutBtn")?.nextElementSibling;
+      if (lbl) lbl.textContent = `${state.prefs.fontScale}%`;
+    });
+    containerEl.querySelector("#mcExpandReaderBtn")?.addEventListener("click", () => {
+      state.prefs.layout = state.prefs.layout === "focus" ? "3col" : "focus";
+      savePrefs();
+      render();
+    });
+    containerEl.querySelector("#mcFullscreenReaderBtn")?.addEventListener("click", () => {
+      state.fullscreenReader = !state.fullscreenReader;
+      render();
+    });
+    containerEl.querySelector("#mcCopySenderBtn")?.addEventListener("click", async () => {
+      const addr = fmtSenderEmail(state.activeMessage?.from);
+      if (!addr) return;
+      try { await navigator.clipboard.writeText(addr); toast(`Kopyalandı: ${addr}`); } catch { toast("Kopyalama başarısız.", true); }
+    });
+    containerEl.querySelector("#mcDownloadAllAttBtn")?.addEventListener("click", async () => {
+      const mNow = state.activeMessage;
+      if (!mNow?.attachments?.length) return;
+      toast(`${mNow.attachments.length} ek dosya indiriliyor...`);
+      for (let i = 0; i < mNow.attachments.length; i++) {
+        try {
+          const file = await call("downloadAttachment", { accountId: mNow.accountId, folder: mNow.folder, uid: mNow.uid, attachmentIndex: i });
+          downloadBase64(file.filename, file.contentType, file.contentBase64);
+        } catch (err) { toast(err.message, true); }
+      }
+    });
+    containerEl.querySelector("#mcQuickReplyText")?.addEventListener("input", (e) => { state.quickReplyText = e.target.value; });
+    containerEl.querySelector("#mcQuickReplyFullBtn")?.addEventListener("click", () => {
+      const mNow = state.activeMessage;
+      if (!mNow) return;
+      openCompose({ mode: "reply", message: mNow, accountId: mNow.accountId, bodyOverride: state.quickReplyText });
+    });
+    containerEl.querySelector("#mcQuickReplyForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const mNow = state.activeMessage;
+      const bodyTxt = (containerEl.querySelector("#mcQuickReplyText")?.value || "").trim();
+      if (!mNow || !bodyTxt) return toast("Lütfen yanıt metni yazın.", true);
+      const acc = state.accounts.find((a) => a.id === mNow.accountId) || state.accounts[0];
+      const seed = buildComposeSeed({ mode: "reply", message: mNow, accountEmail: acc?.email || "", bodyOverride: bodyTxt });
+      const sigTxt = acc?.signatureEnabled !== false ? (acc?.signatureReplyText || acc?.signatureText || "") : "";
+      const sigHtml = acc?.signatureEnabled !== false ? (acc?.signatureReplyHtml || esc(sigTxt).replace(/\n/g, "<br>")) : "";
+      state.quickReplyText = "";
+      queueSendWithUndo({
+        accountId: acc.id,
+        to: seed.to,
+        cc: "",
+        bcc: "",
+        subject: seed.subject,
+        priority: "normal",
+        requestReadReceipt: false,
+        text: `${seed.body}${sigTxt ? `\n\n${sigTxt}` : ""}`,
+        html: `${esc(seed.body).replace(/\n/g, "<br>")}${sigHtml ? `<br><br>${sanitizeRichHtml(sigHtml, { blockRemote: false }).html}` : ""}`,
+        inReplyTo: seed.inReplyTo,
+        references: seed.references,
+        attachments: [],
+        accountEmail: acc.email,
+      }, acc.email);
+    });
     containerEl.querySelector("#mcThemeBtn")?.addEventListener("click", () => {
       state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
       savePrefs();
@@ -2078,13 +2520,27 @@ export function createMailCenter({
       state.backendStatus = "checking";
       await loadAccounts({ withCounts: true });
       if (state.backendStatus === "online") await loadMessages({ includeFolders: true });
-      else toast("onurozbayMail Cloud Function henüz erişilebilir değil.", true);
+      else toast("Ortak e-posta servisi (onovaakademiMail) henüz erişilebilir değil.", true);
     });
     containerEl.querySelector("#mcRefreshBtn")?.addEventListener("click", async () => {
-      await Promise.all([loadExtras(), loadAccounts({ withCounts: true, silent: true })]);
-      if (state.wsTab === "mailbox" && state.backendStatus === "online") await loadMessages({ includeFolders: true });
-      render();
-      toast("SafirMail çalışma alanı yenilendi.");
+      const btn = containerEl.querySelector("#mcRefreshBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Taranıyor..."; }
+      try {
+        let scanInfo = "";
+        try {
+          const sc = await call("scanNow");
+          if (sc?.ok) scanInfo = sc.scanned > 0 ? ` (${sc.scanned} hesap tarandı, ${sc.newCount || 0} yeni ileti)` : " (henüz şifreli hesap ekli değil)";
+        } catch {
+          // Non-blocking if backend offline
+        }
+        await Promise.all([loadExtras(null, { force: true }), loadAccounts({ withCounts: true, silent: true })]);
+        if (state.wsTab === "mailbox" && state.backendStatus === "online") await loadMessages({ includeFolders: true });
+        render();
+        toast(`Posta kutuları anında güncellendi${scanInfo}.`);
+      } finally {
+        const b2 = containerEl?.querySelector("#mcRefreshBtn");
+        if (b2) { b2.disabled = false; b2.textContent = "↻ Yenile"; }
+      }
     });
 
     containerEl.querySelectorAll("[data-mc-tab]").forEach((b) => b.onclick = () => { state.wsTab = b.dataset.mcTab; render(); });
@@ -2129,22 +2585,104 @@ export function createMailCenter({
       render();
       toast(`Klasör eklendi: ${name.trim()}`);
     });
+    containerEl.querySelectorAll("[data-mc-renfolder]").forEach((btn) => btn.onclick = async () => {
+      const oldPath = btn.dataset.mcRenfolder;
+      const newPath = prompt(`"${oldPath}" klasörünün yeni adı:`, oldPath);
+      if (!newPath?.trim() || newPath.trim() === oldPath) return;
+      const key = state.activeAccountId;
+      const cleanNew = newPath.trim();
+      state.prefs.customFolders = state.prefs.customFolders || {};
+      state.prefs.customFolders[key] = (state.prefs.customFolders[key] || []).map((f) => (f === oldPath ? cleanNew : f));
+      await savePrefs();
+      if (state.backendStatus === "online" && key !== "all") {
+        await call("renameFolder", { accountId: key, oldPath, newPath: cleanNew }).catch((err) => toast(err.message, true));
+      }
+      if (state.activeFolder === oldPath) state.activeFolder = cleanNew;
+      render();
+      toast(`Klasör yeniden adlandırıldı: ${cleanNew}`);
+    });
+    containerEl.querySelectorAll("[data-mc-delfolder]").forEach((btn) => btn.onclick = async () => {
+      const path = btn.dataset.mcDelfolder;
+      if (!confirm(`"${path}" klasörü kaldırılsın mı?`)) return;
+      const key = state.activeAccountId;
+      state.prefs.customFolders = state.prefs.customFolders || {};
+      state.prefs.customFolders[key] = (state.prefs.customFolders[key] || []).filter((f) => f !== path);
+      await savePrefs();
+      if (state.backendStatus === "online" && key !== "all") {
+        await call("deleteFolder", { accountId: key, path }).catch((err) => toast(err.message, true));
+      }
+      if (state.activeFolder === path) state.activeFolder = "INBOX";
+      render();
+      toast(`Klasör kaldırıldı: ${path}`);
+    });
+    containerEl.querySelector("#mcMarkAllReadBtn")?.addEventListener("click", async () => {
+      if (state.backendStatus !== "online" || state.activeAccountId === "all") {
+        return toast("Tümünü okundu yapmak için tek bir canlı posta hesabı seçin.", true);
+      }
+      try {
+        await call("markAllRead", { accountId: state.activeAccountId, folder: state.activeFolder });
+        toast("Klasördeki tüm iletiler okundu olarak işaretlendi.");
+        await loadMessages({ includeFolders: true });
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelector("#mcEmptyFolderBtn")?.addEventListener("click", async () => {
+      if (state.backendStatus !== "online" || state.activeAccountId === "all") {
+        return toast("Klasörü boşaltmak için tek bir canlı posta hesabı seçin.", true);
+      }
+      if (!confirm(`"${state.activeFolder}" klasöründeki tüm iletiler kalıcı olarak silinecek. Devam edilsin mi?`)) return;
+      try {
+        await call("emptyFolder", { accountId: state.activeAccountId, folder: state.activeFolder });
+        toast("Klasör boşaltıldı.");
+        await loadMessages({ includeFolders: true });
+      } catch (err) { toast(err.message, true); }
+    });
     containerEl.querySelector("#mcAddLabelBtn")?.addEventListener("click", async () => {
       const label = prompt("Yeni etiket adı:");
       if (!label?.trim()) return;
       const color = prompt("Etiket rengi (hex, örn #2563EB):", "#1D4ED8") || "#1D4ED8";
       const id = uidGen("lbl");
       await setDoc(doc(db, "mailLabels", id), { tenantId: TENANT_ID, label: label.trim(), color });
-      await loadExtras();
+      await loadExtras(["labels"]);
       render();
       toast("Etiket oluşturuldu.");
     });
 
+    containerEl.querySelector("#mcSelectAll")?.addEventListener("change", (e) => {
+      const visible = getFilteredMessages();
+      if (e.target.checked) visible.forEach((it) => state.selectedKeys.add(msgKeyOf(it)));
+      else visible.forEach((it) => state.selectedKeys.delete(msgKeyOf(it)));
+      render();
+    });
     containerEl.querySelectorAll("[data-mc-sel]").forEach((cb) => cb.onclick = (e) => {
       e.stopPropagation();
       const k = cb.dataset.mcSel;
       if (cb.checked) state.selectedKeys.add(k);
       else state.selectedKeys.delete(k);
+      render();
+    });
+    containerEl.querySelectorAll("[data-mc-rowstar]").forEach((btn) => btn.onclick = async (e) => {
+      e.stopPropagation();
+      const it = state.messages.find((x) => msgKeyOf(x) === btn.dataset.mcRowstar);
+      if (!it || state.backendStatus !== "online") return toast("Canlı posta sunucusu henüz bağlı değil.", true);
+      try {
+        if (it.flagged) await call("setFlags", { accountId: it.accountId, folder: it.folder, uids: [it.uid], removeFlags: ["\\Flagged"] });
+        else await call("setFlags", { accountId: it.accountId, folder: it.folder, uids: [it.uid], addFlags: ["\\Flagged"] });
+        it.flagged = !it.flagged;
+        render();
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelectorAll("[data-mc-rowdel]").forEach((btn) => btn.onclick = async (e) => {
+      e.stopPropagation();
+      const it = state.messages.find((x) => msgKeyOf(x) === btn.dataset.mcRowdel);
+      if (!it || state.backendStatus !== "online") return toast("Canlı posta sunucusu henüz bağlı değil.", true);
+      const isPerm = /trash|çöp|deleted|junk|spam|gereksiz/i.test(it.folder || "");
+      if (isPerm && !confirm("Bu e-posta kalıcı olarak silinecek. Devam edilsin mi?")) return;
+      try {
+        await call("deleteMessages", { accountId: it.accountId, folder: it.folder, uids: [it.uid], permanent: isPerm });
+        if (state.activeMessageKey === msgKeyOf(it)) { state.activeMessage = null; state.activeMessageKey = ""; }
+        toast(isPerm ? "E-posta kalıcı olarak silindi." : "E-posta Çöp Kutusuna taşındı.");
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
     });
     containerEl.querySelectorAll("[data-mc-open]").forEach((row) => row.onclick = () => {
       const it = state.messages.find((x) => msgKeyOf(x) === row.dataset.mcOpen);
@@ -2153,11 +2691,66 @@ export function createMailCenter({
     containerEl.querySelectorAll("[data-mc-bulk]").forEach((b) => b.onclick = async () => {
       if (!state.selectedKeys.size) return toast("Önce ileti seçin.", true);
       if (state.backendStatus !== "online") return toast("Canlı posta sunucusu henüz bağlı değil.", true);
-      toast("Toplu işlem gönderiliyor...");
+      const act = b.dataset.mcBulk;
+      if (act === "delete" && /trash|çöp|deleted|junk|spam|gereksiz/i.test(state.activeFolder)) {
+        if (!confirm(`Seçili ${state.selectedKeys.size} e-posta kalıcı olarak silinecek. Devam edilsin mi?`)) return;
+      }
+      const groups = new Map();
+      for (const k of state.selectedKeys) {
+        const [accountId, folder, uidStr] = k.split("::");
+        const gk = `${accountId}::${folder}`;
+        if (!groups.has(gk)) groups.set(gk, { accountId, folder, uids: [] });
+        groups.get(gk).uids.push(Number(uidStr));
+      }
+      try {
+        for (const g of groups.values()) {
+          if (act === "read") await call("setFlags", { ...g, addFlags: ["\\Seen"] });
+          else if (act === "unread") await call("setFlags", { ...g, removeFlags: ["\\Seen"] });
+          else if (act === "star") await call("setFlags", { ...g, addFlags: ["\\Flagged"] });
+          else if (act === "unstar") await call("setFlags", { ...g, removeFlags: ["\\Flagged"] });
+          else if (act === "archive") await call("moveMessages", { ...g, targetRole: "archive", targetFolder: "Archive" });
+          else if (act === "spam") await call("moveMessages", { ...g, targetRole: "junk", targetFolder: "Junk" });
+          else if (act === "notspam") await call("moveMessages", { ...g, targetRole: "inbox", targetFolder: "INBOX" });
+          else if (act === "delete") await call("deleteMessages", { ...g, permanent: /trash|çöp|deleted|junk|spam|gereksiz/i.test(g.folder) });
+        }
+        state.selectedKeys.clear();
+        state.activeMessage = null;
+        state.activeMessageKey = "";
+        toast("Toplu işlem tamamlandı.");
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelector("#mcBulkMoveSel")?.addEventListener("change", async (e) => {
+      const target = e.target.value;
+      e.target.value = "";
+      if (!target) return;
+      if (!state.selectedKeys.size) return toast("Önce ileti seçin.", true);
+      if (state.backendStatus !== "online") return toast("Canlı posta sunucusu henüz bağlı değil.", true);
+      const groups = new Map();
+      for (const k of state.selectedKeys) {
+        const [accountId, folder, uidStr] = k.split("::");
+        const gk = `${accountId}::${folder}`;
+        if (!groups.has(gk)) groups.set(gk, { accountId, folder, uids: [] });
+        groups.get(gk).uids.push(Number(uidStr));
+      }
+      try {
+        for (const g of groups.values()) {
+          await call("moveMessages", { ...g, targetRole: target, targetFolder: target });
+        }
+        state.selectedKeys.clear();
+        state.activeMessage = null;
+        state.activeMessageKey = "";
+        toast("Seçilen iletiler taşındı.");
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
     });
     containerEl.querySelector("#mcRunRulesBtn")?.addEventListener("click", async () => {
-      if (state.backendStatus !== "online") return toast(`${state.rules.length} kural kayıtlı; canlı IMAP bağlandığında otomatik uygulanır.`);
-      try { await call("applyRules", { accountId: state.activeAccountId, folder: state.activeFolder }); toast("Kurallar uygulandı."); } catch (err) { toast(err.message, true); }
+      if (state.backendStatus !== "online") return toast(`${state.rules.length} kural kayıtlı; ortak e-posta servisi bağlandığında otomatik uygulanır.`);
+      try {
+        const res = await call("applyRules", { accountId: state.activeAccountId, folder: state.activeFolder });
+        toast(`${res?.matched || 0} iletiye kural uygulandı.`);
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
     });
 
     // Reading pane actions
@@ -2165,6 +2758,87 @@ export function createMailCenter({
     containerEl.querySelector("#mcReplyBtn")?.addEventListener("click", () => am && openCompose({ mode: "reply", message: am, accountId: am.accountId }));
     containerEl.querySelector("#mcReplyAllBtn")?.addEventListener("click", () => am && openCompose({ mode: "replyAll", message: am, accountId: am.accountId }));
     containerEl.querySelector("#mcFwdBtn")?.addEventListener("click", () => am && openCompose({ mode: "forward", message: am, accountId: am.accountId }));
+    containerEl.querySelector("#mcMarkUnreadBtn")?.addEventListener("click", async () => {
+      if (!am) return;
+      try {
+        await call("setFlags", { accountId: am.accountId, folder: am.folder, uids: [am.uid], removeFlags: ["\\Seen"] });
+        const row = state.messages.find((x) => msgKeyOf(x) === msgKeyOf(am));
+        if (row) row.seen = false;
+        const acc = state.accounts.find((a) => a.id === am.accountId);
+        if (acc?.summary) acc.summary.inboxUnseen = Number(acc.summary.inboxUnseen || 0) + 1;
+        notifyUnread();
+        toast("Okunmadı olarak işaretlendi.");
+        render();
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelector("#mcStarBtn")?.addEventListener("click", async () => {
+      if (!am) return;
+      const row = state.messages.find((x) => msgKeyOf(x) === msgKeyOf(am));
+      const flagged = Boolean(row?.flagged);
+      try {
+        if (flagged) await call("setFlags", { accountId: am.accountId, folder: am.folder, uids: [am.uid], removeFlags: ["\\Flagged"] });
+        else await call("setFlags", { accountId: am.accountId, folder: am.folder, uids: [am.uid], addFlags: ["\\Flagged"] });
+        if (row) row.flagged = !flagged;
+        toast(flagged ? "Yıldız kaldırıldı." : "Yıldızlandı.");
+        render();
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelector("#mcArchiveBtn")?.addEventListener("click", async () => {
+      if (!am) return;
+      const isBack = /archive|arşiv|trash|çöp|deleted/i.test(am.folder || "");
+      try {
+        await call("moveMessages", { accountId: am.accountId, folder: am.folder, uids: [am.uid], targetRole: isBack ? "inbox" : "archive", targetFolder: isBack ? "INBOX" : "Archive" });
+        state.activeMessage = null;
+        state.activeMessageKey = "";
+        toast(isBack ? "Gelen Kutusuna taşındı." : "Arşive taşındı.");
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelector("#mcSpamBtn")?.addEventListener("click", async () => {
+      if (!am) return;
+      const inSpam = /junk|spam|gereksiz/i.test(am.folder || "");
+      try {
+        await call("moveMessages", { accountId: am.accountId, folder: am.folder, uids: [am.uid], targetRole: inSpam ? "inbox" : "junk", targetFolder: inSpam ? "INBOX" : "Junk" });
+        state.activeMessage = null;
+        state.activeMessageKey = "";
+        toast(inSpam ? "İleti Gelen Kutusuna geri taşındı." : "Spam (Gereksiz) klasörüne taşındı.");
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelector("#mcDeleteBtn")?.addEventListener("click", async () => {
+      if (!am) return;
+      const isPerm = /trash|çöp|deleted|junk|spam|gereksiz/i.test(am.folder || "");
+      if (isPerm && !confirm("Bu e-posta kalıcı olarak silinecek. Devam edilsin mi?")) return;
+      try {
+        await call("deleteMessages", { accountId: am.accountId, folder: am.folder, uids: [am.uid], permanent: isPerm });
+        state.activeMessage = null;
+        state.activeMessageKey = "";
+        toast(isPerm ? "E-posta kalıcı olarak silindi." : "E-posta Çöp Kutusuna taşındı.");
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelector("#mcMoveSel")?.addEventListener("change", async (e) => {
+      const target = e.target.value;
+      e.target.value = "";
+      if (!am || !target) return;
+      try {
+        await call("moveMessages", { accountId: am.accountId, folder: am.folder, uids: [am.uid], targetRole: target, targetFolder: target });
+        state.activeMessage = null;
+        state.activeMessageKey = "";
+        toast("İleti seçilen klasöre taşındı.");
+        await loadMessages({ includeFolders: false });
+      } catch (err) { toast(err.message, true); }
+    });
+    containerEl.querySelector("#mcPrintBtn")?.addEventListener("click", () => {
+      if (!am) return;
+      const win = window.open("", "_blank", "width=820,height=680");
+      if (!win) return toast("Yazdırma penceresi tarayıcı tarafından engellendi.", true);
+      const safeBody = sanitizeRichHtml(am.html || esc(am.text || "").replace(/\n/g, "<br>"), { blockRemote: !state.allowRemoteImages }).html;
+      win.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${esc(am.subject || "E-posta")}</title><style>body{font-family:Inter,Arial,sans-serif;padding:28px;color:#0F172A;line-height:1.55;}h1{font-size:20px;margin:0 0 8px;}.meta{font-size:12.5px;color:#475569;border-bottom:1px solid #CBD5E1;padding-bottom:12px;margin-bottom:18px;}</style></head><body><h1>${esc(am.subject || "(Konusuz)")}</h1><div class="meta"><strong>Kimden:</strong> ${esc(fmtAddrLine(am.from))}<br><strong>Kime:</strong> ${esc(fmtRecipients(am.to))}<br><strong>Tarih:</strong> ${esc(fmtMailDate(am.date, true))}</div><div>${safeBody}</div></body></html>`);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 250);
+    });
     containerEl.querySelector("#mcPinBtn")?.addEventListener("click", () => am && togglePin(msgKeyOf(am)));
     containerEl.querySelector("#mcSnoozeSel")?.addEventListener("change", (e) => {
       if (!am || !e.target.value) return;
@@ -2188,7 +2862,15 @@ export function createMailCenter({
       const pat = fmtSenderEmail(am.from);
       if (!pat) return;
       await setDoc(doc(db, "mailSpamBlocklist", pat.replace(/[^a-z0-9@._-]/g, "_")), { tenantId: TENANT_ID, pattern: pat, createdAt: serverTimestamp() });
-      await loadExtras();
+      await loadExtras(["blocklist"]);
+      if (state.backendStatus === "online" && !/junk|spam|gereksiz/i.test(am.folder || "")) {
+        await call("moveMessages", { accountId: am.accountId, folder: am.folder, uids: [am.uid], targetRole: "junk", targetFolder: "Junk" }).catch(() => {});
+        state.activeMessage = null;
+        state.activeMessageKey = "";
+        await loadMessages({ includeFolders: false });
+        toast(`${pat} engellendi ve Spam klasörüne taşındı.`);
+        return;
+      }
       toast(`${pat} engellendi.`);
       render();
     });
@@ -2239,50 +2921,112 @@ export function createMailCenter({
       if (s) openCompose({ toOverride: s.email, subjectOverride: `Re: ${s.courseTitle || "Talebiniz"}`, bodyOverride: `Merhaba ${s.fullName || ""},\n\n` });
     });
     containerEl.querySelectorAll("[data-mc-openform]").forEach((b) => b.onclick = () => openSubmission?.(b.dataset.mcOpenform));
+    containerEl.querySelectorAll("[data-mc-delform]").forEach((b) => b.onclick = async () => {
+      const id = b.dataset.mcDelform;
+      const s = getSubmissions().find((x) => x.id === id);
+      if (!confirm(`${s?.fullName || "Bu"} form mesajını kalıcı olarak silmek istiyor musunuz?`)) return;
+      try {
+        await deleteDoc(doc(db, "form_submissions", id));
+        toast("Form mesajı silindi.");
+        render();
+      } catch (err) { toast(err?.message || "Form mesajı silinemedi.", true); }
+    });
+    containerEl.querySelectorAll("[data-mc-delarchive]").forEach((b) => b.onclick = async () => {
+      if (!confirm("Bu arşiv kaydını silmek istiyor musunuz?")) return;
+      try {
+        await deleteDoc(doc(db, "mailArchive", b.dataset.mcDelarchive));
+        await loadExtras(["archive"]);
+        render();
+        toast("Arşiv kaydı silindi.");
+      } catch (err) { toast(err?.message || "Arşiv kaydı silinemedi.", true); }
+    });
 
     // Drafts & Scheduled
     containerEl.querySelectorAll("[data-mc-sendnow]").forEach((b) => b.onclick = async () => {
       const s = state.scheduled.find((x) => x.id === b.dataset.mcSendnow);
       if (!s) return;
       await deleteDoc(doc(db, "mailScheduled", s.id)).catch(() => {});
-      await loadExtras();
+      await loadExtras(["scheduled"]);
       executeRealSend({ ...s, accountId: s.accountId }, s.accountEmail || "info@onurozbay.com.tr");
     });
     containerEl.querySelectorAll("[data-mc-cancelsch]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailScheduled", b.dataset.mcCancelsch));
-      await loadExtras();
-      render();
-      toast("Zamanlanmış gönderim iptal edildi.");
+      try {
+        await deleteDoc(doc(db, "mailScheduled", b.dataset.mcCancelsch));
+        await loadExtras(["scheduled"]);
+        render();
+        toast("Zamanlanmış gönderim iptal edildi.");
+      } catch (err) { toast(err?.message || "İptal edilemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-opendraft]").forEach((b) => b.onclick = () => {
       const d = state.drafts.find((x) => x.id === b.dataset.mcOpendraft);
       if (d) openCompose({ mode: "draft", message: d, accountId: d.accountId });
     });
     containerEl.querySelectorAll("[data-mc-deldraft]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailDrafts", b.dataset.mcDeldraft));
-      await loadExtras();
-      render();
-      toast("Taslak silindi.");
+      try {
+        await deleteDoc(doc(db, "mailDrafts", b.dataset.mcDeldraft));
+        await loadExtras(["drafts"]);
+        render();
+        toast("Taslak silindi.");
+      } catch (err) { toast(err?.message || "Taslak silinemedi.", true); }
     });
 
-    // Contacts
-    containerEl.querySelector("#mcConSearch")?.addEventListener("input", (e) => { state.contactSearch = e.target.value; render(); });
+    // Contacts (targeted tbody update preserves input focus!)
+    let conSearchTimer = 0;
+    const bindContactActions = () => {
+      containerEl.querySelectorAll("[data-mc-mailto]").forEach((b) => b.onclick = () => openCompose({ toOverride: b.dataset.mcMailto }));
+      containerEl.querySelectorAll("[data-mc-delcon]").forEach((b) => b.onclick = async () => {
+        try {
+          await deleteDoc(doc(db, "mailContacts", b.dataset.mcDelcon));
+          await loadExtras(["contacts"]);
+          render();
+          toast("Kişi silindi.");
+        } catch (err) { toast(err?.message || "Kişi silinemedi.", true); }
+      });
+    };
+    containerEl.querySelector("#mcConSearch")?.addEventListener("input", (e) => {
+      state.contactSearch = e.target.value;
+      clearTimeout(conSearchTimer);
+      conSearchTimer = setTimeout(() => {
+        const tbody = containerEl?.querySelector("#mcConTbody");
+        if (!tbody) return;
+        const q = state.contactSearch.toLocaleLowerCase("tr-TR");
+        const nextList = state.contacts.filter((c) => {
+          if (state.contactGroupFilter !== "all" && (c.group || "Genel") !== state.contactGroupFilter) return false;
+          if (!q) return true;
+          return `${c.name || ""} ${c.email || ""} ${c.company || ""} ${c.phone || ""}`.toLocaleLowerCase("tr-TR").includes(q);
+        });
+        tbody.innerHTML = nextList.map((c) => `<tr>
+          <td><strong>${esc(c.name || "-")}</strong></td>
+          <td>${esc(c.email)}</td>
+          <td>${esc(c.phone || "-")}</td>
+          <td>${esc(c.company || "-")}</td>
+          <td><span class="pill pill-muted">${esc(c.group || "Genel")}</span></td>
+          <td style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" data-mc-mailto="${esc(c.email)}">Yaz</button>
+            <button type="button" class="btn btn-danger btn-sm" data-mc-delcon="${esc(c.id)}">Sil</button>
+          </td>
+        </tr>`).join("") || `<tr><td colspan="6" class="empty-state">Kişi bulunamadı.</td></tr>`;
+        bindContactActions();
+      }, 90);
+    });
     containerEl.querySelectorAll("[data-mc-cgrp]").forEach((b) => b.onclick = () => { state.contactGroupFilter = b.dataset.mcCgrp; render(); });
     containerEl.querySelector("#mcConForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = containerEl.querySelector("#mcConEmail").value.trim().toLowerCase();
-      await setDoc(doc(db, "mailContacts", email.replace(/[^a-z0-9@._-]/g, "_").slice(0, 100)), {
-        tenantId: TENANT_ID,
-        email,
-        name: containerEl.querySelector("#mcConName").value.trim(),
-        phone: containerEl.querySelector("#mcConPhone").value.trim(),
-        company: containerEl.querySelector("#mcConComp").value.trim(),
-        group: containerEl.querySelector("#mcConGrp").value,
-        createdAt: serverTimestamp(),
-      }, { merge: true });
-      await loadExtras();
-      render();
-      toast("Kişi kaydedildi.");
+      try {
+        await setDoc(doc(db, "mailContacts", email.replace(/[^a-z0-9@._-]/g, "_").slice(0, 100)), {
+          tenantId: TENANT_ID,
+          email,
+          name: containerEl.querySelector("#mcConName").value.trim(),
+          phone: containerEl.querySelector("#mcConPhone").value.trim(),
+          company: containerEl.querySelector("#mcConComp").value.trim(),
+          group: containerEl.querySelector("#mcConGrp").value,
+          createdAt: serverTimestamp(),
+        }, { merge: true });
+        await loadExtras(["contacts"]);
+        render();
+        toast("Kişi kaydedildi.");
+      } catch (err) { toast(err?.message || "Kişi kaydedilemedi.", true); }
     });
     containerEl.querySelector("#mcConImport")?.addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
@@ -2291,84 +3035,93 @@ export function createMailCenter({
       for (const r of rows) {
         await setDoc(doc(db, "mailContacts", r.email.replace(/[^a-z0-9@._-]/g, "_").slice(0, 100)), { tenantId: TENANT_ID, ...r, createdAt: serverTimestamp() }, { merge: true });
       }
-      await loadExtras();
+      await loadExtras(["contacts"]);
       render();
       toast(`${rows.length} kişi içe aktarıldı.`);
     });
     containerEl.querySelector("#mcConExport")?.addEventListener("click", () => {
       const lines = ["name,email,phone,company,group", ...state.contacts.map((c) => [c.name, c.email, c.phone, c.company, c.group].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))];
-      downloadText("safirmail-kisiler.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+      downloadText("onurozbay-kisiler.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
     });
-    containerEl.querySelectorAll("[data-mc-mailto]").forEach((b) => b.onclick = () => openCompose({ toOverride: b.dataset.mcMailto }));
-    containerEl.querySelectorAll("[data-mc-delcon]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailContacts", b.dataset.mcDelcon));
-      await loadExtras();
-      render();
-      toast("Kişi silindi.");
-    });
+    bindContactActions();
 
     // Templates
     containerEl.querySelector("#mcTplForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      await addDoc(collection(db, "mailTemplates"), {
-        tenantId: TENANT_ID,
-        name: containerEl.querySelector("#mcTplName").value.trim(),
-        subject: containerEl.querySelector("#mcTplSubj").value.trim(),
-        body: containerEl.querySelector("#mcTplBody").value,
-        createdAt: serverTimestamp(),
-      });
-      await loadExtras();
-      render();
-      toast("Şablon kaydedildi.");
+      try {
+        await addDoc(collection(db, "mailTemplates"), {
+          tenantId: TENANT_ID,
+          name: containerEl.querySelector("#mcTplName").value.trim(),
+          subject: containerEl.querySelector("#mcTplSubj").value.trim(),
+          body: containerEl.querySelector("#mcTplBody").value,
+          createdAt: serverTimestamp(),
+        });
+        await loadExtras(["templates"]);
+        render();
+        toast("Şablon kaydedildi.");
+      } catch (err) { toast(err?.message || "Şablon kaydedilemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-usetpl]").forEach((b) => b.onclick = () => {
       const tpl = [...BUILTIN_TEMPLATES, ...state.templates].find((x) => x.id === b.dataset.mcUsetpl);
       if (tpl) openCompose({ subjectOverride: applyTemplateVars(tpl.subject), bodyOverride: applyTemplateVars(tpl.body) });
     });
     containerEl.querySelectorAll("[data-mc-deltpl]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailTemplates", b.dataset.mcDeltpl));
-      await loadExtras();
-      render();
-      toast("Şablon silindi.");
+      try {
+        await deleteDoc(doc(db, "mailTemplates", b.dataset.mcDeltpl));
+        await loadExtras(["templates"]);
+        render();
+        toast("Şablon silindi.");
+      } catch (err) { toast(err?.message || "Şablon silinemedi.", true); }
     });
 
     // Rules & Blocklist
     containerEl.querySelector("#mcRuleForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      await addDoc(collection(db, "mailRules"), {
-        tenantId: TENANT_ID,
-        name: containerEl.querySelector("#mcRuleName").value.trim(),
-        field: containerEl.querySelector("#mcRuleField").value,
-        condition: containerEl.querySelector("#mcRuleCond").value,
-        value: containerEl.querySelector("#mcRuleVal").value.trim(),
-        action: containerEl.querySelector("#mcRuleAct").value,
-        target: containerEl.querySelector("#mcRuleTarget").value.trim(),
-        enabled: true,
-        createdAt: serverTimestamp(),
-      });
-      await loadExtras();
-      render();
-      toast("Kural eklendi.");
+      try {
+        const tgt = containerEl.querySelector("#mcRuleTarget").value.trim();
+        await addDoc(collection(db, "mailRules"), {
+          tenantId: TENANT_ID,
+          accountId: state.activeAccountId === "all" ? "all" : state.activeAccountId,
+          name: containerEl.querySelector("#mcRuleName").value.trim(),
+          field: containerEl.querySelector("#mcRuleField").value,
+          condition: containerEl.querySelector("#mcRuleCond").value,
+          value: containerEl.querySelector("#mcRuleVal").value.trim(),
+          action: containerEl.querySelector("#mcRuleAct").value,
+          target: tgt,
+          targetFolder: tgt,
+          enabled: true,
+          createdAt: serverTimestamp(),
+        });
+        await loadExtras(["rules"]);
+        render();
+        toast("Kural eklendi.");
+      } catch (err) { toast(err?.message || "Kural eklenemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-delrule]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailRules", b.dataset.mcDelrule));
-      await loadExtras();
-      render();
-      toast("Kural silindi.");
+      try {
+        await deleteDoc(doc(db, "mailRules", b.dataset.mcDelrule));
+        await loadExtras(["rules"]);
+        render();
+        toast("Kural silindi.");
+      } catch (err) { toast(err?.message || "Kural silinemedi.", true); }
     });
     containerEl.querySelector("#mcBlockForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const pat = containerEl.querySelector("#mcBlockPattern").value.trim().toLowerCase();
-      await setDoc(doc(db, "mailSpamBlocklist", pat.replace(/[^a-z0-9@._-]/g, "_").slice(0, 100)), { tenantId: TENANT_ID, pattern: pat, createdAt: serverTimestamp() });
-      await loadExtras();
-      render();
-      toast(`${pat} engellendi.`);
+      try {
+        await setDoc(doc(db, "mailSpamBlocklist", pat.replace(/[^a-z0-9@._-]/g, "_").slice(0, 100)), { tenantId: TENANT_ID, pattern: pat, createdAt: serverTimestamp() });
+        await loadExtras(["blocklist"]);
+        render();
+        toast(`${pat} engellendi.`);
+      } catch (err) { toast(err?.message || "Engelleme başarısız.", true); }
     });
     containerEl.querySelectorAll("[data-mc-unblock]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailSpamBlocklist", b.dataset.mcUnblock));
-      await loadExtras();
-      render();
-      toast("Engel kaldırıldı.");
+      try {
+        await deleteDoc(doc(db, "mailSpamBlocklist", b.dataset.mcUnblock));
+        await loadExtras(["blocklist"]);
+        render();
+        toast("Engel kaldırıldı.");
+      } catch (err) { toast(err?.message || "Engel kaldırılamadı.", true); }
     });
 
     // Forwarding
@@ -2376,36 +3129,42 @@ export function createMailCenter({
       e.preventDefault();
       const accId = containerEl.querySelector("#mcFwdAcc").value;
       const src = state.accounts.find((a) => a.id === accId);
-      await addDoc(collection(db, "mailForwardingRules"), {
-        tenantId: TENANT_ID,
-        accountId: accId,
-        sourceEmail: src?.email || accId,
-        forwardTo: containerEl.querySelector("#mcFwdTo").value.trim().toLowerCase(),
-        includeAttachments: containerEl.querySelector("#mcFwdAtt").checked,
-        enabled: true,
-        createdAt: serverTimestamp(),
-      });
-      await loadExtras();
-      render();
-      toast("Yönlendirme kuralı eklendi.");
+      try {
+        await addDoc(collection(db, "mailForwardingRules"), {
+          tenantId: TENANT_ID,
+          accountId: accId,
+          sourceEmail: src?.email || accId,
+          forwardTo: containerEl.querySelector("#mcFwdTo").value.trim().toLowerCase(),
+          includeAttachments: containerEl.querySelector("#mcFwdAtt").checked,
+          enabled: true,
+          createdAt: serverTimestamp(),
+        });
+        await loadExtras(["forwarding"]);
+        render();
+        toast("Yönlendirme kuralı eklendi.");
+      } catch (err) { toast(err?.message || "Kural eklenemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-togfwd]").forEach((b) => b.onclick = async () => {
       const r = state.forwardingRules.find((x) => x.id === b.dataset.mcTogfwd);
       if (!r) return;
-      await setDoc(doc(db, "mailForwardingRules", r.id), { enabled: r.enabled === false }, { merge: true });
-      await loadExtras();
-      render();
+      try {
+        await setDoc(doc(db, "mailForwardingRules", r.id), { enabled: r.enabled === false }, { merge: true });
+        await loadExtras(["forwarding"]);
+        render();
+      } catch (err) { toast(err?.message || "Güncellenemedi.", true); }
     });
     containerEl.querySelectorAll("[data-mc-delfwd]").forEach((b) => b.onclick = async () => {
-      await deleteDoc(doc(db, "mailForwardingRules", b.dataset.mcDelfwd));
-      await loadExtras();
-      render();
-      toast("Yönlendirme kuralı silindi.");
+      try {
+        await deleteDoc(doc(db, "mailForwardingRules", b.dataset.mcDelfwd));
+        await loadExtras(["forwarding"]);
+        render();
+        toast("Yönlendirme kuralı silindi.");
+      } catch (err) { toast(err?.message || "Silinemedi.", true); }
     });
 
     // Archive
     containerEl.querySelector("#mcRunArchiveBtn")?.addEventListener("click", async () => {
-      if (state.backendStatus !== "online") return toast("Toplu IMAP arşivleme için `onurozbayMail` Cloud Function gerekir.", true);
+      if (state.backendStatus !== "online") return toast("Toplu IMAP arşivleme için ortak e-posta servisi (onovaakademiMail) gerekir.", true);
       try { await call("archiveMessages", { accountId: state.activeAccountId, olderThanDays: 365 }); toast("Arşivleme tamamlandı."); } catch (err) { toast(err.message, true); }
     });
 
@@ -2420,7 +3179,7 @@ export function createMailCenter({
       const subs = getSubmissions().filter((s) => !s.isArchived && s.status !== "spam");
       const pending = unansweredQuotesList().length;
       state.aiReport = [
-        `SafirMail AI Günlük Yönetici Raporu — ${new Date().toLocaleString("tr-TR")}`,
+        `Onur Özbay & ONOVA Günlük E-posta Raporu — ${new Date().toLocaleString("tr-TR")}`,
         `• Tanımlı Hesaplar: ${state.accounts.map((a) => a.email).join(", ")}`,
         `• Canlı IMAP Durumu: ${state.backendStatus === "online" ? "Bağlı" : "Cloud Functions yayını bekleniyor"}`,
         `• Aktif Form / Lead Kaydı: ${subs.length}`,
@@ -2461,26 +3220,28 @@ export function createMailCenter({
       e.preventDefault();
       const email = containerEl.querySelector("#mcNaEmail").value.trim().toLowerCase();
       const id = uidGen("acc");
-      await setDoc(doc(db, "mailAccountMeta", id), {
-        tenantId: TENANT_ID,
-        email,
-        displayName: containerEl.querySelector("#mcNaName").value.trim() || email,
-        department: containerEl.querySelector("#mcNaDept").value.trim(),
-        color: containerEl.querySelector("#mcNaColor").value || "#1D4ED8",
-        imapHost: containerEl.querySelector("#mcNaImapHost").value.trim(),
-        imapPort: Number(containerEl.querySelector("#mcNaImapPort").value || 993),
-        smtpHost: containerEl.querySelector("#mcNaSmtpHost").value.trim(),
-        smtpPort: Number(containerEl.querySelector("#mcNaSmtpPort").value || 465),
-        quotaLimitMb: Number(containerEl.querySelector("#mcNaQuota").value || 1024),
-        allowedRoles: ["super_admin", "admin"],
-        signatureEnabled: true,
-        updatedAt: serverTimestamp(),
-      });
-      state.showAddAccount = false;
-      state.editingAccountId = id;
-      await loadExtras();
-      render();
-      toast(`${email} eklendi.`);
+      try {
+        await setDoc(doc(db, "mailAccountSettings", id), {
+          tenantId: TENANT_ID,
+          email,
+          displayName: containerEl.querySelector("#mcNaName").value.trim() || email,
+          department: containerEl.querySelector("#mcNaDept").value.trim(),
+          color: containerEl.querySelector("#mcNaColor").value || "#1D4ED8",
+          imapHost: containerEl.querySelector("#mcNaImapHost").value.trim(),
+          imapPort: Number(containerEl.querySelector("#mcNaImapPort").value || 993),
+          smtpHost: containerEl.querySelector("#mcNaSmtpHost").value.trim(),
+          smtpPort: Number(containerEl.querySelector("#mcNaSmtpPort").value || 465),
+          quotaLimitMb: Number(containerEl.querySelector("#mcNaQuota").value || 1024),
+          allowedRoles: ["super_admin", "admin"],
+          signatureEnabled: true,
+          updatedAt: serverTimestamp(),
+        });
+        state.showAddAccount = false;
+        state.editingAccountId = id;
+        await loadExtras(["accounts"]);
+        render();
+        toast(`${email} eklendi.`);
+      } catch (err) { toast(err?.message || "Hesap eklenemedi.", true); }
     });
     containerEl.querySelector("#mcTestCredsBtn")?.addEventListener("click", async () => {
       try {
@@ -2489,11 +3250,20 @@ export function createMailCenter({
       } catch (err) { toast(err.message, true); }
     });
     containerEl.querySelector("#mcRemoveAccBtn")?.addEventListener("click", async () => {
-      if (!confirm("Bu posta hesabı kaldırılsın mı?")) return;
-      await deleteDoc(doc(db, "mailAccountMeta", state.editingAccountId)).catch(() => {});
-      await loadExtras();
-      render();
-      toast("Hesap kaldırıldı.");
+      if (state.editingAccountId === "onurozbay" || state.editingAccountId === "info") {
+        return toast("Ana kurumsal hesaplar silinemez.", true);
+      }
+      if (!confirm("Bu posta hesabı ve kasa kaydı kaldırılsın mı?")) return;
+      try {
+        if (state.backendStatus === "online") {
+          await call("removeAccount", { accountId: state.editingAccountId });
+        } else {
+          await deleteDoc(doc(db, "mailAccountSettings", state.editingAccountId)).catch(() => {});
+        }
+        await loadExtras(["accounts"]);
+        render();
+        toast("Hesap kaldırıldı.");
+      } catch (err) { toast(err.message, true); }
     });
 
     const sigHtmlEl = containerEl.querySelector("#mcAsSigHtml");
@@ -2502,15 +3272,19 @@ export function createMailCenter({
     const renderSigPrev = () => {
       if (!sigPrevEl) return;
       const raw = (sigHtmlEl?.value || "").trim();
-      sigPrevEl.innerHTML = raw ? raw.replace(/<script[\s\S]*?<\/script>/gi, "") : `<span style="font-size:12px;color:#94A3B8;">Önizleme için hazır imza seçin veya HTML girin.</span>`;
+      sigPrevEl.innerHTML = raw ? sanitizeRichHtml(raw, { blockRemote: false }).html : `<span style="font-size:12px;color:#475569;">Önizleme için hazır imza seçin veya HTML girin.</span>`;
     };
     renderSigPrev();
     sigHtmlEl?.addEventListener("input", renderSigPrev);
     containerEl.querySelectorAll("[data-sig-preset]").forEach((btn) => btn.onclick = () => {
       const p = SIG_PRESETS[btn.dataset.sigPreset];
       if (!p) return;
+      const sigReplyEl = containerEl.querySelector("#mcAsSigReply");
+      const sigReplyHtmlEl = containerEl.querySelector("#mcAsSigReplyHtml");
       if (sigTextEl) sigTextEl.value = p.text;
       if (sigHtmlEl) sigHtmlEl.value = p.html;
+      if (sigReplyEl && p.replyText) sigReplyEl.value = p.replyText;
+      if (sigReplyHtmlEl && p.replyHtml) sigReplyHtmlEl.value = p.replyHtml;
       renderSigPrev();
       toast("İmza şablonu yüklendi. Kaydetmek için Ayarları Kaydet'e basın.");
     });
@@ -2528,8 +3302,23 @@ export function createMailCenter({
     containerEl.querySelector("#mcSigCopyHtml")?.addEventListener("click", async () => {
       const htmlVal = (sigHtmlEl?.value || "").trim();
       if (!htmlVal) return toast("Önce bir HTML imza girin.", true);
-      await navigator.clipboard.writeText(htmlVal);
-      toast("HTML kodu kopyalandı.");
+      try {
+        await navigator.clipboard.writeText(htmlVal);
+        toast("HTML kodu kopyalandı.");
+      } catch { toast("Kopyalama başarısız oldu.", true); }
+    });
+    containerEl.querySelector("#mcSigDownloadHtml")?.addEventListener("click", () => {
+      const htmlVal = (sigHtmlEl?.value || "").trim();
+      if (!htmlVal) return toast("Önce bir HTML imza girin.", true);
+      downloadText(`imza-${state.editingAccountId}.html`, htmlVal, "text/html;charset=utf-8");
+      toast("HTML imza indirildi.");
+    });
+    containerEl.querySelector("#mcSigDarkToggle")?.addEventListener("click", (e) => {
+      if (!sigPrevEl) return;
+      const isDark = sigPrevEl.dataset.dark === "1";
+      sigPrevEl.dataset.dark = isDark ? "0" : "1";
+      sigPrevEl.style.background = isDark ? "#FFFFFF" : "#1E293B";
+      e.currentTarget.textContent = isDark ? "Koyu Zemin Testi" : "Açık Zemin";
     });
 
     containerEl.querySelector("#mcAccSetForm")?.addEventListener("submit", async (e) => {
@@ -2546,6 +3335,8 @@ export function createMailCenter({
         signatureEnabled: containerEl.querySelector("#mcAsSigOn").checked,
         signatureText: containerEl.querySelector("#mcAsSig").value,
         signatureHtml: containerEl.querySelector("#mcAsSigHtml").value,
+        signatureReplyText: containerEl.querySelector("#mcAsSigReply")?.value || "",
+        signatureReplyHtml: containerEl.querySelector("#mcAsSigReplyHtml")?.value || "",
         autoReplyEnabled: containerEl.querySelector("#mcAsAutoOn").checked,
         autoReplySubject: containerEl.querySelector("#mcAsAutoSubj").value.trim(),
         autoReplyBody: containerEl.querySelector("#mcAsAutoBody").value,
@@ -2557,10 +3348,55 @@ export function createMailCenter({
         allowedRoles: ["super_admin", "admin"],
         updatedAt: serverTimestamp(),
       };
-      await setDoc(doc(db, "mailAccountMeta", acc.id), patch, { merge: true });
-      await loadExtras();
+      if (state.backendStatus === "online") {
+        try {
+          await call("saveAccountSettings", {
+            accountId: acc.id,
+            displayName: patch.displayName,
+            department: patch.department,
+            defaultReplyTo: patch.defaultReplyTo,
+            color: patch.color,
+            signatureEnabled: patch.signatureEnabled,
+            signatureText: patch.signatureText,
+            signatureHtml: patch.signatureHtml,
+            signatureReplyText: patch.signatureReplyText,
+            signatureReplyHtml: patch.signatureReplyHtml,
+            autoReplyEnabled: patch.autoReplyEnabled,
+            autoReplySubject: patch.autoReplySubject,
+            autoReplyBody: patch.autoReplyBody,
+            allowedRoles: patch.allowedRoles,
+          });
+        } catch (err) {
+          return toast(err.message, true);
+        }
+      } else {
+        await setDoc(doc(db, "mailAccountSettings", acc.id), patch, { merge: true });
+      }
+      await loadExtras(["accounts"]);
       render();
       toast("Hesap ve imza ayarları kaydedildi.");
+    });
+
+    containerEl.querySelector("#mcAccPwForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const acc = state.accounts.find((a) => a.id === state.editingAccountId);
+      const pw = containerEl.querySelector("#mcAsPw")?.value || "";
+      if (!acc || !pw) return;
+      try {
+        await call("saveAccountCredentials", {
+          accountId: acc.id,
+          email: acc.email,
+          imapHost: containerEl.querySelector("#mcAsImapHost").value.trim(),
+          imapPort: Number(containerEl.querySelector("#mcAsImapPort").value || 993),
+          smtpHost: containerEl.querySelector("#mcAsSmtpHost").value.trim(),
+          smtpPort: Number(containerEl.querySelector("#mcAsSmtpPort").value || 465),
+          quotaLimitMb: acc.quotaLimitMb || 1024,
+          password: pw,
+        });
+        containerEl.querySelector("#mcAsPw").value = "";
+        toast("IMAP + SMTP doğrulandı ve parola şifreli kasaya kaydedildi.");
+        await loadAccounts({ withCounts: true });
+      } catch (err) { toast(err.message, true); }
     });
   }
 
@@ -2570,10 +3406,10 @@ export function createMailCenter({
       startAutoPoll();
       if (!state.initialized) {
         state.initialized = true;
-        await loadExtras();
         render();
-        await loadAccounts({ withCounts: true, silent: true });
+        await Promise.all([loadExtras(), loadAccounts({ withCounts: true, silent: true })]);
         if (state.backendStatus === "online") await loadMessages({ includeFolders: true });
+        else render();
       } else {
         render();
       }
@@ -2592,14 +3428,8 @@ export function createMailCenter({
       if (btn) btn.textContent = `Formlar (${formsCount()})`;
     },
     preloadCounts() {
-      startAutoPoll();
-      loadExtras().catch(() => {});
-      call("accounts", { withCounts: true }).then((res) => {
-        if (Array.isArray(res.accounts) && res.accounts.length) state.accounts = res.accounts;
-        state.masterKeyConfigured = res.masterKeyConfigured !== false;
-        state.lastSyncIso = new Date().toISOString();
-        notifyUnread();
-      }).catch(() => {});
+      // Zero Cloud Function invocation on dashboard login: read cached summary from mailAccountSettings only.
+      loadExtras(["accounts"]).then(() => notifyUnread()).catch(() => {});
     },
     dispose() {
       stopAutoPoll();

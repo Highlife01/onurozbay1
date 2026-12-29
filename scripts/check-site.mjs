@@ -7,10 +7,10 @@ const BASE = "https://www.onurozbay.com.tr";
 function walkPublicHtml(dir) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === ".git" || e.name === "dashboard" || e.name === "node_modules") continue;
+    if (e.name === ".git" || e.name === "dashboard" || e.name === "email-signatures" || e.name === "node_modules") continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) out.push(...walkPublicHtml(p));
-    else if (e.name.endsWith(".html")) out.push(p);
+    else if (e.name.endsWith(".html") && e.name !== "yazi.html") out.push(p);
   }
   return out.sort();
 }
@@ -40,13 +40,13 @@ for (const file of htmlFiles) {
   else fail(`${rel}: missing versioned site.js`);
 
   // Check local assets
-  for (const m of c.matchAll(/(?:src|href)="(\/(?:assets|site\.webmanifest)[^"?#]*)/g)) {
+  for (const m of c.matchAll(/(?:src|href)="(\/(?:assets|manifest\.webmanifest)[^"?#]*)/g)) {
     const target = path.join(root, m[1].replace(/^\//, ""));
     if (!fs.existsSync(target)) fail(`${rel}: missing asset ${m[1]}`);
   }
 
   // Check internal page links
-  for (const m of c.matchAll(/href="(\/(?!assets|site\.webmanifest)[^"?#]*)(?:\?[^"#]*)?"/g)) {
+  for (const m of c.matchAll(/href="(\/(?!assets|manifest\.webmanifest)[^"?#]*)(?:\?[^"#]*)?"/g)) {
     const href = m[1];
     let target;
     if (href === "/") target = path.join(root, "index.html");
@@ -91,7 +91,7 @@ for (const file of htmlFiles) {
 if (cssVersions.size !== 1) fail(`inconsistent site.css versions: ${[...cssVersions].join(", ")}`);
 if (jsVersions.size !== 1) fail(`inconsistent site.js versions: ${[...jsVersions].join(", ")}`);
 
-for (const cfg of ["firebase.json", "site.webmanifest"]) {
+for (const cfg of ["firebase.json", "manifest.webmanifest", "entity.jsonld"]) {
   try {
     JSON.parse(fs.readFileSync(path.join(root, cfg), "utf8"));
   } catch (e) {
@@ -99,7 +99,7 @@ for (const cfg of ["firebase.json", "site.webmanifest"]) {
   }
 }
 
-for (const txt of ["robots.txt", "llms.txt", "llms-full.txt", "sitemap.xml"]) {
+for (const txt of ["robots.txt", "llms.txt", "llms-full.txt", "sitemap.xml", "feed.xml"]) {
   if (!fs.existsSync(path.join(root, txt))) fail(`missing ${txt}`);
 }
 

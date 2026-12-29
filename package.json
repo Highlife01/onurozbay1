@@ -1,0 +1,11 @@
+{
+  "name": "onurozbay-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:audit:strict": "node scripts/seo-audit.mjs --strict",
+    "seo:sitemap": "node scripts/generate-sitemap.mjs",
+    "cleanup:hosting": "node scripts/cleanup-hosting-versions.mjs"
+  }
+}
